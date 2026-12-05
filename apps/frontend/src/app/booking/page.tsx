@@ -15,7 +15,7 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ s
     <>
       <PageHero title="Book a duct inspection" lead="Send a request and we will contact you to confirm a time. A request is not a confirmed appointment." trail={[{ name: "Booking" }]} />
       <Section>
-        <div className="max-w-3xl"><BookingForm defaultService={service} /><p className="mt-6 text-sm">Already booked? <a className="underline" href="/booking/manage">Reschedule or cancel</a>.</p></div>
+        <div className="max-w-3xl"><BookingForm defaultService={service} /><p className="mt-6 text-sm">Already booked? <a className="underline" href="/booking/manage">Reschedule or cancel</a>, or <a className="underline" href="/account">view your account</a>.</p></div>
       </Section>
     </>
   );

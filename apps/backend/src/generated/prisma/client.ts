@@ -70,6 +70,16 @@ export type RefreshToken = Prisma.RefreshTokenModel
  */
 export type Customer = Prisma.CustomerModel
 /**
+ * Model CustomerAccount
+ * Portal login. Deliberately separate from staff User. Linked to a Customer only after proving ownership of a booking.
+ */
+export type CustomerAccount = Prisma.CustomerAccountModel
+/**
+ * Model CustomerRefreshToken
+ * 
+ */
+export type CustomerRefreshToken = Prisma.CustomerRefreshTokenModel
+/**
  * Model ServiceCategory
  * 
  */

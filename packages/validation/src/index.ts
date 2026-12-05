@@ -117,3 +117,11 @@ export const paginationSchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
 });
+
+export const portalRegisterSchema = z.object({
+  name: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().max(200),
+  password: z.string().min(12, "Use at least 12 characters").max(200),
+});
+export const portalLoginSchema = z.object({ email: z.string().trim().email().max(200), password: z.string().min(1).max(200) });
+export const portalLinkSchema = z.object({ reference: z.string().trim().min(6).max(40), phone: phoneSchema });

@@ -67,3 +67,11 @@ or `{ "mode": "QUOTE_REQUIRED", "message": "Request a customised quotation." }` 
 - `POST /bookings/:reference/cancel` and `POST /bookings/:reference/reschedule` need the booking reference AND the phone used to book. A wrong phone returns 404, the same as an unknown reference. A reschedule returns the booking to PENDING and releases the technician.
 - Admin `PATCH /admin/bookings/:id` assigns technicians and changes times inside a serializable transaction. Overlapping a technician's booking returns 409.
 - Hours are configured with `BOOKING_OPEN_HOUR`, `BOOKING_CLOSE_HOUR`, `BOOKING_STEP_MIN`, `BOOKING_DEFAULT_DURATION_MIN` (Asia/Dubai). The business must confirm its real hours.
+
+## Customer portal (`/api/v1/portal`)
+Separate from staff auth. Customer access tokens are signed with a different secret (`JWT_ACCESS_SECRET` + ":customer"), so a customer token is rejected by every staff endpoint and the reverse. Refresh uses a rotating httpOnly cookie `duct_cref` scoped to `/api/v1/portal/auth`.
+- `POST /portal/auth/register | login | refresh | logout`
+- `GET /portal/me`, `GET /portal/bookings`, `GET /portal/quotations`
+- `POST /portal/link-booking {reference, phone}`: an account sees bookings only after proving ownership with a booking reference AND the phone used. Registering an email alone never exposes anyone's data. A booking already linked to another account returns 409.
+- The customer id always comes from the account, never from the request. Internal notes and customer ids are never returned. An unconfirmed estimate is never presented as a confirmed price.
+- Not yet available in the portal (modules not built): invoices, job reports, service photos, warranty records, AMC contracts, property records.

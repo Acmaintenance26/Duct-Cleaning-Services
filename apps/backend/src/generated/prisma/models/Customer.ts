@@ -194,6 +194,7 @@ export type CustomerWhereInput = {
   enquiries?: Prisma.EnquiryListRelationFilter
   quotations?: Prisma.QuotationListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
+  account?: Prisma.XOR<Prisma.CustomerAccountNullableScalarRelationFilter, Prisma.CustomerAccountWhereInput> | null
 }
 
 export type CustomerOrderByWithRelationInput = {
@@ -207,6 +208,7 @@ export type CustomerOrderByWithRelationInput = {
   enquiries?: Prisma.EnquiryOrderByRelationAggregateInput
   quotations?: Prisma.QuotationOrderByRelationAggregateInput
   reviews?: Prisma.ReviewOrderByRelationAggregateInput
+  account?: Prisma.CustomerAccountOrderByWithRelationInput
 }
 
 export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -223,6 +225,7 @@ export type CustomerWhereUniqueInput = Prisma.AtLeast<{
   enquiries?: Prisma.EnquiryListRelationFilter
   quotations?: Prisma.QuotationListRelationFilter
   reviews?: Prisma.ReviewListRelationFilter
+  account?: Prisma.XOR<Prisma.CustomerAccountNullableScalarRelationFilter, Prisma.CustomerAccountWhereInput> | null
 }, "id">
 
 export type CustomerOrderByWithAggregationInput = {
@@ -260,6 +263,7 @@ export type CustomerCreateInput = {
   enquiries?: Prisma.EnquiryCreateNestedManyWithoutCustomerInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCustomerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutCustomerInput
+  account?: Prisma.CustomerAccountCreateNestedOneWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateInput = {
@@ -273,6 +277,7 @@ export type CustomerUncheckedCreateInput = {
   enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutCustomerInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCustomerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutCustomerInput
+  account?: Prisma.CustomerAccountUncheckedCreateNestedOneWithoutCustomerInput
 }
 
 export type CustomerUpdateInput = {
@@ -286,6 +291,7 @@ export type CustomerUpdateInput = {
   enquiries?: Prisma.EnquiryUpdateManyWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCustomerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutCustomerNestedInput
+  account?: Prisma.CustomerAccountUpdateOneWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateInput = {
@@ -299,6 +305,7 @@ export type CustomerUncheckedUpdateInput = {
   enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCustomerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCustomerNestedInput
+  account?: Prisma.CustomerAccountUncheckedUpdateOneWithoutCustomerNestedInput
 }
 
 export type CustomerCreateManyInput = {
@@ -355,18 +362,34 @@ export type CustomerMinOrderByAggregateInput = {
   updatedAt?: Prisma.SortOrder
 }
 
-export type CustomerScalarRelationFilter = {
-  is?: Prisma.CustomerWhereInput
-  isNot?: Prisma.CustomerWhereInput
-}
-
 export type CustomerNullableScalarRelationFilter = {
   is?: Prisma.CustomerWhereInput | null
   isNot?: Prisma.CustomerWhereInput | null
 }
 
+export type CustomerScalarRelationFilter = {
+  is?: Prisma.CustomerWhereInput
+  isNot?: Prisma.CustomerWhereInput
+}
+
 export type NullableStringFieldUpdateOperationsInput = {
   set?: string | null
+}
+
+export type CustomerCreateNestedOneWithoutAccountInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutAccountInput, Prisma.CustomerUncheckedCreateWithoutAccountInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutAccountInput
+  connect?: Prisma.CustomerWhereUniqueInput
+}
+
+export type CustomerUpdateOneWithoutAccountNestedInput = {
+  create?: Prisma.XOR<Prisma.CustomerCreateWithoutAccountInput, Prisma.CustomerUncheckedCreateWithoutAccountInput>
+  connectOrCreate?: Prisma.CustomerCreateOrConnectWithoutAccountInput
+  upsert?: Prisma.CustomerUpsertWithoutAccountInput
+  disconnect?: Prisma.CustomerWhereInput | boolean
+  delete?: Prisma.CustomerWhereInput | boolean
+  connect?: Prisma.CustomerWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutAccountInput, Prisma.CustomerUpdateWithoutAccountInput>, Prisma.CustomerUncheckedUpdateWithoutAccountInput>
 }
 
 export type CustomerCreateNestedOneWithoutBookingsInput = {
@@ -429,6 +452,74 @@ export type CustomerUpdateOneWithoutReviewsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.CustomerUpdateToOneWithWhereWithoutReviewsInput, Prisma.CustomerUpdateWithoutReviewsInput>, Prisma.CustomerUncheckedUpdateWithoutReviewsInput>
 }
 
+export type CustomerCreateWithoutAccountInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bookings?: Prisma.BookingCreateNestedManyWithoutCustomerInput
+  enquiries?: Prisma.EnquiryCreateNestedManyWithoutCustomerInput
+  quotations?: Prisma.QuotationCreateNestedManyWithoutCustomerInput
+  reviews?: Prisma.ReviewCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerUncheckedCreateWithoutAccountInput = {
+  id?: string
+  name: string
+  email?: string | null
+  phone: string
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCustomerInput
+  enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutCustomerInput
+  quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCustomerInput
+  reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutCustomerInput
+}
+
+export type CustomerCreateOrConnectWithoutAccountInput = {
+  where: Prisma.CustomerWhereUniqueInput
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutAccountInput, Prisma.CustomerUncheckedCreateWithoutAccountInput>
+}
+
+export type CustomerUpsertWithoutAccountInput = {
+  update: Prisma.XOR<Prisma.CustomerUpdateWithoutAccountInput, Prisma.CustomerUncheckedUpdateWithoutAccountInput>
+  create: Prisma.XOR<Prisma.CustomerCreateWithoutAccountInput, Prisma.CustomerUncheckedCreateWithoutAccountInput>
+  where?: Prisma.CustomerWhereInput
+}
+
+export type CustomerUpdateToOneWithWhereWithoutAccountInput = {
+  where?: Prisma.CustomerWhereInput
+  data: Prisma.XOR<Prisma.CustomerUpdateWithoutAccountInput, Prisma.CustomerUncheckedUpdateWithoutAccountInput>
+}
+
+export type CustomerUpdateWithoutAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUpdateManyWithoutCustomerNestedInput
+  enquiries?: Prisma.EnquiryUpdateManyWithoutCustomerNestedInput
+  quotations?: Prisma.QuotationUpdateManyWithoutCustomerNestedInput
+  reviews?: Prisma.ReviewUpdateManyWithoutCustomerNestedInput
+}
+
+export type CustomerUncheckedUpdateWithoutAccountInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  bookings?: Prisma.BookingUncheckedUpdateManyWithoutCustomerNestedInput
+  enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutCustomerNestedInput
+  quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCustomerNestedInput
+  reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCustomerNestedInput
+}
+
 export type CustomerCreateWithoutBookingsInput = {
   id?: string
   name: string
@@ -439,6 +530,7 @@ export type CustomerCreateWithoutBookingsInput = {
   enquiries?: Prisma.EnquiryCreateNestedManyWithoutCustomerInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCustomerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutCustomerInput
+  account?: Prisma.CustomerAccountCreateNestedOneWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutBookingsInput = {
@@ -451,6 +543,7 @@ export type CustomerUncheckedCreateWithoutBookingsInput = {
   enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutCustomerInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCustomerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutCustomerInput
+  account?: Prisma.CustomerAccountUncheckedCreateNestedOneWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutBookingsInput = {
@@ -479,6 +572,7 @@ export type CustomerUpdateWithoutBookingsInput = {
   enquiries?: Prisma.EnquiryUpdateManyWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCustomerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutCustomerNestedInput
+  account?: Prisma.CustomerAccountUpdateOneWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutBookingsInput = {
@@ -491,6 +585,7 @@ export type CustomerUncheckedUpdateWithoutBookingsInput = {
   enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCustomerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCustomerNestedInput
+  account?: Prisma.CustomerAccountUncheckedUpdateOneWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutEnquiriesInput = {
@@ -503,6 +598,7 @@ export type CustomerCreateWithoutEnquiriesInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutCustomerInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCustomerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutCustomerInput
+  account?: Prisma.CustomerAccountCreateNestedOneWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutEnquiriesInput = {
@@ -515,6 +611,7 @@ export type CustomerUncheckedCreateWithoutEnquiriesInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCustomerInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCustomerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutCustomerInput
+  account?: Prisma.CustomerAccountUncheckedCreateNestedOneWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutEnquiriesInput = {
@@ -543,6 +640,7 @@ export type CustomerUpdateWithoutEnquiriesInput = {
   bookings?: Prisma.BookingUpdateManyWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCustomerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutCustomerNestedInput
+  account?: Prisma.CustomerAccountUpdateOneWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutEnquiriesInput = {
@@ -555,6 +653,7 @@ export type CustomerUncheckedUpdateWithoutEnquiriesInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCustomerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCustomerNestedInput
+  account?: Prisma.CustomerAccountUncheckedUpdateOneWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutQuotationsInput = {
@@ -567,6 +666,7 @@ export type CustomerCreateWithoutQuotationsInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutCustomerInput
   enquiries?: Prisma.EnquiryCreateNestedManyWithoutCustomerInput
   reviews?: Prisma.ReviewCreateNestedManyWithoutCustomerInput
+  account?: Prisma.CustomerAccountCreateNestedOneWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutQuotationsInput = {
@@ -579,6 +679,7 @@ export type CustomerUncheckedCreateWithoutQuotationsInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCustomerInput
   enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutCustomerInput
   reviews?: Prisma.ReviewUncheckedCreateNestedManyWithoutCustomerInput
+  account?: Prisma.CustomerAccountUncheckedCreateNestedOneWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutQuotationsInput = {
@@ -607,6 +708,7 @@ export type CustomerUpdateWithoutQuotationsInput = {
   bookings?: Prisma.BookingUpdateManyWithoutCustomerNestedInput
   enquiries?: Prisma.EnquiryUpdateManyWithoutCustomerNestedInput
   reviews?: Prisma.ReviewUpdateManyWithoutCustomerNestedInput
+  account?: Prisma.CustomerAccountUpdateOneWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutQuotationsInput = {
@@ -619,6 +721,7 @@ export type CustomerUncheckedUpdateWithoutQuotationsInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutCustomerNestedInput
   enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutCustomerNestedInput
   reviews?: Prisma.ReviewUncheckedUpdateManyWithoutCustomerNestedInput
+  account?: Prisma.CustomerAccountUncheckedUpdateOneWithoutCustomerNestedInput
 }
 
 export type CustomerCreateWithoutReviewsInput = {
@@ -631,6 +734,7 @@ export type CustomerCreateWithoutReviewsInput = {
   bookings?: Prisma.BookingCreateNestedManyWithoutCustomerInput
   enquiries?: Prisma.EnquiryCreateNestedManyWithoutCustomerInput
   quotations?: Prisma.QuotationCreateNestedManyWithoutCustomerInput
+  account?: Prisma.CustomerAccountCreateNestedOneWithoutCustomerInput
 }
 
 export type CustomerUncheckedCreateWithoutReviewsInput = {
@@ -643,6 +747,7 @@ export type CustomerUncheckedCreateWithoutReviewsInput = {
   bookings?: Prisma.BookingUncheckedCreateNestedManyWithoutCustomerInput
   enquiries?: Prisma.EnquiryUncheckedCreateNestedManyWithoutCustomerInput
   quotations?: Prisma.QuotationUncheckedCreateNestedManyWithoutCustomerInput
+  account?: Prisma.CustomerAccountUncheckedCreateNestedOneWithoutCustomerInput
 }
 
 export type CustomerCreateOrConnectWithoutReviewsInput = {
@@ -671,6 +776,7 @@ export type CustomerUpdateWithoutReviewsInput = {
   bookings?: Prisma.BookingUpdateManyWithoutCustomerNestedInput
   enquiries?: Prisma.EnquiryUpdateManyWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUpdateManyWithoutCustomerNestedInput
+  account?: Prisma.CustomerAccountUpdateOneWithoutCustomerNestedInput
 }
 
 export type CustomerUncheckedUpdateWithoutReviewsInput = {
@@ -683,6 +789,7 @@ export type CustomerUncheckedUpdateWithoutReviewsInput = {
   bookings?: Prisma.BookingUncheckedUpdateManyWithoutCustomerNestedInput
   enquiries?: Prisma.EnquiryUncheckedUpdateManyWithoutCustomerNestedInput
   quotations?: Prisma.QuotationUncheckedUpdateManyWithoutCustomerNestedInput
+  account?: Prisma.CustomerAccountUncheckedUpdateOneWithoutCustomerNestedInput
 }
 
 
@@ -754,6 +861,7 @@ export type CustomerSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   enquiries?: boolean | Prisma.Customer$enquiriesArgs<ExtArgs>
   quotations?: boolean | Prisma.Customer$quotationsArgs<ExtArgs>
   reviews?: boolean | Prisma.Customer$reviewsArgs<ExtArgs>
+  account?: boolean | Prisma.Customer$accountArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["customer"]>
 
@@ -790,6 +898,7 @@ export type CustomerInclude<ExtArgs extends runtime.Types.Extensions.InternalArg
   enquiries?: boolean | Prisma.Customer$enquiriesArgs<ExtArgs>
   quotations?: boolean | Prisma.Customer$quotationsArgs<ExtArgs>
   reviews?: boolean | Prisma.Customer$reviewsArgs<ExtArgs>
+  account?: boolean | Prisma.Customer$accountArgs<ExtArgs>
   _count?: boolean | Prisma.CustomerCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type CustomerIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -802,6 +911,7 @@ export type $CustomerPayload<ExtArgs extends runtime.Types.Extensions.InternalAr
     enquiries: Prisma.$EnquiryPayload<ExtArgs>[]
     quotations: Prisma.$QuotationPayload<ExtArgs>[]
     reviews: Prisma.$ReviewPayload<ExtArgs>[]
+    account: Prisma.$CustomerAccountPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1208,6 +1318,7 @@ export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends runtime
   enquiries<T extends Prisma.Customer$enquiriesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$enquiriesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EnquiryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   quotations<T extends Prisma.Customer$quotationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$quotationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$QuotationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reviews<T extends Prisma.Customer$reviewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$reviewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReviewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  account<T extends Prisma.Customer$accountArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Customer$accountArgs<ExtArgs>>): Prisma.Prisma__CustomerAccountClient<runtime.Types.Result.GetResult<Prisma.$CustomerAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1729,6 +1840,25 @@ export type Customer$reviewsArgs<ExtArgs extends runtime.Types.Extensions.Intern
   take?: number
   skip?: number
   distinct?: Prisma.ReviewScalarFieldEnum | Prisma.ReviewScalarFieldEnum[]
+}
+
+/**
+ * Customer.account
+ */
+export type Customer$accountArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the CustomerAccount
+   */
+  select?: Prisma.CustomerAccountSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the CustomerAccount
+   */
+  omit?: Prisma.CustomerAccountOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CustomerAccountInclude<ExtArgs> | null
+  where?: Prisma.CustomerAccountWhereInput
 }
 
 /**

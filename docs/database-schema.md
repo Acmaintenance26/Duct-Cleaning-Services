@@ -34,3 +34,6 @@ Roles: SUPER_ADMIN, ADMIN, MANAGER, TECHNICIAN. Services and locations seeded fr
 
 ## Migration 20261205120000_scheduling
 Adds `Booking.durationMin` (default 120) and `Service.durationMin` (nullable). Written by hand; run `prisma migrate deploy` against a real database.
+
+## Migration 20261205130000_customer_portal
+Adds `CustomerAccount` and `CustomerRefreshToken`. Written by hand; run `prisma migrate deploy` against a real database.

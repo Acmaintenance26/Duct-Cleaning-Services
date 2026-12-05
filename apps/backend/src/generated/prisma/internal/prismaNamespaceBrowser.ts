@@ -57,6 +57,8 @@ export const ModelName = {
   User: 'User',
   RefreshToken: 'RefreshToken',
   Customer: 'Customer',
+  CustomerAccount: 'CustomerAccount',
+  CustomerRefreshToken: 'CustomerRefreshToken',
   ServiceCategory: 'ServiceCategory',
   Service: 'Service',
   Location: 'Location',
@@ -151,6 +153,33 @@ export const CustomerScalarFieldEnum = {
 } as const
 
 export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
+
+
+export const CustomerAccountScalarFieldEnum = {
+  id: 'id',
+  email: 'email',
+  passwordHash: 'passwordHash',
+  name: 'name',
+  customerId: 'customerId',
+  isActive: 'isActive',
+  lastLoginAt: 'lastLoginAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CustomerAccountScalarFieldEnum = (typeof CustomerAccountScalarFieldEnum)[keyof typeof CustomerAccountScalarFieldEnum]
+
+
+export const CustomerRefreshTokenScalarFieldEnum = {
+  id: 'id',
+  accountId: 'accountId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type CustomerRefreshTokenScalarFieldEnum = (typeof CustomerRefreshTokenScalarFieldEnum)[keyof typeof CustomerRefreshTokenScalarFieldEnum]
 
 
 export const ServiceCategoryScalarFieldEnum = {

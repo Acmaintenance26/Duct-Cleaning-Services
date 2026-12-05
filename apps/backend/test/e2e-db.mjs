@@ -21,8 +21,9 @@ try {
   await c.connect();
   await c.query(readFileSync(new URL("../prisma/migrations/20261205000000_init/migration.sql", import.meta.url), "utf8"));
   await c.query(readFileSync(new URL("../prisma/migrations/20261205120000_scheduling/migration.sql", import.meta.url), "utf8"));
+  await c.query(readFileSync(new URL("../prisma/migrations/20261205130000_customer_portal/migration.sql", import.meta.url), "utf8"));
   const t = await c.query("select count(*)::int n from information_schema.tables where table_schema='public'");
-  check("migration creates tables", t.rows[0].n === 21, `tables=${t.rows[0].n}`);
+  check("migration creates tables", t.rows[0].n === 23, `tables=${t.rows[0].n}`);
   await c.end();
 
   const env = { ...process.env, DATABASE_URL: url, JWT_ACCESS_SECRET: "e2e-secret-e2e-secret-e2e-secret", ADMIN_EMAIL: "admin@example.test", ADMIN_PASSWORD: "E2e-Password-12345", PORT: String(PORT_API), CORS_ORIGINS: "http://localhost:3000", NODE_ENV: "development" };
@@ -103,6 +104,32 @@ try {
   r = await mk("+971507777777", slot0); const refB = r.body.reference;
   r = await j("/availability?date=" + day); const other = r.body.slots[r.body.slots.length - 1].start;
   r = await j("/bookings/" + refB + "/reschedule", { method: "POST", body: JSON.stringify({ phone: "+971507777777", scheduledAt: other }) }); check("reschedule returns to PENDING for staff confirmation", r.status === 201 && r.body.status === "PENDING", JSON.stringify(r.body));
+
+  // ---------- customer portal ----------
+  const reg = (email, name = "Portal User") => j("/portal/auth/register", { method: "POST", body: JSON.stringify({ name, email, password: "Portal-Password-12345" }) });
+  r = await j("/portal/auth/register", { method: "POST", body: JSON.stringify({ name: "Weak", email: "weak@example.test", password: "short" }) }); check("portal rejects weak password (400)", r.status === 400);
+  r = await reg("cust1@example.test"); check("customer registers", r.status === 201 && !!r.body.accessToken, JSON.stringify(r.body).slice(0, 120));
+  const cTok = r.body.accessToken; const CA = { authorization: "Bearer " + cTok };
+  const cCookie = (r.headers.get("set-cookie") || "").split(";")[0];
+  check("portal refresh cookie is httpOnly and path-scoped", /httponly/i.test(r.headers.get("set-cookie") || "") && /path=\/api\/v1\/portal\/auth/i.test(r.headers.get("set-cookie") || ""));
+  r = await reg("cust1@example.test"); check("duplicate email rejected (409)", r.status === 409);
+  r = await j("/portal/me"); check("portal requires auth", r.status === 401);
+  r = await j("/portal/me", { headers: CA }); check("portal me works", r.status === 200 && r.body.linked === false);
+  r = await j("/admin/dashboard", { headers: CA }); check("customer token cannot call staff API (401)", r.status === 401);
+  r = await j("/portal/me", { headers: A }); check("staff token cannot call portal (401)", r.status === 401);
+  r = await j("/portal/bookings", { headers: CA }); check("unlinked account sees no bookings", r.status === 200 && r.body.length === 0);
+  r = await j("/portal/link-booking", { method: "POST", headers: CA, body: JSON.stringify({ reference: refB, phone: "+971500000000" }) }); check("link with wrong phone refused (404)", r.status === 404);
+  r = await j("/portal/link-booking", { method: "POST", headers: CA, body: JSON.stringify({ reference: refB, phone: "+971507777777" }) }); check("link booking with reference + phone", r.status === 200 && r.body.linked === true, JSON.stringify(r.body));
+  r = await j("/portal/bookings", { headers: CA }); check("portal shows only this customer's bookings", r.status === 200 && r.body.length === 1 && r.body[0].reference === refB, JSON.stringify(r.body).slice(0, 200));
+  check("portal booking has no internal fields", !("internalNotes" in r.body[0]) && !("customerId" in r.body[0]));
+  const cTok2 = (await reg("cust2@example.test", "Other")).body.accessToken; const CB = { authorization: "Bearer " + cTok2 };
+  r = await j("/portal/link-booking", { method: "POST", headers: CB, body: JSON.stringify({ reference: refB, phone: "+971507777777" }) }); check("second account cannot take over linked bookings (409)", r.status === 409);
+  r = await j("/portal/bookings", { headers: CB }); check("other account sees nothing", r.status === 200 && r.body.length === 0);
+  r = await j("/portal/quotations", { headers: CA }); check("portal quotations endpoint", r.status === 200 && Array.isArray(r.body));
+  r = await j("/portal/auth/login", { method: "POST", body: JSON.stringify({ email: "cust1@example.test", password: "wrong-password-123" }) }); check("portal bad login rejected", r.status === 401);
+  r = await j("/portal/auth/login", { method: "POST", body: JSON.stringify({ email: "nobody@example.test", password: "wrong-password-123" }) }); check("portal unknown email gives same error", r.status === 401 && r.body.message === "Invalid email or password");
+  r = await j("/portal/auth/refresh", { method: "POST", headers: { cookie: cCookie } }); check("portal refresh rotates", r.status === 200 && !!r.body.accessToken);
+  r = await j("/portal/auth/refresh", { method: "POST", headers: { cookie: cCookie } }); check("portal refresh token single-use", r.status === 401);
   const ok = results.every(Boolean);
   console.log(`\n${results.filter(Boolean).length}/${results.length} checks passed`);
   if (!ok) console.log("API log tail:\n" + log.slice(-1500));

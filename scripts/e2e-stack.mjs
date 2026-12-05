@@ -24,7 +24,7 @@ try {
   await server.initialise(); await server.start(); await server.createDatabase("duct");
   const dbUrl = `postgresql://duct:ductpw@localhost:${PORT.db}/duct`;
   const c = new pg.Client({ connectionString: dbUrl }); await c.connect();
-  await c.query(readFileSync(root + "apps/backend/prisma/migrations/20261205000000_init/migration.sql", "utf8")); await c.query(readFileSync(root + "apps/backend/prisma/migrations/20261205120000_scheduling/migration.sql", "utf8")); await c.end();
+  await c.query(readFileSync(root + "apps/backend/prisma/migrations/20261205000000_init/migration.sql", "utf8")); await c.query(readFileSync(root + "apps/backend/prisma/migrations/20261205120000_scheduling/migration.sql", "utf8")); await c.query(readFileSync(root + "apps/backend/prisma/migrations/20261205130000_customer_portal/migration.sql", "utf8")); await c.end();
 
   const apiEnv = { DATABASE_URL: dbUrl, JWT_ACCESS_SECRET: "stack-secret-stack-secret-stack-secret", ADMIN_EMAIL: "admin@example.test", ADMIN_PASSWORD: "Stack-Password-12345", PORT: String(PORT.api), CORS_ORIGINS: `http://localhost:${PORT.web},http://localhost:${PORT.admin}`, NODE_ENV: "development" };
   run("npx ts-node prisma/seed.ts", root + "apps/backend", apiEnv);
@@ -84,6 +84,30 @@ try {
   check("booking on a chosen slot succeeds", true);
   await cust.goto(web("/booking/manage"));
   check("manage booking page loads", await cust.getByRole("heading", { name: "Manage your booking" }).isVisible());
+
+  // --- customer portal ---
+  await cust.goto(web("/account"));
+  await cust.getByRole("button", { name: "Create account" }).click();
+  await cust.fill("#name", "Portal Tester"); await cust.fill("#email", "portal@example.test"); await cust.fill("#password", "Portal-Password-12345");
+  await cust.locator("form[aria-label='Create account'] button[type=submit]").click();
+  await cust.getByText("Signed in as").waitFor({ timeout: 15000 });
+  check("customer can register and is signed in", true);
+  check("unlinked account sees link-booking prompt and no bookings", await cust.getByRole("heading", { name: "Link your bookings" }).isVisible() && await cust.getByText("No bookings to show yet").isVisible());
+  await cust.fill("#reference", ref); await cust.fill("input[name=phone]", "+971500000000");
+  await cust.getByRole("button", { name: "Link booking" }).click();
+  await cust.getByText("Booking not found").waitFor({ timeout: 10000 });
+  check("linking with the wrong phone is refused", true);
+  await cust.fill("input[name=phone]", "+971501112233");
+  await cust.getByRole("button", { name: "Link booking" }).click();
+  await cust.getByText(ref).first().waitFor({ timeout: 10000 });
+  check("after linking, the customer sees their booking", true);
+  check("pending booking is described as a request, not confirmed", await cust.getByText("This is a request until we confirm it.").first().isVisible());
+  await cust.reload({ waitUntil: "load" });
+  await cust.getByText("Signed in as").waitFor({ timeout: 15000 });
+  check("portal session survives reload via refresh cookie", true);
+  await cust.getByRole("button", { name: "Sign out" }).click();
+  await cust.getByRole("button", { name: "Sign in" }).first().waitFor({ timeout: 10000 });
+  check("customer can sign out", true);
   await cust.goto(web("/contact")); await cust.fill("#c-name", "Stack Test"); await cust.fill("#c-msg", "Hello, question about ducts");
   await cust.getByRole("button", { name: "Send message" }).click();
   await cust.getByText("Thank you. Your message has been received.").waitFor({ timeout: 15000 });

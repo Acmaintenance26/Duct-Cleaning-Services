@@ -1,16 +1,23 @@
 @import "tailwindcss";
+@import "@fontsource-variable/space-grotesk";
+@import "@fontsource/ibm-plex-sans/400.css";
+@import "@fontsource/ibm-plex-sans/500.css";
+@import "@fontsource/ibm-plex-sans/600.css";
 
 @theme {
-  --color-obsidian: #0b1426;
-  --color-steel: #163b63;
-  --color-arctic: #38a6d9;
-  --color-gold: #c5a46d;
-  --color-platinum: #f5f7fa;
-  --color-mist: #dce5ef;
+  /* Stage 3 brand: deep navy, royal blue, arctic cyan, platinum, champagne gold, warm orange */
+  --color-obsidian: #0b1b33; /* deep navy */
+  --color-steel: #1f3a5f;
+  --color-royal: #2152d9;
+  --color-arctic: #5fd4f0;
+  --color-gold: #c9a96a;
+  --color-orange: #f27a2e;
+  --color-platinum: #f4f6f9;
+  --color-mist: #d9dfe8;
   --color-emerald: #079b70;
 
-  --font-display: ui-serif, Georgia, "Times New Roman", serif;
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Space Grotesk Variable", "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
   --breakpoint-xs: 30rem;
   --ease-premium: cubic-bezier(0.22, 1, 0.36, 1);
@@ -38,7 +45,7 @@ h1, h2, h3 {
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-arctic);
+  outline: 3px solid var(--color-royal);
   outline-offset: 3px;
 }
 

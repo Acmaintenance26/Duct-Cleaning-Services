@@ -6,12 +6,12 @@ import { Menu, X, Phone } from "lucide-react";
 import { BUSINESS, whatsappLink } from "@duct/shared-config";
 import { NAV } from "@/lib/site";
 import { ButtonLink } from "./ui";
+import { BrandMark } from "./BrandMark";
 
 export function Logo({ dark }: { dark?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-3" aria-label={`${BUSINESS.name} home`}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo.jpg" alt="" width={40} height={40} className="h-10 w-10 rounded-xl" />
+      <BrandMark size={40} dark={dark} />
       <span className={dark ? "text-white" : "text-obsidian"}>
         <span className="block font-display text-lg leading-none">Al Naveed</span>
         <span className="block text-[10px] uppercase tracking-[0.2em] opacity-70">AC &amp; Duct Cleaning</span>
@@ -37,8 +37,8 @@ export function Header() {
           <a href={BUSINESS.phoneHref} className="flex items-center gap-2 text-sm text-mist hover:text-white">
             <Phone size={16} /> {BUSINESS.phone}
           </a>
-          <ButtonLink href="/booking" variant="gold" className="!py-2">
-            Book Inspection
+          <ButtonLink href="/pricing" variant="cta" className="!py-2">
+            Get my price
           </ButtonLink>
         </div>
         <button
@@ -66,8 +66,8 @@ export function Header() {
             <ButtonLink href={whatsappLink("Hello, I would like a duct cleaning inspection.")} variant="whatsapp">
               WhatsApp us
             </ButtonLink>
-            <ButtonLink href="/booking" variant="gold">
-              Book Inspection
+            <ButtonLink href="/pricing" variant="cta">
+              Get my price
             </ButtonLink>
           </div>
         </nav>

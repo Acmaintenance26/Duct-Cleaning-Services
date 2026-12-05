@@ -30,14 +30,14 @@ export default async function Home() {
       <section className="relative overflow-hidden bg-obsidian text-white">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:py-20">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Dubai, UAE</p>
-            <h1 className="mt-4 text-5xl font-semibold leading-[1.05] sm:text-7xl">Duct Cleaning Dubai</h1>
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-arctic">Duct cleaning in Dubai</p>
+            <h1 className="mt-4 font-display text-5xl font-semibold leading-[1.05] sm:text-6xl">See your price before you share your number.</h1>
             <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist">
-              Professional duct inspection and cleaning for homes and businesses, from an AC repair and maintenance company based in Naif, Deira. Explore a real 3D model of a duct system before you book.
+              Duct inspection and cleaning for villas, apartments and businesses, from an AC repair and maintenance company in Naif, Deira, open 24 hours. Tell us about your property and get a price, or find out why a short survey comes first.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={whatsappLink("Hello, I would like a duct cleaning inspection.")} variant="whatsapp">WhatsApp us</ButtonLink>
-              <ButtonLink href="/booking" variant="gold">Book Inspection</ButtonLink>
+              <ButtonLink href="#estimator" variant="cta">Get my price</ButtonLink>
+              <ButtonLink href={whatsappLink("Hello, I would like a price for duct cleaning.")} variant="ghost">WhatsApp us</ButtonLink>
               <ButtonLink href={BUSINESS.phoneHref} variant="ghost">Call {BUSINESS.phone}</ButtonLink>
             </div>
           </div>
@@ -119,8 +119,8 @@ export default async function Home() {
       </Section>
 
       {/* 14 estimator */}
-      <Section>
-        <SectionHeading eyebrow="Estimator" title="Get an estimate" lead="Prices depend on your property. Estimates are not confirmed quotations." />
+      <Section id="estimator">
+        <SectionHeading eyebrow="Price estimator" title="Get your price in three steps" lead="No phone number needed. The final price is confirmed before any work starts." />
         <Calculator />
       </Section>
 

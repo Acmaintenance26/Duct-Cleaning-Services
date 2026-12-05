@@ -60,7 +60,13 @@ export function Footer() {
           <p>
             &copy; {new Date().getFullYear()} {BUSINESS.name}. All rights reserved.
           </p>
-          <p className="flex gap-4">
+          <p className="flex flex-wrap gap-4">
+            <Link href="/faq" className="hover:text-white">
+              FAQ
+            </Link>
+            <Link href="/reviews" className="hover:text-white">
+              Reviews
+            </Link>
             <Link href="/privacy-policy" className="hover:text-white">
               Privacy Policy
             </Link>

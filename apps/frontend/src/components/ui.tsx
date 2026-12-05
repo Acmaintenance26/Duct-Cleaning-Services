@@ -5,10 +5,12 @@ export function cn(...c: (string | false | null | undefined)[]) {
   return c.filter(Boolean).join(" ");
 }
 
-type Variant = "primary" | "gold" | "ghost" | "whatsapp" | "dark";
+type Variant = "primary" | "cta" | "gold" | "ghost" | "whatsapp" | "dark";
 
 const variants: Record<Variant, string> = {
   primary: "bg-arctic text-obsidian hover:bg-white",
+  /** The one main action per screen (Stage 3): warm orange with navy text. */
+  cta: "bg-orange text-obsidian hover:bg-[#f59456]",
   gold: "bg-gold text-obsidian hover:bg-[#d8bb88]",
   ghost: "border border-current/30 hover:bg-white/10",
   whatsapp: "bg-emerald text-white hover:bg-[#08855f]",

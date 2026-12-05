@@ -48,6 +48,26 @@ export const SERVICES: ServiceDef[] = [
     ],
   },
   {
+    slug: "villa-duct-cleaning",
+    name: "Villa Duct Cleaning",
+    short: "Duct, grille and indoor unit cleaning for villas and townhouses with ducted or central AC.",
+    description:
+      "Most villas run several ducted units, often one per floor or zone. Each system is inspected and cleaned in turn, so you know which units and rooms were cleaned and what was found in each.",
+    scene: "residential",
+    needsConfirmation: false,
+    faq: [],
+  },
+  {
+    slug: "apartment-duct-cleaning",
+    name: "Apartment Duct & FCU Cleaning",
+    short: "Fan coil unit, duct and grille cleaning inside apartments, including district cooling buildings.",
+    description:
+      "Many Dubai apartments are cooled by a fan coil unit above the ceiling, fed with chilled water by the building. The fan coil unit, ducts and grilles inside your apartment are what we clean.",
+    scene: "residential",
+    needsConfirmation: false,
+    faq: [],
+  },
+  {
     slug: "commercial-duct-cleaning",
     name: "Commercial Duct Cleaning",
     short: "Duct cleaning for offices, shops and commercial premises.",

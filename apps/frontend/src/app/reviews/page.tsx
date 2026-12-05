@@ -4,12 +4,6 @@ import { CtaBand, PageHero } from "@/components/Common";
 import { Card, Section } from "@/components/ui";
 import { serverGet } from "@/lib/api";
 
-export const metadata: Metadata = {
-  title: "Customer Reviews",
-  description: "Approved customer reviews of Al Naveed AC Repair & Maintenance duct cleaning in Dubai.",
-  alternates: { canonical: "/reviews" },
-};
-
 interface ReviewItem {
   id: string;
   authorName: string;
@@ -19,8 +13,23 @@ interface ReviewItem {
   createdAt: string;
 }
 
+async function load() {
+  return (await serverGet<ReviewItem[]>("/reviews", 300)) ?? [];
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const reviews = await load();
+  return {
+    title: "Customer Reviews",
+    description: "Approved customer reviews of Al Naveed AC Repair & Maintenance duct cleaning in Dubai.",
+    alternates: { canonical: "/reviews" },
+    // Keep the page out of search results until it has genuine reviews to show.
+    robots: reviews.length > 0 ? undefined : { index: false, follow: true },
+  };
+}
+
 export default async function Page() {
-  const reviews = (await serverGet<ReviewItem[]>("/reviews", 300)) ?? [];
+  const reviews = await load();
   return (
     <>
       <PageHero title="Customer reviews" lead="Only genuine reviews that have been checked and approved are shown here." trail={[{ name: "Reviews" }]} />

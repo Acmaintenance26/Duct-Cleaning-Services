@@ -7,8 +7,8 @@ Status: DONE = built and tested. PARTIAL = some built. MISSING = not built. EXTE
 | 1 | Market research (20 competitors, personas, keywords) | MISSING | Needs live research. Only the business site was read. Do not invent competitor data. |
 | 2 | Brand identity (logo concepts, guidelines, Arabic messaging) | PARTIAL | Palette/typography in design system; supplied 32px logo used. Guidelines doc and Arabic messaging missing. |
 | 3 | Design system | PARTIAL | /design-system page + ui components. Dashboard/charts/modals/notifications/technician components missing. |
-| 4 | 3D (8 experiences) | PARTIAL | 6 built (HVAC, dirty/clean, process, residential, commercial, equipment). MISSING: airflow visualisation, component explorer with hotspots/descriptions, cinematic transitions. |
-| 5 | Frontend pages | PARTIAL | Built: home, about, contact, pricing, process, blog, services (+detail), areas (+detail), booking, 3d, legal. MISSING: Reviews page, Gallery, FAQ page, Customer portal (all of it). Motion library not used. |
+| 4 | 3D (8 experiences) | PARTIAL | 6 built (HVAC, dirty/clean, process, residential, commercial, equipment). UPDATE: airflow visualisation and component explorer (hotspots, descriptions, camera fly-to) now built. Still missing: full cinematic transitions on every scene. |
+| 5 | Frontend pages | PARTIAL | Built: home, about, contact, pricing, process, blog, services (+detail), areas (+detail), booking, 3d, legal. UPDATE: Reviews, Gallery (honest empty state) and FAQ pages now built. Still MISSING: Customer portal. Motion library not used. |
 | 6 | Backend (NestJS/Prisma) | PARTIAL | Auth, users, customers, services, pricing, quotes, bookings, reviews, media, notifications, audit, health. MISSING: payments, scheduling/technicians, CRM, invoices, AMC, reports/analytics, CMS pages, Redis, API versioning beyond /v1. |
 | 7 | Booking engine | PARTIAL | Booking requests (PENDING, no fake confirmation). MISSING: availability slots, technician schedules, reschedule/cancel, conflict prevention, slot selection. |
 | 8 | Technician portal | MISSING | No technician models, app, photos, checklist, signature, reports. |

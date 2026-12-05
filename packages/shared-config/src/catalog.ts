@@ -4,7 +4,9 @@ export type SceneKey =
   | "process"
   | "residential"
   | "commercial"
-  | "equipment";
+  | "equipment"
+  | "airflow"
+  | "explorer";
 
 export interface ServiceDef {
   slug: string;

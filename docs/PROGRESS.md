@@ -31,7 +31,7 @@ User will check back in ~2 hours: finish everything autonomously. Done: Phase 7 
 All phases 1-12 complete. See docs/FINAL-REPORT.md. Only business placeholders and real-environment checks remain.
 
 ## Phase 13+ (gap closing, see docs/GAP-ANALYSIS.md)
-- [ ] 13a Reviews, Gallery, FAQ pages; airflow + component explorer 3D
+- [x] 13a Reviews, Gallery, FAQ pages; airflow + component explorer 3D (browser-tested 14/14)
 - [ ] 13b Scheduling backend (technicians, slots, reschedule/cancel)
 - [ ] 13c Customer portal
 - [ ] 13d Technician portal

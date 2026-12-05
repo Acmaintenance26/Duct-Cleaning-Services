@@ -29,3 +29,14 @@ User will check back in ~2 hours: finish everything autonomously. Done: Phase 7 
 
 ## Status 2026-12-05
 All phases 1-12 complete. See docs/FINAL-REPORT.md. Only business placeholders and real-environment checks remain.
+
+## Phase 13+ (gap closing, see docs/GAP-ANALYSIS.md)
+- [ ] 13a Reviews, Gallery, FAQ pages; airflow + component explorer 3D
+- [ ] 13b Scheduling backend (technicians, slots, reschedule/cancel)
+- [ ] 13c Customer portal
+- [ ] 13d Technician portal
+- [ ] 13e B2B portal + tenant isolation
+- [ ] 13f Invoices, AMC, CRM follow-ups, reports
+- [ ] 13g Arabic RTL
+- [ ] 13h Payments + WhatsApp integration points (disabled)
+- [ ] 13i Research docs, Lighthouse, a11y, load test

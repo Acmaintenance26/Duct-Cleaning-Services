@@ -1,4 +1,4 @@
-import { Body, CanActivate, Controller, ExecutionContext, Get, HttpCode, Injectable, Post, Req, Res, UnauthorizedException, UseGuards } from "@nestjs/common";
+import { Body, CanActivate, Controller, ExecutionContext, Get, HttpCode, Injectable, Param, Post, StreamableFile, Req, Res, UnauthorizedException, UseGuards } from "@nestjs/common";
 import { ApiTags } from "@nestjs/swagger";
 import { Throttle } from "@nestjs/throttler";
 import { JwtService } from "@nestjs/jwt";
@@ -102,5 +102,19 @@ export class PortalController {
   @Get("quotations")
   quotations(@Req() req: PortalReq) {
     return this.portal.quotations(req.portalAccountId);
+  }
+
+  @UseGuards(PortalGuard)
+  @Get("bookings/:reference/report")
+  report(@Req() req: PortalReq, @Param("reference") reference: string) {
+    return this.portal.report(req.portalAccountId, reference);
+  }
+
+  @UseGuards(PortalGuard)
+  @Get("photos/:photoId")
+  async photo(@Req() req: PortalReq, @Param("photoId") photoId: string, @Res({ passthrough: true }) res: Response) {
+    const p = await this.portal.photo(req.portalAccountId, photoId);
+    res.set({ "Content-Type": p.mime, "Cache-Control": "private, max-age=300", "X-Content-Type-Options": "nosniff" });
+    return new StreamableFile(p.data);
   }
 }

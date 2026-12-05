@@ -410,6 +410,8 @@ export const ModelName = {
   Location: 'Location',
   PricingRule: 'PricingRule',
   Booking: 'Booking',
+  JobReport: 'JobReport',
+  JobPhoto: 'JobPhoto',
   BookingItem: 'BookingItem',
   Enquiry: 'Enquiry',
   Quotation: 'Quotation',
@@ -435,7 +437,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "role" | "permission" | "rolePermission" | "user" | "refreshToken" | "customer" | "customerAccount" | "customerRefreshToken" | "serviceCategory" | "service" | "location" | "pricingRule" | "booking" | "bookingItem" | "enquiry" | "quotation" | "review" | "blogCategory" | "blogPost" | "mediaAsset" | "contactMessage" | "notification" | "auditLog"
+    modelProps: "role" | "permission" | "rolePermission" | "user" | "refreshToken" | "customer" | "customerAccount" | "customerRefreshToken" | "serviceCategory" | "service" | "location" | "pricingRule" | "booking" | "jobReport" | "jobPhoto" | "bookingItem" | "enquiry" | "quotation" | "review" | "blogCategory" | "blogPost" | "mediaAsset" | "contactMessage" | "notification" | "auditLog"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1401,6 +1403,154 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    JobReport: {
+      payload: Prisma.$JobReportPayload<ExtArgs>
+      fields: Prisma.JobReportFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.JobReportFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobReportPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.JobReportFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobReportPayload>
+        }
+        findFirst: {
+          args: Prisma.JobReportFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobReportPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.JobReportFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobReportPayload>
+        }
+        findMany: {
+          args: Prisma.JobReportFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobReportPayload>[]
+        }
+        create: {
+          args: Prisma.JobReportCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobReportPayload>
+        }
+        createMany: {
+          args: Prisma.JobReportCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.JobReportCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobReportPayload>[]
+        }
+        delete: {
+          args: Prisma.JobReportDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobReportPayload>
+        }
+        update: {
+          args: Prisma.JobReportUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobReportPayload>
+        }
+        deleteMany: {
+          args: Prisma.JobReportDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.JobReportUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.JobReportUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobReportPayload>[]
+        }
+        upsert: {
+          args: Prisma.JobReportUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobReportPayload>
+        }
+        aggregate: {
+          args: Prisma.JobReportAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateJobReport>
+        }
+        groupBy: {
+          args: Prisma.JobReportGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobReportGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.JobReportCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobReportCountAggregateOutputType> | number
+        }
+      }
+    }
+    JobPhoto: {
+      payload: Prisma.$JobPhotoPayload<ExtArgs>
+      fields: Prisma.JobPhotoFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.JobPhotoFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.JobPhotoFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>
+        }
+        findFirst: {
+          args: Prisma.JobPhotoFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.JobPhotoFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>
+        }
+        findMany: {
+          args: Prisma.JobPhotoFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>[]
+        }
+        create: {
+          args: Prisma.JobPhotoCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>
+        }
+        createMany: {
+          args: Prisma.JobPhotoCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.JobPhotoCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>[]
+        }
+        delete: {
+          args: Prisma.JobPhotoDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>
+        }
+        update: {
+          args: Prisma.JobPhotoUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>
+        }
+        deleteMany: {
+          args: Prisma.JobPhotoDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.JobPhotoUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.JobPhotoUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>[]
+        }
+        upsert: {
+          args: Prisma.JobPhotoUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$JobPhotoPayload>
+        }
+        aggregate: {
+          args: Prisma.JobPhotoAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateJobPhoto>
+        }
+        groupBy: {
+          args: Prisma.JobPhotoGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobPhotoGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.JobPhotoCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.JobPhotoCountAggregateOutputType> | number
+        }
+      }
+    }
     BookingItem: {
       payload: Prisma.$BookingItemPayload<ExtArgs>
       fields: Prisma.BookingItemFieldRefs
@@ -2351,6 +2501,36 @@ export const BookingScalarFieldEnum = {
 export type BookingScalarFieldEnum = (typeof BookingScalarFieldEnum)[keyof typeof BookingScalarFieldEnum]
 
 
+export const JobReportScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  checklist: 'checklist',
+  workNotes: 'workNotes',
+  signatureName: 'signatureName',
+  signedAt: 'signedAt',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobReportScalarFieldEnum = (typeof JobReportScalarFieldEnum)[keyof typeof JobReportScalarFieldEnum]
+
+
+export const JobPhotoScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  kind: 'kind',
+  mime: 'mime',
+  sizeBytes: 'sizeBytes',
+  storedName: 'storedName',
+  uploadedById: 'uploadedById',
+  createdAt: 'createdAt'
+} as const
+
+export type JobPhotoScalarFieldEnum = (typeof JobPhotoScalarFieldEnum)[keyof typeof JobPhotoScalarFieldEnum]
+
+
 export const BookingItemScalarFieldEnum = {
   id: 'id',
   bookingId: 'bookingId',
@@ -2670,6 +2850,20 @@ export type ListEnumBookingStatusFieldRefInput<$PrismaModel> = FieldRefInputType
 
 
 /**
+ * Reference to a field of type 'PhotoKind'
+ */
+export type EnumPhotoKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PhotoKind'>
+    
+
+
+/**
+ * Reference to a field of type 'PhotoKind[]'
+ */
+export type ListEnumPhotoKindFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PhotoKind[]'>
+    
+
+
+/**
  * Reference to a field of type 'EnquiryStatus'
  */
 export type EnumEnquiryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'EnquiryStatus'>
@@ -2902,6 +3096,8 @@ export type GlobalOmitConfig = {
   location?: Prisma.LocationOmit
   pricingRule?: Prisma.PricingRuleOmit
   booking?: Prisma.BookingOmit
+  jobReport?: Prisma.JobReportOmit
+  jobPhoto?: Prisma.JobPhotoOmit
   bookingItem?: Prisma.BookingItemOmit
   enquiry?: Prisma.EnquiryOmit
   quotation?: Prisma.QuotationOmit

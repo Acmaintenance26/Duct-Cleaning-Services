@@ -11,6 +11,8 @@ interface Ctx {
   login: (email: string, password: string) => Promise<void>;
   logout: () => Promise<void>;
   call: <T>(path: string, init?: RequestInit) => Promise<T>;
+  upload: <T>(path: string, form: FormData) => Promise<T>;
+  blob: (path: string) => Promise<Blob>;
 }
 const AuthCtx = createContext<Ctx | null>(null);
 
@@ -53,6 +55,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return r.status === 204 ? (undefined as T) : ((await r.json()) as T);
   }, [raw, refresh]);
 
+  const upload = useCallback(async <T,>(path: string, form: FormData): Promise<T> => {
+    const go = () => fetch(`${API}${path}`, { method: "POST", body: form, credentials: "include", headers: token.current ? { authorization: `Bearer ${token.current}` } : {} });
+    let r = await go();
+    if (r.status === 401 && (await refresh())) r = await go();
+    if (!r.ok) {
+      let msg = "Upload failed";
+      try { const b = await r.json(); msg = typeof b.message === "string" ? b.message : msg; } catch {}
+      throw new ApiError(r.status, msg);
+    }
+    return (await r.json()) as T;
+  }, [refresh]);
+
+  const blob = useCallback(async (path: string): Promise<Blob> => {
+    const go = () => fetch(`${API}${path}`, { credentials: "include", headers: token.current ? { authorization: `Bearer ${token.current}` } : {} });
+    let r = await go();
+    if (r.status === 401 && (await refresh())) r = await go();
+    if (!r.ok) throw new ApiError(r.status, "Could not load file");
+    return r.blob();
+  }, [refresh]);
+
   const login = useCallback(async (email: string, password: string) => {
     const r = await raw("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) }, false);
     if (!r.ok) throw new ApiError(r.status, r.status === 401 ? "Invalid email or password" : "Login failed");
@@ -67,7 +89,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setMe(null);
   }, [raw]);
 
-  const value = useMemo(() => ({ me, ready, login, logout, call }), [me, ready, login, logout, call]);
+  const value = useMemo(() => ({ me, ready, login, logout, call, upload, blob }), [me, ready, login, logout, call, upload, blob]);
   return <AuthCtx.Provider value={value}>{children}</AuthCtx.Provider>;
 }
 

@@ -105,6 +105,16 @@ export type PricingRule = Prisma.PricingRuleModel
  */
 export type Booking = Prisma.BookingModel
 /**
+ * Model JobReport
+ * 
+ */
+export type JobReport = Prisma.JobReportModel
+/**
+ * Model JobPhoto
+ * 
+ */
+export type JobPhoto = Prisma.JobPhotoModel
+/**
  * Model BookingItem
  * 
  */

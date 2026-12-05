@@ -293,6 +293,8 @@ export type BookingWhereInput = {
   technician?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   items?: Prisma.BookingItemListRelationFilter
   quotation?: Prisma.XOR<Prisma.QuotationNullableScalarRelationFilter, Prisma.QuotationWhereInput> | null
+  report?: Prisma.XOR<Prisma.JobReportNullableScalarRelationFilter, Prisma.JobReportWhereInput> | null
+  photos?: Prisma.JobPhotoListRelationFilter
 }
 
 export type BookingOrderByWithRelationInput = {
@@ -315,6 +317,8 @@ export type BookingOrderByWithRelationInput = {
   technician?: Prisma.UserOrderByWithRelationInput
   items?: Prisma.BookingItemOrderByRelationAggregateInput
   quotation?: Prisma.QuotationOrderByWithRelationInput
+  report?: Prisma.JobReportOrderByWithRelationInput
+  photos?: Prisma.JobPhotoOrderByRelationAggregateInput
 }
 
 export type BookingWhereUniqueInput = Prisma.AtLeast<{
@@ -340,6 +344,8 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   technician?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   items?: Prisma.BookingItemListRelationFilter
   quotation?: Prisma.XOR<Prisma.QuotationNullableScalarRelationFilter, Prisma.QuotationWhereInput> | null
+  report?: Prisma.XOR<Prisma.JobReportNullableScalarRelationFilter, Prisma.JobReportWhereInput> | null
+  photos?: Prisma.JobPhotoListRelationFilter
 }, "id" | "reference">
 
 export type BookingOrderByWithAggregationInput = {
@@ -401,6 +407,8 @@ export type BookingCreateInput = {
   technician?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   items?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   quotation?: Prisma.QuotationCreateNestedOneWithoutBookingInput
+  report?: Prisma.JobReportCreateNestedOneWithoutBookingInput
+  photos?: Prisma.JobPhotoCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateInput = {
@@ -420,6 +428,8 @@ export type BookingUncheckedCreateInput = {
   updatedAt?: Date | string
   items?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   quotation?: Prisma.QuotationUncheckedCreateNestedOneWithoutBookingInput
+  report?: Prisma.JobReportUncheckedCreateNestedOneWithoutBookingInput
+  photos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUpdateInput = {
@@ -439,6 +449,8 @@ export type BookingUpdateInput = {
   technician?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   items?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   quotation?: Prisma.QuotationUpdateOneWithoutBookingNestedInput
+  report?: Prisma.JobReportUpdateOneWithoutBookingNestedInput
+  photos?: Prisma.JobPhotoUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateInput = {
@@ -458,6 +470,8 @@ export type BookingUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   quotation?: Prisma.QuotationUncheckedUpdateOneWithoutBookingNestedInput
+  report?: Prisma.JobReportUncheckedUpdateOneWithoutBookingNestedInput
+  photos?: Prisma.JobPhotoUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateManyInput = {
@@ -721,6 +735,34 @@ export type EnumBookingStatusFieldUpdateOperationsInput = {
   set?: $Enums.BookingStatus
 }
 
+export type BookingCreateNestedOneWithoutReportInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutReportInput, Prisma.BookingUncheckedCreateWithoutReportInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutReportInput
+  connect?: Prisma.BookingWhereUniqueInput
+}
+
+export type BookingUpdateOneRequiredWithoutReportNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutReportInput, Prisma.BookingUncheckedCreateWithoutReportInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutReportInput
+  upsert?: Prisma.BookingUpsertWithoutReportInput
+  connect?: Prisma.BookingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookingUpdateToOneWithWhereWithoutReportInput, Prisma.BookingUpdateWithoutReportInput>, Prisma.BookingUncheckedUpdateWithoutReportInput>
+}
+
+export type BookingCreateNestedOneWithoutPhotosInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutPhotosInput, Prisma.BookingUncheckedCreateWithoutPhotosInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutPhotosInput
+  connect?: Prisma.BookingWhereUniqueInput
+}
+
+export type BookingUpdateOneRequiredWithoutPhotosNestedInput = {
+  create?: Prisma.XOR<Prisma.BookingCreateWithoutPhotosInput, Prisma.BookingUncheckedCreateWithoutPhotosInput>
+  connectOrCreate?: Prisma.BookingCreateOrConnectWithoutPhotosInput
+  upsert?: Prisma.BookingUpsertWithoutPhotosInput
+  connect?: Prisma.BookingWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.BookingUpdateToOneWithWhereWithoutPhotosInput, Prisma.BookingUpdateWithoutPhotosInput>, Prisma.BookingUncheckedUpdateWithoutPhotosInput>
+}
+
 export type BookingCreateNestedOneWithoutItemsInput = {
   create?: Prisma.XOR<Prisma.BookingCreateWithoutItemsInput, Prisma.BookingUncheckedCreateWithoutItemsInput>
   connectOrCreate?: Prisma.BookingCreateOrConnectWithoutItemsInput
@@ -767,6 +809,8 @@ export type BookingCreateWithoutTechnicianInput = {
   location?: Prisma.LocationCreateNestedOneWithoutBookingsInput
   items?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   quotation?: Prisma.QuotationCreateNestedOneWithoutBookingInput
+  report?: Prisma.JobReportCreateNestedOneWithoutBookingInput
+  photos?: Prisma.JobPhotoCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutTechnicianInput = {
@@ -785,6 +829,8 @@ export type BookingUncheckedCreateWithoutTechnicianInput = {
   updatedAt?: Date | string
   items?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   quotation?: Prisma.QuotationUncheckedCreateNestedOneWithoutBookingInput
+  report?: Prisma.JobReportUncheckedCreateNestedOneWithoutBookingInput
+  photos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutTechnicianInput = {
@@ -849,6 +895,8 @@ export type BookingCreateWithoutCustomerInput = {
   technician?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   items?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   quotation?: Prisma.QuotationCreateNestedOneWithoutBookingInput
+  report?: Prisma.JobReportCreateNestedOneWithoutBookingInput
+  photos?: Prisma.JobPhotoCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutCustomerInput = {
@@ -867,6 +915,8 @@ export type BookingUncheckedCreateWithoutCustomerInput = {
   updatedAt?: Date | string
   items?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   quotation?: Prisma.QuotationUncheckedCreateNestedOneWithoutBookingInput
+  report?: Prisma.JobReportUncheckedCreateNestedOneWithoutBookingInput
+  photos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutCustomerInput = {
@@ -911,6 +961,8 @@ export type BookingCreateWithoutLocationInput = {
   technician?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   items?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
   quotation?: Prisma.QuotationCreateNestedOneWithoutBookingInput
+  report?: Prisma.JobReportCreateNestedOneWithoutBookingInput
+  photos?: Prisma.JobPhotoCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutLocationInput = {
@@ -929,6 +981,8 @@ export type BookingUncheckedCreateWithoutLocationInput = {
   updatedAt?: Date | string
   items?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
   quotation?: Prisma.QuotationUncheckedCreateNestedOneWithoutBookingInput
+  report?: Prisma.JobReportUncheckedCreateNestedOneWithoutBookingInput
+  photos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutLocationInput = {
@@ -957,6 +1011,198 @@ export type BookingUpdateManyWithWhereWithoutLocationInput = {
   data: Prisma.XOR<Prisma.BookingUpdateManyMutationInput, Prisma.BookingUncheckedUpdateManyWithoutLocationInput>
 }
 
+export type BookingCreateWithoutReportInput = {
+  id?: string
+  reference: string
+  propertyType: $Enums.PropertyType
+  address?: string | null
+  scheduledAt: Date | string
+  durationMin?: number
+  status?: $Enums.BookingStatus
+  internalNotes?: string | null
+  customerNotes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  customer: Prisma.CustomerCreateNestedOneWithoutBookingsInput
+  location?: Prisma.LocationCreateNestedOneWithoutBookingsInput
+  technician?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
+  items?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
+  quotation?: Prisma.QuotationCreateNestedOneWithoutBookingInput
+  photos?: Prisma.JobPhotoCreateNestedManyWithoutBookingInput
+}
+
+export type BookingUncheckedCreateWithoutReportInput = {
+  id?: string
+  reference: string
+  customerId: string
+  locationId?: string | null
+  propertyType: $Enums.PropertyType
+  address?: string | null
+  scheduledAt: Date | string
+  durationMin?: number
+  status?: $Enums.BookingStatus
+  technicianId?: string | null
+  internalNotes?: string | null
+  customerNotes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
+  quotation?: Prisma.QuotationUncheckedCreateNestedOneWithoutBookingInput
+  photos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutBookingInput
+}
+
+export type BookingCreateOrConnectWithoutReportInput = {
+  where: Prisma.BookingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookingCreateWithoutReportInput, Prisma.BookingUncheckedCreateWithoutReportInput>
+}
+
+export type BookingUpsertWithoutReportInput = {
+  update: Prisma.XOR<Prisma.BookingUpdateWithoutReportInput, Prisma.BookingUncheckedUpdateWithoutReportInput>
+  create: Prisma.XOR<Prisma.BookingCreateWithoutReportInput, Prisma.BookingUncheckedCreateWithoutReportInput>
+  where?: Prisma.BookingWhereInput
+}
+
+export type BookingUpdateToOneWithWhereWithoutReportInput = {
+  where?: Prisma.BookingWhereInput
+  data: Prisma.XOR<Prisma.BookingUpdateWithoutReportInput, Prisma.BookingUncheckedUpdateWithoutReportInput>
+}
+
+export type BookingUpdateWithoutReportInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutBookingsNestedInput
+  location?: Prisma.LocationUpdateOneWithoutBookingsNestedInput
+  technician?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
+  items?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
+  quotation?: Prisma.QuotationUpdateOneWithoutBookingNestedInput
+  photos?: Prisma.JobPhotoUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingUncheckedUpdateWithoutReportInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
+  quotation?: Prisma.QuotationUncheckedUpdateOneWithoutBookingNestedInput
+  photos?: Prisma.JobPhotoUncheckedUpdateManyWithoutBookingNestedInput
+}
+
+export type BookingCreateWithoutPhotosInput = {
+  id?: string
+  reference: string
+  propertyType: $Enums.PropertyType
+  address?: string | null
+  scheduledAt: Date | string
+  durationMin?: number
+  status?: $Enums.BookingStatus
+  internalNotes?: string | null
+  customerNotes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  customer: Prisma.CustomerCreateNestedOneWithoutBookingsInput
+  location?: Prisma.LocationCreateNestedOneWithoutBookingsInput
+  technician?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
+  items?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
+  quotation?: Prisma.QuotationCreateNestedOneWithoutBookingInput
+  report?: Prisma.JobReportCreateNestedOneWithoutBookingInput
+}
+
+export type BookingUncheckedCreateWithoutPhotosInput = {
+  id?: string
+  reference: string
+  customerId: string
+  locationId?: string | null
+  propertyType: $Enums.PropertyType
+  address?: string | null
+  scheduledAt: Date | string
+  durationMin?: number
+  status?: $Enums.BookingStatus
+  technicianId?: string | null
+  internalNotes?: string | null
+  customerNotes?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  items?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
+  quotation?: Prisma.QuotationUncheckedCreateNestedOneWithoutBookingInput
+  report?: Prisma.JobReportUncheckedCreateNestedOneWithoutBookingInput
+}
+
+export type BookingCreateOrConnectWithoutPhotosInput = {
+  where: Prisma.BookingWhereUniqueInput
+  create: Prisma.XOR<Prisma.BookingCreateWithoutPhotosInput, Prisma.BookingUncheckedCreateWithoutPhotosInput>
+}
+
+export type BookingUpsertWithoutPhotosInput = {
+  update: Prisma.XOR<Prisma.BookingUpdateWithoutPhotosInput, Prisma.BookingUncheckedUpdateWithoutPhotosInput>
+  create: Prisma.XOR<Prisma.BookingCreateWithoutPhotosInput, Prisma.BookingUncheckedCreateWithoutPhotosInput>
+  where?: Prisma.BookingWhereInput
+}
+
+export type BookingUpdateToOneWithWhereWithoutPhotosInput = {
+  where?: Prisma.BookingWhereInput
+  data: Prisma.XOR<Prisma.BookingUpdateWithoutPhotosInput, Prisma.BookingUncheckedUpdateWithoutPhotosInput>
+}
+
+export type BookingUpdateWithoutPhotosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  customer?: Prisma.CustomerUpdateOneRequiredWithoutBookingsNestedInput
+  location?: Prisma.LocationUpdateOneWithoutBookingsNestedInput
+  technician?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
+  items?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
+  quotation?: Prisma.QuotationUpdateOneWithoutBookingNestedInput
+  report?: Prisma.JobReportUpdateOneWithoutBookingNestedInput
+}
+
+export type BookingUncheckedUpdateWithoutPhotosInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  reference?: Prisma.StringFieldUpdateOperationsInput | string
+  customerId?: Prisma.StringFieldUpdateOperationsInput | string
+  locationId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
+  address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
+  technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  items?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
+  quotation?: Prisma.QuotationUncheckedUpdateOneWithoutBookingNestedInput
+  report?: Prisma.JobReportUncheckedUpdateOneWithoutBookingNestedInput
+}
+
 export type BookingCreateWithoutItemsInput = {
   id?: string
   reference: string
@@ -973,6 +1219,8 @@ export type BookingCreateWithoutItemsInput = {
   location?: Prisma.LocationCreateNestedOneWithoutBookingsInput
   technician?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   quotation?: Prisma.QuotationCreateNestedOneWithoutBookingInput
+  report?: Prisma.JobReportCreateNestedOneWithoutBookingInput
+  photos?: Prisma.JobPhotoCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutItemsInput = {
@@ -991,6 +1239,8 @@ export type BookingUncheckedCreateWithoutItemsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   quotation?: Prisma.QuotationUncheckedCreateNestedOneWithoutBookingInput
+  report?: Prisma.JobReportUncheckedCreateNestedOneWithoutBookingInput
+  photos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutItemsInput = {
@@ -1025,6 +1275,8 @@ export type BookingUpdateWithoutItemsInput = {
   location?: Prisma.LocationUpdateOneWithoutBookingsNestedInput
   technician?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   quotation?: Prisma.QuotationUpdateOneWithoutBookingNestedInput
+  report?: Prisma.JobReportUpdateOneWithoutBookingNestedInput
+  photos?: Prisma.JobPhotoUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutItemsInput = {
@@ -1043,6 +1295,8 @@ export type BookingUncheckedUpdateWithoutItemsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   quotation?: Prisma.QuotationUncheckedUpdateOneWithoutBookingNestedInput
+  report?: Prisma.JobReportUncheckedUpdateOneWithoutBookingNestedInput
+  photos?: Prisma.JobPhotoUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateWithoutQuotationInput = {
@@ -1061,6 +1315,8 @@ export type BookingCreateWithoutQuotationInput = {
   location?: Prisma.LocationCreateNestedOneWithoutBookingsInput
   technician?: Prisma.UserCreateNestedOneWithoutAssignedBookingsInput
   items?: Prisma.BookingItemCreateNestedManyWithoutBookingInput
+  report?: Prisma.JobReportCreateNestedOneWithoutBookingInput
+  photos?: Prisma.JobPhotoCreateNestedManyWithoutBookingInput
 }
 
 export type BookingUncheckedCreateWithoutQuotationInput = {
@@ -1079,6 +1335,8 @@ export type BookingUncheckedCreateWithoutQuotationInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   items?: Prisma.BookingItemUncheckedCreateNestedManyWithoutBookingInput
+  report?: Prisma.JobReportUncheckedCreateNestedOneWithoutBookingInput
+  photos?: Prisma.JobPhotoUncheckedCreateNestedManyWithoutBookingInput
 }
 
 export type BookingCreateOrConnectWithoutQuotationInput = {
@@ -1113,6 +1371,8 @@ export type BookingUpdateWithoutQuotationInput = {
   location?: Prisma.LocationUpdateOneWithoutBookingsNestedInput
   technician?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   items?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
+  report?: Prisma.JobReportUpdateOneWithoutBookingNestedInput
+  photos?: Prisma.JobPhotoUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutQuotationInput = {
@@ -1131,6 +1391,8 @@ export type BookingUncheckedUpdateWithoutQuotationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
+  report?: Prisma.JobReportUncheckedUpdateOneWithoutBookingNestedInput
+  photos?: Prisma.JobPhotoUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingCreateManyTechnicianInput = {
@@ -1165,6 +1427,8 @@ export type BookingUpdateWithoutTechnicianInput = {
   location?: Prisma.LocationUpdateOneWithoutBookingsNestedInput
   items?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   quotation?: Prisma.QuotationUpdateOneWithoutBookingNestedInput
+  report?: Prisma.JobReportUpdateOneWithoutBookingNestedInput
+  photos?: Prisma.JobPhotoUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutTechnicianInput = {
@@ -1183,6 +1447,8 @@ export type BookingUncheckedUpdateWithoutTechnicianInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   quotation?: Prisma.QuotationUncheckedUpdateOneWithoutBookingNestedInput
+  report?: Prisma.JobReportUncheckedUpdateOneWithoutBookingNestedInput
+  photos?: Prisma.JobPhotoUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutTechnicianInput = {
@@ -1233,6 +1499,8 @@ export type BookingUpdateWithoutCustomerInput = {
   technician?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   items?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   quotation?: Prisma.QuotationUpdateOneWithoutBookingNestedInput
+  report?: Prisma.JobReportUpdateOneWithoutBookingNestedInput
+  photos?: Prisma.JobPhotoUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutCustomerInput = {
@@ -1251,6 +1519,8 @@ export type BookingUncheckedUpdateWithoutCustomerInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   quotation?: Prisma.QuotationUncheckedUpdateOneWithoutBookingNestedInput
+  report?: Prisma.JobReportUncheckedUpdateOneWithoutBookingNestedInput
+  photos?: Prisma.JobPhotoUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutCustomerInput = {
@@ -1301,6 +1571,8 @@ export type BookingUpdateWithoutLocationInput = {
   technician?: Prisma.UserUpdateOneWithoutAssignedBookingsNestedInput
   items?: Prisma.BookingItemUpdateManyWithoutBookingNestedInput
   quotation?: Prisma.QuotationUpdateOneWithoutBookingNestedInput
+  report?: Prisma.JobReportUpdateOneWithoutBookingNestedInput
+  photos?: Prisma.JobPhotoUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateWithoutLocationInput = {
@@ -1319,6 +1591,8 @@ export type BookingUncheckedUpdateWithoutLocationInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   items?: Prisma.BookingItemUncheckedUpdateManyWithoutBookingNestedInput
   quotation?: Prisma.QuotationUncheckedUpdateOneWithoutBookingNestedInput
+  report?: Prisma.JobReportUncheckedUpdateOneWithoutBookingNestedInput
+  photos?: Prisma.JobPhotoUncheckedUpdateManyWithoutBookingNestedInput
 }
 
 export type BookingUncheckedUpdateManyWithoutLocationInput = {
@@ -1344,10 +1618,12 @@ export type BookingUncheckedUpdateManyWithoutLocationInput = {
 
 export type BookingCountOutputType = {
   items: number
+  photos: number
 }
 
 export type BookingCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | BookingCountOutputTypeCountItemsArgs
+  photos?: boolean | BookingCountOutputTypeCountPhotosArgs
 }
 
 /**
@@ -1365,6 +1641,13 @@ export type BookingCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
  */
 export type BookingCountOutputTypeCountItemsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.BookingItemWhereInput
+}
+
+/**
+ * BookingCountOutputType without action
+ */
+export type BookingCountOutputTypeCountPhotosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobPhotoWhereInput
 }
 
 
@@ -1388,6 +1671,8 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   technician?: boolean | Prisma.Booking$technicianArgs<ExtArgs>
   items?: boolean | Prisma.Booking$itemsArgs<ExtArgs>
   quotation?: boolean | Prisma.Booking$quotationArgs<ExtArgs>
+  report?: boolean | Prisma.Booking$reportArgs<ExtArgs>
+  photos?: boolean | Prisma.Booking$photosArgs<ExtArgs>
   _count?: boolean | Prisma.BookingCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["booking"]>
 
@@ -1455,6 +1740,8 @@ export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
   technician?: boolean | Prisma.Booking$technicianArgs<ExtArgs>
   items?: boolean | Prisma.Booking$itemsArgs<ExtArgs>
   quotation?: boolean | Prisma.Booking$quotationArgs<ExtArgs>
+  report?: boolean | Prisma.Booking$reportArgs<ExtArgs>
+  photos?: boolean | Prisma.Booking$photosArgs<ExtArgs>
   _count?: boolean | Prisma.BookingCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type BookingIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1476,6 +1763,8 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     technician: Prisma.$UserPayload<ExtArgs> | null
     items: Prisma.$BookingItemPayload<ExtArgs>[]
     quotation: Prisma.$QuotationPayload<ExtArgs> | null
+    report: Prisma.$JobReportPayload<ExtArgs> | null
+    photos: Prisma.$JobPhotoPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1891,6 +2180,8 @@ export interface Prisma__BookingClient<T, Null = never, ExtArgs extends runtime.
   technician<T extends Prisma.Booking$technicianArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$technicianArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   items<T extends Prisma.Booking$itemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$itemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BookingItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   quotation<T extends Prisma.Booking$quotationArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$quotationArgs<ExtArgs>>): Prisma.Prisma__QuotationClient<runtime.Types.Result.GetResult<Prisma.$QuotationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  report<T extends Prisma.Booking$reportArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$reportArgs<ExtArgs>>): Prisma.Prisma__JobReportClient<runtime.Types.Result.GetResult<Prisma.$JobReportPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  photos<T extends Prisma.Booking$photosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Booking$photosArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPhotoPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2413,6 +2704,49 @@ export type Booking$quotationArgs<ExtArgs extends runtime.Types.Extensions.Inter
    */
   include?: Prisma.QuotationInclude<ExtArgs> | null
   where?: Prisma.QuotationWhereInput
+}
+
+/**
+ * Booking.report
+ */
+export type Booking$reportArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobReport
+   */
+  select?: Prisma.JobReportSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobReport
+   */
+  omit?: Prisma.JobReportOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobReportInclude<ExtArgs> | null
+  where?: Prisma.JobReportWhereInput
+}
+
+/**
+ * Booking.photos
+ */
+export type Booking$photosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobPhoto
+   */
+  select?: Prisma.JobPhotoSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobPhoto
+   */
+  omit?: Prisma.JobPhotoOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobPhotoInclude<ExtArgs> | null
+  where?: Prisma.JobPhotoWhereInput
+  orderBy?: Prisma.JobPhotoOrderByWithRelationInput | Prisma.JobPhotoOrderByWithRelationInput[]
+  cursor?: Prisma.JobPhotoWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobPhotoScalarFieldEnum | Prisma.JobPhotoScalarFieldEnum[]
 }
 
 /**

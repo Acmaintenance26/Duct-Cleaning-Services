@@ -63,6 +63,14 @@ export const PricingMethod = {
 export type PricingMethod = (typeof PricingMethod)[keyof typeof PricingMethod]
 
 
+export const PhotoKind = {
+  BEFORE: 'BEFORE',
+  AFTER: 'AFTER'
+} as const
+
+export type PhotoKind = (typeof PhotoKind)[keyof typeof PhotoKind]
+
+
 export const PostStatus = {
   DRAFT: 'DRAFT',
   PUBLISHED: 'PUBLISHED'

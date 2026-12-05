@@ -3,6 +3,7 @@ import { JwtService } from "@nestjs/jwt";
 import * as argon2 from "argon2";
 import { createHash, randomBytes } from "crypto";
 import { PrismaService } from "../database/prisma.service";
+import { StorageService } from "../storage/storage.service";
 
 const REFRESH_DAYS = 14;
 const hashToken = (t: string) => createHash("sha256").update(t).digest("hex");
@@ -21,7 +22,7 @@ export const portalSecret = () => `${process.env.JWT_ACCESS_SECRET}:customer`;
 
 @Injectable()
 export class PortalService {
-  constructor(private readonly prisma: PrismaService, private readonly jwt: JwtService) {}
+  constructor(private readonly prisma: PrismaService, private readonly jwt: JwtService, private readonly storage: StorageService) {}
 
   private async issue(account: { id: string; email: string; name: string }) {
     const accessToken = await this.jwt.signAsync({ sub: account.id, aud: "customer" } satisfies PortalPayload, { secret: portalSecret(), expiresIn: "30m" });
@@ -120,5 +121,38 @@ export class PortalService {
       validUntil: q.validUntil,
       createdAt: q.createdAt,
     }));
+  }
+
+  /** The signed-in customer's own completed job report. Another customer's reference returns 404. */
+  async report(accountId: string, reference: string) {
+    const acc = await this.prisma.customerAccount.findUnique({ where: { id: accountId } });
+    if (!acc?.customerId) throw new NotFoundException();
+    const b = await this.prisma.booking.findFirst({
+      where: { reference: reference.toUpperCase(), customerId: acc.customerId, status: "COMPLETED" },
+      include: { report: true, photos: { orderBy: { createdAt: "asc" } }, items: { include: { service: { select: { name: true } } } }, technician: { select: { name: true } }, location: { select: { name: true } } },
+    });
+    if (!b?.report) throw new NotFoundException();
+    return {
+      reference: b.reference,
+      services: b.items.map((i) => i.service.name),
+      scheduledAt: b.scheduledAt,
+      area: b.location?.name ?? null,
+      technician: b.technician?.name ?? null,
+      startedAt: b.report.startedAt,
+      completedAt: b.report.completedAt,
+      checklist: b.report.checklist,
+      workNotes: b.report.workNotes,
+      signedBy: b.report.signatureName,
+      signedAt: b.report.signedAt,
+      photos: b.photos.map((p) => ({ id: p.id, kind: p.kind })),
+    };
+  }
+
+  async photo(accountId: string, photoId: string) {
+    const acc = await this.prisma.customerAccount.findUnique({ where: { id: accountId } });
+    if (!acc?.customerId) throw new NotFoundException();
+    const p = await this.prisma.jobPhoto.findFirst({ where: { id: photoId, booking: { customerId: acc.customerId, status: "COMPLETED" } } });
+    if (!p) throw new NotFoundException();
+    return { mime: p.mime, data: await this.storage.read(p.storedName) };
   }
 }

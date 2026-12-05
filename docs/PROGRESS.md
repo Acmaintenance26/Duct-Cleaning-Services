@@ -34,7 +34,7 @@ All phases 1-12 complete. See docs/FINAL-REPORT.md. Only business placeholders a
 - [x] 13a Reviews, Gallery, FAQ pages; airflow + component explorer 3D (browser-tested 14/14)
 - [x] 13b Scheduling backend (technicians, slots, reschedule/cancel). DB e2e 42/42, full-stack e2e 25/25, unit 23 backend
 - [x] 13c Customer portal (register, login, link booking by reference+phone, bookings, quotations). Remaining portal items depend on 13f: invoices, reports, photos, warranty, AMC, properties. DB e2e 62/62, stack e2e 32/32
-- [ ] 13d Technician portal
+- [x] 13d Technician portal (assigned jobs, start, checklist, before/after photos, notes, customer sign-off name, completion rules, customer service report). DB e2e 85/85, stack e2e 42/42 incl. real browser flow
 - [ ] 13e B2B portal + tenant isolation
 - [ ] 13f Invoices, AMC, CRM follow-ups, reports
 - [ ] 13g Arabic RTL

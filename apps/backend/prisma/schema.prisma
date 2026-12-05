@@ -47,6 +47,11 @@ enum PricingMethod {
   PER_SYSTEM
 }
 
+enum PhotoKind {
+  BEFORE
+  AFTER
+}
+
 enum PostStatus {
   DRAFT
   PUBLISHED
@@ -240,9 +245,39 @@ model Booking {
 
   items      BookingItem[]
   quotation  Quotation?
+  report     JobReport?
+  photos     JobPhoto[]
 
   @@index([status, scheduledAt])
   @@index([customerId])
+}
+
+model JobReport {
+  id            String    @id @default(cuid())
+  bookingId     String    @unique
+  booking       Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  checklist     Json      @default("[]")
+  workNotes     String?
+  signatureName String?
+  signedAt      DateTime?
+  startedAt     DateTime?
+  completedAt   DateTime?
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model JobPhoto {
+  id           String    @id @default(cuid())
+  bookingId    String
+  booking      Booking   @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  kind         PhotoKind
+  mime         String
+  sizeBytes    Int
+  storedName   String    @unique
+  uploadedById String
+  createdAt    DateTime  @default(now())
+
+  @@index([bookingId])
 }
 
 model BookingItem {

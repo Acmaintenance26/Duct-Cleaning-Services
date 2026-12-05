@@ -37,3 +37,6 @@ Adds `Booking.durationMin` (default 120) and `Service.durationMin` (nullable). W
 
 ## Migration 20261205130000_customer_portal
 Adds `CustomerAccount` and `CustomerRefreshToken`. Written by hand; run `prisma migrate deploy` against a real database.
+
+## Migration 20261205140000_job_reports
+Adds enum `PhotoKind`, tables `JobReport` and `JobPhoto`. Written by hand; run `prisma migrate deploy` against a real database.

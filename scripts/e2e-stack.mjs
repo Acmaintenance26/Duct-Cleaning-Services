@@ -24,9 +24,9 @@ try {
   await server.initialise(); await server.start(); await server.createDatabase("duct");
   const dbUrl = `postgresql://duct:ductpw@localhost:${PORT.db}/duct`;
   const c = new pg.Client({ connectionString: dbUrl }); await c.connect();
-  await c.query(readFileSync(root + "apps/backend/prisma/migrations/20261205000000_init/migration.sql", "utf8")); await c.query(readFileSync(root + "apps/backend/prisma/migrations/20261205120000_scheduling/migration.sql", "utf8")); await c.query(readFileSync(root + "apps/backend/prisma/migrations/20261205130000_customer_portal/migration.sql", "utf8")); await c.end();
+  await c.query(readFileSync(root + "apps/backend/prisma/migrations/20261205000000_init/migration.sql", "utf8")); await c.query(readFileSync(root + "apps/backend/prisma/migrations/20261205120000_scheduling/migration.sql", "utf8")); await c.query(readFileSync(root + "apps/backend/prisma/migrations/20261205130000_customer_portal/migration.sql", "utf8")); await c.query(readFileSync(root + "apps/backend/prisma/migrations/20261205140000_job_reports/migration.sql", "utf8")); await c.end();
 
-  const apiEnv = { DATABASE_URL: dbUrl, JWT_ACCESS_SECRET: "stack-secret-stack-secret-stack-secret", ADMIN_EMAIL: "admin@example.test", ADMIN_PASSWORD: "Stack-Password-12345", PORT: String(PORT.api), CORS_ORIGINS: `http://localhost:${PORT.web},http://localhost:${PORT.admin}`, NODE_ENV: "development" };
+  const apiEnv = { UPLOAD_DIR: "/tmp/duct-stack-uploads", DATABASE_URL: dbUrl, JWT_ACCESS_SECRET: "stack-secret-stack-secret-stack-secret", ADMIN_EMAIL: "admin@example.test", ADMIN_PASSWORD: "Stack-Password-12345", PORT: String(PORT.api), CORS_ORIGINS: `http://localhost:${PORT.web},http://localhost:${PORT.admin}`, NODE_ENV: "development" };
   run("npx ts-node prisma/seed.ts", root + "apps/backend", apiEnv);
   const apiUrl = `http://localhost:${PORT.api}/api/v1`;
 
@@ -48,7 +48,7 @@ try {
   const errs = []; cust.on("pageerror", (e) => errs.push(e.message));
   await cust.goto(web("/pricing")); await cust.waitForTimeout(1500);
   check("estimator reaches API and asks for a quotation when no rules", await cust.getByText("We price duct cleaning after learning").isVisible());
-  await cust.goto(web("/booking"));
+    await cust.goto(web("/booking")); await cust.waitForLoadState("networkidle"); await cust.waitForTimeout(1500);
   await cust.fill("#name", "Stack Test"); await cust.fill("#phone", "+971501112233");
   const d = new Date(Date.now() + 3 * 864e5); d.setMinutes(0);
   await cust.fill("#date", d.toISOString().slice(0, 10));
@@ -108,6 +108,59 @@ try {
   await cust.getByRole("button", { name: "Sign out" }).click();
   await cust.getByRole("button", { name: "Sign in" }).first().waitFor({ timeout: 10000 });
   check("customer can sign out", true);
+
+  // --- technician completes a job; the customer sees the report ---
+  const dayJ = new Date(Date.now() + 5 * 864e5 + 4 * 3600e3).toISOString().slice(0, 10);
+  const av = await (await fetch(`${API}/availability?date=${dayJ}&serviceSlug=duct-cleaning-dubai`)).json();
+  const bk = await (await fetch(API + "/bookings", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Stack Test", phone: "+971501112233", propertyType: "VILLA", scheduledAt: av.slots[0].start, items: [{ serviceSlug: "duct-cleaning-dubai", quantity: 1 }] }) })).json();
+  const AH = { "content-type": "application/json", authorization: "Bearer " + lg.accessToken };
+  const list = await (await fetch(`${API}/admin/bookings?search=${bk.reference}`, { headers: AH })).json();
+  const techUsers = await (await fetch(`${API}/admin/technicians`, { headers: AH })).json();
+  const asg = await fetch(`${API}/admin/bookings/${list.data[0].id}`, { method: "PATCH", headers: AH, body: JSON.stringify({ technicianId: techUsers[0].id, status: "ASSIGNED" }) });
+  check("job assigned to the technician for the browser flow", asg.status === 200);
+
+  const tctx = await browser.newContext({ viewport: { width: 420, height: 900 } });
+  const tp = await tctx.newPage();
+  tp.on("pageerror", (e) => pageErrors.push(String(e)));
+  await tp.goto(adm("/login"));
+  await tp.fill("input[type=email]", "tech@example.test"); await tp.fill("input[type=password]", "Tech-Password-12345");
+  await tp.getByRole("button", { name: /sign in/i }).click();
+  await tp.getByRole("heading", { name: "My jobs" }).waitFor({ timeout: 15000 });
+  check("technician login lands on My jobs", true);
+  await tp.fill("#d", dayJ);
+  await tp.getByText(bk.reference).waitFor({ timeout: 10000 });
+  check("technician sees the assigned job", true);
+  await tp.getByText(bk.reference).click();
+  await tp.getByRole("button", { name: "Start job" }).click();
+  await tp.getByRole("heading", { name: "Checklist" }).waitFor({ timeout: 10000 });
+  const boxes = tp.locator("input[type=checkbox]");
+  check("checklist loads with 6 items", (await boxes.count()) === 6);
+  const png = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==", "base64");
+  await tp.locator("input[type=file]").nth(0).setInputFiles({ name: "before.png", mimeType: "image/png", buffer: png });
+  await tp.locator("section[aria-label=Photos] img").first().waitFor({ timeout: 10000 });
+  await tp.locator("input[type=file]").nth(1).setInputFiles({ name: "after.png", mimeType: "image/png", buffer: png });
+  await tp.waitForFunction(() => document.querySelectorAll("section[aria-label=Photos] img").length === 2, null, { timeout: 10000 });
+  check("before and after photos upload and display", true);
+  await tp.getByRole("button", { name: "Complete job" }).click();
+  await tp.getByText(/Complete every checklist item first/).waitFor({ timeout: 10000 });
+  check("cannot complete with unfinished checklist", true);
+  for (let n = 0; n < 6; n++) { await boxes.nth(n).click({ force: true }); await tp.waitForFunction((i) => document.querySelectorAll("input[type=checkbox]")[i].checked, n, { timeout: 10000 }); }
+  await tp.fill("#notes", "Cleaned all outlets."); await tp.fill("#sig", "Stack Test");
+  await tp.getByRole("button", { name: "Complete job" }).click();
+  await tp.getByText(/Job completed/).waitFor({ timeout: 15000 });
+  check("technician completes the job", true);
+  await tctx.close();
+
+  await cust.goto(web("/account"));
+  await cust.fill("#email", "portal@example.test"); await cust.fill("#password", "Portal-Password-12345");
+  await cust.locator("form[aria-label='Sign in'] button[type=submit]").click();
+  await cust.getByText("Signed in as").waitFor({ timeout: 15000 });
+  await cust.getByRole("link", { name: "View service report" }).first().click();
+  await cust.getByRole("heading", { name: new RegExp("Service report " + bk.reference) }).waitFor({ timeout: 15000 });
+  check("customer sees the completed service report", true);
+  await cust.waitForFunction(() => document.querySelectorAll("article img").length === 2, null, { timeout: 15000 });
+  check("customer sees before and after photos", true);
+  check("report shows the sign-off and a no-guarantee note", await cust.getByText(/Signed off by Stack Test/).isVisible() && await cust.getByText(/not a warranty/).isVisible());
   await cust.goto(web("/contact")); await cust.fill("#c-name", "Stack Test"); await cust.fill("#c-msg", "Hello, question about ducts");
   await cust.getByRole("button", { name: "Send message" }).click();
   await cust.getByText("Thank you. Your message has been received.").waitFor({ timeout: 15000 });
@@ -123,8 +176,8 @@ try {
   await ad.getByRole("heading", { name: "Dashboard" }).waitFor({ timeout: 15000 });
   await ad.getByText("Total bookings").waitFor({ timeout: 15000 });
   check("admin login works and dashboard loads", true);
-  await ad.waitForFunction(() => document.querySelector("p.text-3xl")?.textContent === "2", null, { timeout: 15000 }).catch(() => {});
-  check("dashboard counts the new pending booking", (await ad.locator("p.text-3xl").first().innerText()) === "2");
+  await ad.waitForFunction(() => document.querySelector("p.text-3xl")?.textContent === "3", null, { timeout: 15000 }).catch(() => {});
+  check("dashboard counts the new pending booking", (await ad.locator("p.text-3xl").first().innerText()) === "3");
   await ad.reload(); await ad.getByRole("heading", { name: "Dashboard" }).waitFor({ timeout: 15000 });
   check("session survives reload via refresh cookie", true);
   await ad.getByRole("link", { name: "Bookings" }).click();
@@ -144,7 +197,7 @@ try {
   await cust.goto(web("/pricing")); await cust.fill("#vents", "6"); await cust.waitForTimeout(2000);
   check("public estimator now shows computed estimate", await cust.getByText("AED 60").first().isVisible());
   check("estimate carries the disclaimer", await cust.getByText(/not a confirmed quotation/).first().isVisible());
-  await ad.getByRole("link", { name: "Audit log" }).click(); await ad.getByText("booking.update").waitFor({ timeout: 10000 });
+  await ad.getByRole("link", { name: "Audit log" }).click(); await ad.getByText("booking.update").first().waitFor({ timeout: 10000 });
   check("audit log shows admin actions", true);
   await ad.getByRole("button", { name: "Sign out" }).click(); await ad.waitForURL(/\/login/);
   check("sign out returns to login", true);

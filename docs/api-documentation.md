@@ -75,3 +75,14 @@ Separate from staff auth. Customer access tokens are signed with a different sec
 - `POST /portal/link-booking {reference, phone}`: an account sees bookings only after proving ownership with a booking reference AND the phone used. Registering an email alone never exposes anyone's data. A booking already linked to another account returns 409.
 - The customer id always comes from the account, never from the request. Internal notes and customer ids are never returned. An unconfirmed estimate is never presented as a confirmed price.
 - Not yet available in the portal (modules not built): invoices, job reports, service photos, warranty records, AMC contracts, property records.
+
+## Technician (`/api/v1/tech`, roles TECHNICIAN/ADMIN/MANAGER/SUPER_ADMIN)
+Technicians only see jobs assigned to them (others return 404).
+- `GET /tech/jobs?date=`, `GET /tech/jobs/:id`
+- `POST /tech/jobs/:id/start`
+- `PUT /tech/jobs/:id/report` (checklist ticks by label, work notes, sign-off name; labels cannot be injected)
+- `POST /tech/jobs/:id/photos?kind=BEFORE|AFTER` (multipart `file`; JPEG/PNG/WebP detected by magic bytes, max 5 MB, random stored names)
+- `GET /tech/jobs/:id/photos/:photoId`
+- `POST /tech/jobs/:id/complete` requires every checklist item done and at least one BEFORE and one AFTER photo.
+- Customer side: `GET /portal/bookings/:reference/report` and `GET /portal/photos/:photoId`, only for the customer's own COMPLETED bookings. The report carries no warranty claim.
+- Storage is local disk (`UPLOAD_DIR`); use object storage in production.

@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/api";
 
 const ITEMS: { href: string; label: string; roles?: string[] }[] = [
   { href: "/", label: "Dashboard", roles: ["SUPER_ADMIN", "ADMIN", "MANAGER"] },
+  { href: "/technician", label: "My jobs" },
   { href: "/bookings", label: "Bookings" },
   { href: "/enquiries", label: "Enquiries", roles: ["SUPER_ADMIN", "ADMIN", "MANAGER"] },
   { href: "/customers", label: "Customers", roles: ["SUPER_ADMIN", "ADMIN", "MANAGER"] },
@@ -25,6 +26,7 @@ export function Shell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     if (ready && !me && path !== "/login") router.replace("/login");
+    if (ready && me?.role === "TECHNICIAN" && path === "/") router.replace("/technician");
   }, [ready, me, path, router]);
 
   if (path === "/login") return <>{children}</>;

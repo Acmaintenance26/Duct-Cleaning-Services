@@ -14,14 +14,16 @@ import { AdminController } from "./admin/admin.controller";
 import { SchedulingModule } from "./scheduling/scheduling.service";
 import { PortalController, PortalGuard } from "./portal/portal.controller";
 import { PortalService } from "./portal/portal.service";
+import { TechController } from "./tech/tech.controller";
+import { StorageModule } from "./storage/storage.service";
 import { SchedulingController } from "./scheduling/scheduling.controller";
 
 @Module({
   imports: [
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
-    DatabaseModule, AuthModule, AuditModule, NotificationsModule, CommonModule, SchedulingModule,
+    DatabaseModule, AuthModule, AuditModule, NotificationsModule, CommonModule, SchedulingModule, StorageModule,
   ],
-  controllers: [HealthController, CatalogController, QuotesController, PublicController, SchedulingController, PortalController, AdminController],
+  controllers: [HealthController, CatalogController, QuotesController, PublicController, SchedulingController, PortalController, TechController, AdminController],
   providers: [PortalService, PortalGuard, { provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}

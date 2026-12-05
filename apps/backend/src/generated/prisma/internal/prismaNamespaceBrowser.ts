@@ -64,6 +64,8 @@ export const ModelName = {
   Location: 'Location',
   PricingRule: 'PricingRule',
   Booking: 'Booking',
+  JobReport: 'JobReport',
+  JobPhoto: 'JobPhoto',
   BookingItem: 'BookingItem',
   Enquiry: 'Enquiry',
   Quotation: 'Quotation',
@@ -261,6 +263,36 @@ export const BookingScalarFieldEnum = {
 } as const
 
 export type BookingScalarFieldEnum = (typeof BookingScalarFieldEnum)[keyof typeof BookingScalarFieldEnum]
+
+
+export const JobReportScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  checklist: 'checklist',
+  workNotes: 'workNotes',
+  signatureName: 'signatureName',
+  signedAt: 'signedAt',
+  startedAt: 'startedAt',
+  completedAt: 'completedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobReportScalarFieldEnum = (typeof JobReportScalarFieldEnum)[keyof typeof JobReportScalarFieldEnum]
+
+
+export const JobPhotoScalarFieldEnum = {
+  id: 'id',
+  bookingId: 'bookingId',
+  kind: 'kind',
+  mime: 'mime',
+  sizeBytes: 'sizeBytes',
+  storedName: 'storedName',
+  uploadedById: 'uploadedById',
+  createdAt: 'createdAt'
+} as const
+
+export type JobPhotoScalarFieldEnum = (typeof JobPhotoScalarFieldEnum)[keyof typeof JobPhotoScalarFieldEnum]
 
 
 export const BookingItemScalarFieldEnum = {

@@ -145,6 +145,7 @@ export function PortalApp() {
                 <p className="mt-1 text-sm">{new Date(b.scheduledAt).toLocaleString("en-AE", { timeZone: "Asia/Dubai" })} (Dubai time)</p>
                 <p className="mt-2 text-sm"><strong>{STATUS_TEXT[b.status] ?? b.status}</strong>{b.technician ? `, technician: ${b.technician}` : ""}</p>
                 {!b.isConfirmed && b.status !== "CANCELLED" && <p className="mt-1 text-xs text-steel">This is a request until we confirm it.</p>}
+                {b.status === "COMPLETED" && <Link href={`/account/report?ref=${encodeURIComponent(b.reference)}`} className="mt-3 inline-flex min-h-11 items-center underline">View service report</Link>}
                 {b.status !== "CANCELLED" && b.status !== "COMPLETED" && b.status !== "IN_PROGRESS" && (
                   <Link href="/booking/manage" className="mt-3 inline-flex min-h-11 items-center underline">Reschedule or cancel</Link>
                 )}

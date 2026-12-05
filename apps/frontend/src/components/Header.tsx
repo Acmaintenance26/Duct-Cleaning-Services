@@ -10,12 +10,8 @@ import { ButtonLink } from "./ui";
 export function Logo({ dark }: { dark?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-3" aria-label={`${BUSINESS.name} home`}>
-      <span
-        aria-hidden
-        className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-arctic to-steel text-white font-display text-lg"
-      >
-        N
-      </span>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src="/logo.jpg" alt="" width={40} height={40} className="h-10 w-10 rounded-xl" />
       <span className={dark ? "text-white" : "text-obsidian"}>
         <span className="block font-display text-lg leading-none">Al Naveed</span>
         <span className="block text-[10px] uppercase tracking-[0.2em] opacity-70">AC &amp; Duct Cleaning</span>

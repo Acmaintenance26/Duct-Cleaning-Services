@@ -12,13 +12,13 @@ Branch `stage-4-release-1-frontend`, built on the existing platform.
 | Service pages | New villa and apartment/FCU (district cooling) pages; the commercial page gains the long-form content. Each has signs, what's included, steps, a note and FAQs. The general, residential and HVAC pages link to the pages by property type |
 | FAQ page | `/faq`, grouping the general and per-service questions, with FAQ markup |
 | Reviews page | `/reviews` shows only reviews approved in the admin panel. With none approved it says so and is kept out of search (`noindex`) |
-| Footer and sitemap | FAQ and Reviews linked in the footer; `/faq` and the new service pages in the sitemap |
+| Footer and sitemap | FAQ and Reviews linked in the footer; `/faq` and the new service pages in the sitemap. `/reviews` stays out of the sitemap while it is `noindex` |
 
 ## Not done in this stage
 
 | Item | Why |
 | --- | --- |
-| Gallery and credentials pages | No real photos, trade licence or certificates yet. Nothing invented |
+| Gallery photos and credentials page | `/gallery` (added on main in parallel) shows a "coming soon" note until real job photos exist. No trade licence or certificates yet for a credentials page. Nothing invented |
 | Arabic and right-to-left layout | Planned as its own pull request, with a reviewed translation |
 | Hero restyle of inner pages (`PageHero`) | Uses the new colours and fonts, but keeps the existing layout |
 | Online prices | Pricing rules are empty, so the estimator returns "we'll reply with a price" until prices are entered in the admin panel |

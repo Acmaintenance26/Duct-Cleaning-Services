@@ -16,6 +16,8 @@ const blocks = [
   { key: "residential", eyebrow: "Homes", title: "Residential duct layout", lead: "See how ducts reach each room of a typical villa." },
   { key: "commercial", eyebrow: "Business", title: "Commercial duct network", lead: "Explore the ceiling trunk, branches and return plenum of an office floor." },
   { key: "equipment", eyebrow: "Equipment", title: "Typical cleaning equipment", lead: "Rotate and inspect the tools used in duct cleaning." },
+  { key: "airflow", eyebrow: "Airflow", title: "How air moves through the system", lead: "Watch supply and return air travel through the ducts. An illustration, not a simulation." },
+  { key: "explorer", eyebrow: "Components", title: "HVAC component explorer", lead: "Select a glowing hotspot or button to fly to a part and read what it does." },
 ] as const;
 
 export default function Page() {

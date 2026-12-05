@@ -19,6 +19,8 @@ const scenes: Record<SceneKey, ComponentType<{ compact?: boolean }>> = {
   residential: dynamic(() => import("./scenes/ResidentialScene"), { ssr: false, loading: Loading }),
   commercial: dynamic(() => import("./scenes/CommercialScene"), { ssr: false, loading: Loading }),
   equipment: dynamic(() => import("./scenes/EquipmentScene"), { ssr: false, loading: Loading }),
+  airflow: dynamic(() => import("./scenes/AirflowScene"), { ssr: false, loading: Loading }),
+  explorer: dynamic(() => import("./scenes/ComponentExplorerScene"), { ssr: false, loading: Loading }),
 };
 
 export function Scene3D({ scene, compact }: { scene: SceneKey; compact?: boolean }) {

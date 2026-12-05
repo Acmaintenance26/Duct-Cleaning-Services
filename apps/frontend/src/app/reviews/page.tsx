@@ -1,56 +1,65 @@
 import type { Metadata } from "next";
 import { BUSINESS } from "@duct/shared-config";
 import { CtaBand, PageHero } from "@/components/Common";
-import { ButtonLink, Card, Section } from "@/components/ui";
+import { Card, Section } from "@/components/ui";
 import { serverGet } from "@/lib/api";
 
-interface Review { id: string; authorName: string; rating: number; body: string }
+interface ReviewItem {
+  id: string;
+  authorName: string;
+  rating: number;
+  body: string;
+  verified: boolean;
+  createdAt: string;
+}
 
 async function load() {
-  return (await serverGet<Review[]>("/reviews", 600)) ?? [];
+  return (await serverGet<ReviewItem[]>("/reviews", 300)) ?? [];
 }
 
 export async function generateMetadata(): Promise<Metadata> {
   const reviews = await load();
   return {
     title: "Customer Reviews",
-    description: `Reviews from customers of ${BUSINESS.name}.`,
+    description: "Approved customer reviews of Al Naveed AC Repair & Maintenance duct cleaning in Dubai.",
     alternates: { canonical: "/reviews" },
     // Keep the page out of search results until it has genuine reviews to show.
     robots: reviews.length > 0 ? undefined : { index: false, follow: true },
   };
 }
 
-/** Shows only reviews that staff have approved in the admin panel. Nothing is invented or seeded. */
 export default async function Page() {
   const reviews = await load();
-  const hasProfile = !BUSINESS.googleProfileUrl.startsWith("PLACEHOLDER");
-
   return (
     <>
-      <PageHero title="Customer reviews" lead="Only reviews from real customers appear here, after we have checked that they relate to a job we did." trail={[{ name: "Reviews" }]} />
+      <PageHero title="Customer reviews" lead="Only genuine reviews that have been checked and approved are shown here." trail={[{ name: "Reviews" }]} />
       <Section>
-        {reviews.length > 0 ? (
-          <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+        {reviews.length === 0 ? (
+          <Card className="mx-auto max-w-2xl p-8 text-center">
+            <p className="font-display text-2xl">No published reviews yet</p>
+            <p className="mt-3 opacity-80">
+              We do not display invented or placeholder reviews. Approved customer reviews will appear here once they are published.
+            </p>
+            <p className="mt-3 opacity-80">Questions? Call {BUSINESS.phone}.</p>
+          </Card>
+        ) : (
+          <ul className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {reviews.map((r) => (
               <li key={r.id}>
-                <Card className="h-full">
-                  <p className="text-gold" aria-label={`${r.rating} out of 5`}>{"★".repeat(r.rating)}</p>
-                  <p className="mt-2 leading-relaxed">{r.body}</p>
-                  <p className="mt-3 text-sm text-steel">{r.authorName}</p>
+                <Card className="h-full p-6">
+                  <p aria-label={`${r.rating} out of 5 stars`} className="text-gold">
+                    {"★".repeat(r.rating)}
+                    <span className="opacity-30">{"★".repeat(5 - r.rating)}</span>
+                  </p>
+                  <p className="mt-3 leading-relaxed">{r.body}</p>
+                  <p className="mt-4 text-sm opacity-70">
+                    {r.authorName}
+                    {r.verified ? " · Verified customer" : ""}
+                  </p>
                 </Card>
               </li>
             ))}
           </ul>
-        ) : (
-          <p className="max-w-2xl text-lg leading-relaxed text-steel">
-            We have not published any reviews on this site yet. We would rather show none than show reviews we cannot stand behind.
-          </p>
-        )}
-        {hasProfile && (
-          <div className="mt-8">
-            <ButtonLink href={BUSINESS.googleProfileUrl} variant="dark">Read our Google reviews</ButtonLink>
-          </div>
         )}
       </Section>
       <CtaBand />

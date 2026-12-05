@@ -25,3 +25,12 @@ export const GENERAL_FAQ = [
   { q: "What equipment is used?", a: "Typically a negative-pressure vacuum unit, brushes, flexible hoses and an inspection camera. Exact equipment depends on the job." },
   { q: "How long does the process take?", a: "It depends on system size and condition. We confirm an expected duration when you book." },
 ];
+
+export const MORE_FAQ = [
+  { q: "Do you show customer reviews?", a: "Only genuine reviews that have been approved appear on the Reviews page. We do not publish invented reviews." },
+  { q: "Is the 3D experience a real job?", a: "No. The 3D models are illustrations built to explain how a duct system and cleaning process work." },
+  { q: "How do I book?", a: "Use the booking form. It sends a request, and we contact you to confirm. A request is not a confirmed appointment." },
+  { q: "Which areas do you serve?", a: "See the Service Areas page for the areas we cover. If yours is not listed, contact us and ask." },
+  { q: "Can I get a quotation before booking?", a: "Yes. Use the estimator for a guide, or contact us for a customised quotation." },
+  { q: "How can I contact you?", a: "Call or WhatsApp us, or use the contact form. The details are on the Contact page." },
+];

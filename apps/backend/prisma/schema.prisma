@@ -1,0 +1,354 @@
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  ASSIGNED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+}
+
+enum QuotationStatus {
+  ESTIMATE
+  SENT
+  ACCEPTED
+  REJECTED
+  EXPIRED
+}
+
+enum EnquiryStatus {
+  NEW
+  CONTACTED
+  QUOTED
+  CLOSED
+}
+
+enum PropertyType {
+  APARTMENT
+  VILLA
+  OFFICE
+  COMMERCIAL_BUILDING
+}
+
+enum PricingMethod {
+  FLAT
+  PER_VENT
+  PER_ROOM
+  PER_SQM
+  PER_SYSTEM
+}
+
+enum PostStatus {
+  DRAFT
+  PUBLISHED
+}
+
+enum ReviewSource {
+  WEBSITE
+  GOOGLE
+  MANUAL
+}
+
+model Role {
+  id          String           @id @default(cuid())
+  name        String           @unique
+  permissions RolePermission[]
+  users       User[]
+}
+
+model Permission {
+  id    String           @id @default(cuid())
+  key   String           @unique
+  roles RolePermission[]
+}
+
+model RolePermission {
+  roleId       String
+  permissionId String
+  role         Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission   Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@id([roleId, permissionId])
+}
+
+model User {
+  id           String    @id @default(cuid())
+  email        String    @unique
+  passwordHash String
+  name         String
+  isActive     Boolean   @default(true)
+  roleId       String
+  role         Role      @relation(fields: [roleId], references: [id])
+  lastLoginAt  DateTime?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  assignedBookings Booking[]   @relation("AssignedTechnician")
+  blogPosts        BlogPost[]
+  auditLogs        AuditLog[]
+  mediaAssets      MediaAsset[]
+  refreshTokens    RefreshToken[]
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  email     String?
+  phone     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  bookings   Booking[]
+  enquiries  Enquiry[]
+  quotations Quotation[]
+  reviews    Review[]
+
+  @@index([phone])
+  @@index([email])
+}
+
+model ServiceCategory {
+  id       String    @id @default(cuid())
+  name     String
+  slug     String    @unique
+  services Service[]
+}
+
+model Service {
+  id               String          @id @default(cuid())
+  slug             String          @unique
+  name             String
+  summary          String
+  description      String
+  categoryId       String?
+  category         ServiceCategory? @relation(fields: [categoryId], references: [id])
+  heroImageId      String?
+  heroImage        MediaAsset?     @relation(fields: [heroImageId], references: [id])
+  scene3d          String? // key of the 3D scene, e.g. "residential"
+  seoTitle         String?
+  seoDescription   String?
+  faq              Json?
+  isActive         Boolean         @default(true)
+  sortOrder        Int             @default(0)
+  createdAt        DateTime        @default(now())
+  updatedAt        DateTime        @updatedAt
+
+  pricingRules PricingRule[]
+  bookingItems BookingItem[]
+  enquiries    Enquiry[]
+}
+
+model Location {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  description String?
+  seoTitle    String?
+  seoDescription String?
+  isActive    Boolean  @default(true)
+
+  bookings  Booking[]
+  enquiries Enquiry[]
+}
+
+model PricingRule {
+  id           String        @id @default(cuid())
+  serviceId    String
+  service      Service       @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+  propertyType PropertyType?
+  method       PricingMethod
+  unitPriceAed Decimal       @db.Decimal(10, 2)
+  minimumAed   Decimal?      @db.Decimal(10, 2)
+  isAddOn      Boolean       @default(false)
+  label        String?
+  isActive     Boolean       @default(true)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+
+  @@index([serviceId, isActive])
+}
+
+model Booking {
+  id            String        @id @default(cuid())
+  reference     String        @unique
+  customerId    String
+  customer      Customer      @relation(fields: [customerId], references: [id])
+  locationId    String?
+  location      Location?     @relation(fields: [locationId], references: [id])
+  propertyType  PropertyType
+  address       String?
+  scheduledAt   DateTime
+  status        BookingStatus @default(PENDING)
+  technicianId  String?
+  technician    User?         @relation("AssignedTechnician", fields: [technicianId], references: [id])
+  internalNotes String?
+  customerNotes String?
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+
+  items      BookingItem[]
+  quotation  Quotation?
+
+  @@index([status, scheduledAt])
+  @@index([customerId])
+}
+
+model BookingItem {
+  id        String  @id @default(cuid())
+  bookingId String
+  booking   Booking @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  serviceId String
+  service   Service @relation(fields: [serviceId], references: [id])
+  quantity  Int     @default(1)
+  vents     Int?
+  rooms     Int?
+  areaSqm   Int?
+}
+
+model Enquiry {
+  id         String        @id @default(cuid())
+  customerId String?
+  customer   Customer?     @relation(fields: [customerId], references: [id])
+  name       String
+  phone      String
+  email      String?
+  serviceId  String?
+  service    Service?      @relation(fields: [serviceId], references: [id])
+  locationId String?
+  location   Location?     @relation(fields: [locationId], references: [id])
+  message    String?
+  status     EnquiryStatus @default(NEW)
+  source     String? // website, whatsapp, calculator
+  createdAt  DateTime      @default(now())
+
+  @@index([status, createdAt])
+}
+
+model Quotation {
+  id           String          @id @default(cuid())
+  customerId   String
+  customer     Customer        @relation(fields: [customerId], references: [id])
+  bookingId    String?         @unique
+  booking      Booking?        @relation(fields: [bookingId], references: [id])
+  status       QuotationStatus @default(ESTIMATE)
+  inputs       Json
+  totalAed     Decimal?        @db.Decimal(10, 2)
+  isConfirmed  Boolean         @default(false)
+  validUntil   DateTime?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+}
+
+model Review {
+  id         String       @id @default(cuid())
+  customerId String?
+  customer   Customer?    @relation(fields: [customerId], references: [id])
+  authorName String
+  rating     Int
+  body       String
+  source     ReviewSource @default(WEBSITE)
+  verified   Boolean      @default(false)
+  isApproved Boolean      @default(false)
+  createdAt  DateTime     @default(now())
+}
+
+model BlogCategory {
+  id    String     @id @default(cuid())
+  name  String
+  slug  String     @unique
+  posts BlogPost[]
+}
+
+model BlogPost {
+  id             String        @id @default(cuid())
+  slug           String        @unique
+  title          String
+  excerpt        String?
+  body           String
+  categoryId     String?
+  category       BlogCategory? @relation(fields: [categoryId], references: [id])
+  authorId       String
+  author         User          @relation(fields: [authorId], references: [id])
+  coverImageId   String?
+  coverImage     MediaAsset?   @relation(fields: [coverImageId], references: [id])
+  status         PostStatus    @default(DRAFT)
+  seoTitle       String?
+  seoDescription String?
+  publishedAt    DateTime?
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+
+  @@index([status, publishedAt])
+}
+
+model MediaAsset {
+  id         String   @id @default(cuid())
+  url        String
+  kind       String // image | glb | video
+  altText    String?
+  sizeBytes  Int?
+  uploadedBy String?
+  uploader   User?    @relation(fields: [uploadedBy], references: [id])
+  createdAt  DateTime @default(now())
+
+  services Service[]
+  posts    BlogPost[]
+}
+
+model ContactMessage {
+  id        String   @id @default(cuid())
+  name      String
+  email     String?
+  phone     String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model Notification {
+  id        String   @id @default(cuid())
+  channel   String // email | whatsapp | dashboard
+  recipient String
+  subject   String?
+  payload   Json?
+  status    String   @default("QUEUED")
+  error     String?
+  createdAt DateTime @default(now())
+  sentAt    DateTime?
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id])
+  action    String
+  entity    String
+  entityId  String?
+  diff      Json?
+  ip        String?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+}

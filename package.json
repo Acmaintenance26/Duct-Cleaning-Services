@@ -1,0 +1,21 @@
+{
+  "name": "duct-cleaning-platform",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@9.0.0",
+  "scripts": {
+    "dev:frontend": "pnpm --filter @duct/frontend dev",
+    "dev:backend": "pnpm --filter @duct/backend start:dev",
+    "dev:admin": "pnpm --filter @duct/admin dev",
+    "build": "pnpm -r build",
+    "test": "pnpm -r test",
+    "lint": "pnpm -r lint",
+    "db:up": "docker compose up -d postgres redis",
+    "db:migrate": "pnpm --filter @duct/backend prisma migrate dev",
+    "test:e2e-stack": "node scripts/e2e-stack.mjs"
+  },
+  "devDependencies": {
+    "embedded-postgres": "latest",
+    "playwright-core": "^1.50.0"
+  }
+}

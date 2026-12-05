@@ -20,6 +20,7 @@ try {
   const c = new pg.Client({ connectionString: url });
   await c.connect();
   await c.query(readFileSync(new URL("../prisma/migrations/20261205000000_init/migration.sql", import.meta.url), "utf8"));
+  await c.query(readFileSync(new URL("../prisma/migrations/20261205120000_scheduling/migration.sql", import.meta.url), "utf8"));
   const t = await c.query("select count(*)::int n from information_schema.tables where table_schema='public'");
   check("migration creates tables", t.rows[0].n === 21, `tables=${t.rows[0].n}`);
   await c.end();
@@ -77,6 +78,31 @@ try {
   r = await j("/admin/blog", { method: "POST", headers: A, body: JSON.stringify({ slug: "e2e-post", title: "E2E post", body: "Body text", status: "PUBLISHED" }) }); check("admin creates blog post", r.status === 201);
   r = await j("/blog"); check("published post visible publicly", r.body.data.some((p) => p.slug === "e2e-post"));
   r = await j("/admin/services", { method: "POST", headers: A, body: JSON.stringify({ slug: "x", name: "X" }) }); check("validation error on bad service", r.status === 400);
+
+  // ---------- scheduling ----------
+  const day = new Date(Date.now() + 3 * 864e5 + 4 * 3600e3).toISOString().slice(0, 10);
+  r = await j("/availability?date=" + day); check("no technicians => no slots (never simulated)", r.status === 200 && r.body.slots.length === 0 && r.body.reason === "NO_TECHNICIANS_CONFIGURED", JSON.stringify(r.body));
+  r = await j("/availability?date=bad"); check("availability rejects bad date", r.status === 400);
+  r = await j("/admin/users", { method: "POST", headers: A, body: JSON.stringify({ email: "tech1@example.test", name: "Tech One", password: "Tech-Password-12345", role: "TECHNICIAN" }) });
+  check("admin creates technician", r.status === 201, JSON.stringify(r.body));
+  const techId = r.body?.id;
+  r = await j("/availability?date=" + day + "&serviceSlug=duct-cleaning-dubai"); check("slots appear once a technician exists", r.status === 200 && r.body.slots.length > 0, JSON.stringify(r.body).slice(0, 200));
+  const slot0 = r.body.slots[0].start;
+  const mk = (phone, at) => j("/bookings", { method: "POST", body: JSON.stringify({ name: "Slot Customer", phone, propertyType: "APARTMENT", scheduledAt: at, items: [{ serviceSlug: "duct-cleaning-dubai", quantity: 1 }] }) });
+  r = await mk("+971509999999", new Date(new Date(slot0).getTime() + 17 * 60000).toISOString()); check("off-slot time rejected (409)", r.status === 409, JSON.stringify(r.body));
+  r = await mk("+971509999999", slot0); check("booking on an available slot accepted as PENDING", r.status === 201 && r.body.status === "PENDING", JSON.stringify(r.body));
+  const refA = r.body.reference;
+  r = await j("/admin/bookings?search=" + refA, { headers: A }); const idA = r.body.data[0].id;
+  r = await j("/admin/bookings/" + idA, { method: "PATCH", headers: A, body: JSON.stringify({ technicianId: techId, status: "CONFIRMED" }) }); check("admin assigns technician and confirms", r.status === 200 && r.body.technicianId === techId && r.body.status === "CONFIRMED", JSON.stringify(r.body));
+  r = await j("/availability?date=" + day + "&serviceSlug=duct-cleaning-dubai"); check("taken slot disappears from availability", !r.body.slots.some((x) => x.start === slot0));
+  r = await mk("+971508888888", slot0); check("same slot cannot be booked twice (409)", r.status === 409);
+  r = await j("/admin/bookings/" + id, { method: "PATCH", headers: A, body: JSON.stringify({ technicianId: techId, scheduledAt: slot0 }) }); check("admin double-booking a technician refused (409)", r.status === 409, JSON.stringify(r.body));
+  r = await j("/bookings/" + refA + "/cancel", { method: "POST", body: JSON.stringify({ phone: "+971500000000" }) }); check("cancel with wrong phone looks like not found (404)", r.status === 404);
+  r = await j("/bookings/" + refA + "/cancel", { method: "POST", body: JSON.stringify({ phone: "+971509999999" }) }); check("customer cancels with matching phone", r.status === 201 && r.body.status === "CANCELLED", JSON.stringify(r.body));
+  r = await j("/availability?date=" + day + "&serviceSlug=duct-cleaning-dubai"); check("cancelled slot is available again", r.body.slots.some((x) => x.start === slot0));
+  r = await mk("+971507777777", slot0); const refB = r.body.reference;
+  r = await j("/availability?date=" + day); const other = r.body.slots[r.body.slots.length - 1].start;
+  r = await j("/bookings/" + refB + "/reschedule", { method: "POST", body: JSON.stringify({ phone: "+971507777777", scheduledAt: other }) }); check("reschedule returns to PENDING for staff confirmation", r.status === 201 && r.body.status === "PENDING", JSON.stringify(r.body));
   const ok = results.every(Boolean);
   console.log(`\n${results.filter(Boolean).length}/${results.length} checks passed`);
   if (!ok) console.log("API log tail:\n" + log.slice(-1500));

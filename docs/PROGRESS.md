@@ -32,7 +32,7 @@ All phases 1-12 complete. See docs/FINAL-REPORT.md. Only business placeholders a
 
 ## Phase 13+ (gap closing, see docs/GAP-ANALYSIS.md)
 - [x] 13a Reviews, Gallery, FAQ pages; airflow + component explorer 3D (browser-tested 14/14)
-- [ ] 13b Scheduling backend (technicians, slots, reschedule/cancel)
+- [x] 13b Scheduling backend (technicians, slots, reschedule/cancel). DB e2e 42/42, full-stack e2e 25/25, unit 23 backend
 - [ ] 13c Customer portal
 - [ ] 13d Technician portal
 - [ ] 13e B2B portal + tenant isolation

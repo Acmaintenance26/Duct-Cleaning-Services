@@ -151,6 +151,7 @@ model Service {
   faq              Json?
   isActive         Boolean         @default(true)
   sortOrder        Int             @default(0)
+  durationMin      Int?
   createdAt        DateTime        @default(now())
   updatedAt        DateTime        @updatedAt
 
@@ -199,6 +200,7 @@ model Booking {
   propertyType  PropertyType
   address       String?
   scheduledAt   DateTime
+  durationMin   Int           @default(120)
   status        BookingStatus @default(PENDING)
   technicianId  String?
   technician    User?         @relation("AssignedTechnician", fields: [technicianId], references: [id])

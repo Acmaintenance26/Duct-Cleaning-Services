@@ -24,7 +24,7 @@ try {
   await server.initialise(); await server.start(); await server.createDatabase("duct");
   const dbUrl = `postgresql://duct:ductpw@localhost:${PORT.db}/duct`;
   const c = new pg.Client({ connectionString: dbUrl }); await c.connect();
-  await c.query(readFileSync(root + "apps/backend/prisma/migrations/20261205000000_init/migration.sql", "utf8")); await c.end();
+  await c.query(readFileSync(root + "apps/backend/prisma/migrations/20261205000000_init/migration.sql", "utf8")); await c.query(readFileSync(root + "apps/backend/prisma/migrations/20261205120000_scheduling/migration.sql", "utf8")); await c.end();
 
   const apiEnv = { DATABASE_URL: dbUrl, JWT_ACCESS_SECRET: "stack-secret-stack-secret-stack-secret", ADMIN_EMAIL: "admin@example.test", ADMIN_PASSWORD: "Stack-Password-12345", PORT: String(PORT.api), CORS_ORIGINS: `http://localhost:${PORT.web},http://localhost:${PORT.admin}`, NODE_ENV: "development" };
   run("npx ts-node prisma/seed.ts", root + "apps/backend", apiEnv);
@@ -51,6 +51,9 @@ try {
   await cust.goto(web("/booking"));
   await cust.fill("#name", "Stack Test"); await cust.fill("#phone", "+971501112233");
   const d = new Date(Date.now() + 3 * 864e5); d.setMinutes(0);
+  await cust.fill("#date", d.toISOString().slice(0, 10));
+  await cust.locator("#when").waitFor({ timeout: 10000 });
+  check("no technicians => form is honest that live times are unavailable", await cust.getByText(/Live appointment times are not available yet/).isVisible());
   await cust.fill("#when", d.toISOString().slice(0, 16));
   await cust.selectOption("#location", "dubai-marina");
   await cust.getByRole("button", { name: "Request inspection" }).click();
@@ -61,6 +64,26 @@ try {
   check("booking says it is a request, not confirmed", await cust.getByText(/not a confirmed appointment/).first().isVisible());
   await cust.goto(web("/booking")); await cust.getByRole("button", { name: "Request inspection" }).click();
   check("booking form validates empty input client-side", await cust.getByText("Enter a valid phone number").isVisible() || (await cust.locator("[aria-invalid=true]").count()) > 0);
+
+  // --- live slots once a technician exists ---
+  const API = `http://localhost:${PORT.api}/api/v1`;
+  const lg = await (await fetch(API + "/auth/login", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ email: "admin@example.test", password: "Stack-Password-12345" }) })).json();
+  const mt = await fetch(API + "/admin/users", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + lg.accessToken }, body: JSON.stringify({ email: "tech@example.test", name: "Tech Stack", password: "Tech-Password-12345", role: "TECHNICIAN" }) });
+  check("technician created for slot test", mt.status === 201);
+  await cust.goto(web("/booking"));
+  await cust.fill("#name", "Slot Test"); await cust.fill("#phone", "+971502223344");
+  const d2 = new Date(Date.now() + 4 * 864e5);
+  await cust.fill("#date", d2.toISOString().slice(0, 10));
+  await cust.getByText("Available times (Dubai time)").waitFor({ timeout: 10000 });
+  check("slot picker shows real available times", (await cust.locator('input[name="slot"]').count()) > 0);
+  await cust.getByRole("button", { name: "Request inspection" }).click();
+  check("must choose a slot before submitting", await cust.getByText("Please choose one of the available times.").isVisible());
+  await cust.locator('label:has(input[name="slot"])').first().click();
+  await cust.getByRole("button", { name: "Request inspection" }).click();
+  await cust.getByRole("heading", { name: "Request received" }).waitFor({ timeout: 15000 });
+  check("booking on a chosen slot succeeds", true);
+  await cust.goto(web("/booking/manage"));
+  check("manage booking page loads", await cust.getByRole("heading", { name: "Manage your booking" }).isVisible());
   await cust.goto(web("/contact")); await cust.fill("#c-name", "Stack Test"); await cust.fill("#c-msg", "Hello, question about ducts");
   await cust.getByRole("button", { name: "Send message" }).click();
   await cust.getByText("Thank you. Your message has been received.").waitFor({ timeout: 15000 });
@@ -76,8 +99,8 @@ try {
   await ad.getByRole("heading", { name: "Dashboard" }).waitFor({ timeout: 15000 });
   await ad.getByText("Total bookings").waitFor({ timeout: 15000 });
   check("admin login works and dashboard loads", true);
-  await ad.waitForFunction(() => document.querySelector("p.text-3xl")?.textContent === "1", null, { timeout: 15000 }).catch(() => {});
-  check("dashboard counts the new pending booking", (await ad.locator("p.text-3xl").first().innerText()) === "1");
+  await ad.waitForFunction(() => document.querySelector("p.text-3xl")?.textContent === "2", null, { timeout: 15000 }).catch(() => {});
+  check("dashboard counts the new pending booking", (await ad.locator("p.text-3xl").first().innerText()) === "2");
   await ad.reload(); await ad.getByRole("heading", { name: "Dashboard" }).waitFor({ timeout: 15000 });
   check("session survives reload via refresh cookie", true);
   await ad.getByRole("link", { name: "Bookings" }).click();

@@ -12,7 +12,8 @@ function make(overrides: Record<string, unknown> = {}) {
   };
   const turnstile: any = { verify: vi.fn().mockResolvedValue(undefined) };
   const notify: any = { notify: vi.fn().mockResolvedValue({}) };
-  return { ctrl: new PublicController(prisma, turnstile, notify), prisma, turnstile, notify };
+  const scheduling: any = { durationFor: vi.fn().mockResolvedValue(120), isSlotAvailable: vi.fn().mockResolvedValue("NO_TECHNICIANS") };
+  return { ctrl: new PublicController(prisma, turnstile, notify, scheduling), prisma, turnstile, notify, scheduling };
 }
 
 const body = {

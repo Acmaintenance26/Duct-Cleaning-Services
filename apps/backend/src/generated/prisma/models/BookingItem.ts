@@ -509,14 +509,6 @@ export type BookingItemUncheckedUpdateManyWithoutBookingNestedInput = {
   deleteMany?: Prisma.BookingItemScalarWhereInput | Prisma.BookingItemScalarWhereInput[]
 }
 
-export type NullableIntFieldUpdateOperationsInput = {
-  set?: number | null
-  increment?: number
-  decrement?: number
-  multiply?: number
-  divide?: number
-}
-
 export type BookingItemCreateWithoutServiceInput = {
   id?: string
   quantity?: number

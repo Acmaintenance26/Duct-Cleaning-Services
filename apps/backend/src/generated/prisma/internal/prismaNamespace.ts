@@ -2116,6 +2116,7 @@ export const ServiceScalarFieldEnum = {
   faq: 'faq',
   isActive: 'isActive',
   sortOrder: 'sortOrder',
+  durationMin: 'durationMin',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
@@ -2161,6 +2162,7 @@ export const BookingScalarFieldEnum = {
   propertyType: 'propertyType',
   address: 'address',
   scheduledAt: 'scheduledAt',
+  durationMin: 'durationMin',
   status: 'status',
   technicianId: 'technicianId',
   internalNotes: 'internalNotes',

@@ -6,6 +6,7 @@ import {
   blogUpsertSchema, bookingUpdateSchema, enquiryUpdateSchema, paginationSchema, pricingRuleSchema, serviceUpsertSchema,
 } from "@duct/validation";
 import { PrismaService } from "../database/prisma.service";
+import { SchedulingService } from "../scheduling/scheduling.service";
 import { AuditService } from "../audit/audit.service";
 import { Roles, type AuthUser } from "./../auth/roles";
 import { ZodPipe } from "../common/zod.pipe";
@@ -18,7 +19,7 @@ type AuthedReq = Request & { user: AuthUser };
 @Roles("SUPER_ADMIN", "ADMIN", "MANAGER", "TECHNICIAN")
 @Controller("admin")
 export class AdminController {
-  constructor(private readonly prisma: PrismaService, private readonly audit: AuditService) {}
+  constructor(private readonly prisma: PrismaService, private readonly audit: AuditService, private readonly scheduling: SchedulingService) {}
 
   // ---------- dashboard ----------
   @Roles("SUPER_ADMIN", "ADMIN", "MANAGER")
@@ -69,9 +70,9 @@ export class AdminController {
   async updateBooking(@Param("id") id: string, @Body(new ZodPipe(bookingUpdateSchema)) body: z.infer<typeof bookingUpdateSchema>, @Req() req: AuthedReq) {
     const existing = await this.prisma.booking.findUnique({ where: { id } });
     if (!existing || (req.user.role === "TECHNICIAN" && existing.technicianId !== req.user.id)) throw new NotFoundException();
-    // technicians may only change status
-    const data = req.user.role === "TECHNICIAN" ? { status: body.status } : { ...body, scheduledAt: body.scheduledAt ? new Date(body.scheduledAt) : undefined };
-    const updated = await this.prisma.booking.update({ where: { id }, data });
+    // technicians may only change status; everyone else goes through the conflict-checked update
+    const patch = req.user.role === "TECHNICIAN" ? { status: body.status } : { ...body, scheduledAt: body.scheduledAt ? new Date(body.scheduledAt) : undefined };
+    const updated = await this.scheduling.applyUpdate(id, patch);
     await this.audit.log(req.user.id, "booking.update", "Booking", id, body, req.ip);
     return updated;
   }

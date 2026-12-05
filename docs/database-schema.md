@@ -31,3 +31,6 @@ Roles: SUPER_ADMIN, ADMIN, MANAGER, TECHNICIAN. Services and locations seeded fr
 ## Migrations
 
 `apps/backend/prisma/migrations/20261205000000_init` was generated programmatically from the Prisma schema (the build sandbox could not download Prisma's migrate engine). Applied to a real PostgreSQL in `pnpm --filter @duct/backend test:e2e` (28 checks). In a normal environment run `pnpm --filter @duct/backend prisma migrate diff --from-migrations prisma/migrations --to-schema prisma/schema.prisma --exit-code` once to confirm there is no drift; if there is, run `prisma migrate dev` to create a corrective migration. Prisma 7 with the `pg` driver adapter is used (no query-engine binary).
+
+## Migration 20261205120000_scheduling
+Adds `Booking.durationMin` (default 120) and `Service.durationMin` (nullable). Written by hand; run `prisma migrate deploy` against a real database.

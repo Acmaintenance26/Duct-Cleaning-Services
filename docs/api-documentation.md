@@ -60,3 +60,10 @@ Base path `/api/v1`. JSON. OpenAPI served at `/api/docs` (Swagger, generated fro
 { "mode": "ESTIMATE", "currency": "AED", "lineItems": [], "total": 0, "disclaimer": "Estimate only, not a confirmed quotation." }
 ```
 or `{ "mode": "QUOTE_REQUIRED", "message": "Request a customised quotation." }` when no active rules exist.
+
+## Scheduling (public)
+- `GET /availability?date=YYYY-MM-DD&serviceSlug=` returns real slots. A slot appears only when at least one active technician is free (CONFIRMED/ASSIGNED/IN_PROGRESS bookings block time; PENDING requests do not). With no technicians configured it returns `slots: []` and `reason: NO_TECHNICIANS_CONFIGURED`. Nothing is simulated.
+- `POST /bookings` rejects (409) a time that is not an available slot when technicians exist. With no technicians it is accepted as a plain request.
+- `POST /bookings/:reference/cancel` and `POST /bookings/:reference/reschedule` need the booking reference AND the phone used to book. A wrong phone returns 404, the same as an unknown reference. A reschedule returns the booking to PENDING and releases the technician.
+- Admin `PATCH /admin/bookings/:id` assigns technicians and changes times inside a serializable transaction. Overlapping a technician's booking returns 409.
+- Hours are configured with `BOOKING_OPEN_HOUR`, `BOOKING_CLOSE_HOUR`, `BOOKING_STEP_MIN`, `BOOKING_DEFAULT_DURATION_MIN` (Asia/Dubai). The business must confirm its real hours.

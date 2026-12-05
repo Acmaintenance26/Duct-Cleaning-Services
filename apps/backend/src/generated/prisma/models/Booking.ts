@@ -20,8 +20,18 @@ export type BookingModel = runtime.Types.Result.DefaultSelection<Prisma.$Booking
 
 export type AggregateBooking = {
   _count: BookingCountAggregateOutputType | null
+  _avg: BookingAvgAggregateOutputType | null
+  _sum: BookingSumAggregateOutputType | null
   _min: BookingMinAggregateOutputType | null
   _max: BookingMaxAggregateOutputType | null
+}
+
+export type BookingAvgAggregateOutputType = {
+  durationMin: number | null
+}
+
+export type BookingSumAggregateOutputType = {
+  durationMin: number | null
 }
 
 export type BookingMinAggregateOutputType = {
@@ -32,6 +42,7 @@ export type BookingMinAggregateOutputType = {
   propertyType: $Enums.PropertyType | null
   address: string | null
   scheduledAt: Date | null
+  durationMin: number | null
   status: $Enums.BookingStatus | null
   technicianId: string | null
   internalNotes: string | null
@@ -48,6 +59,7 @@ export type BookingMaxAggregateOutputType = {
   propertyType: $Enums.PropertyType | null
   address: string | null
   scheduledAt: Date | null
+  durationMin: number | null
   status: $Enums.BookingStatus | null
   technicianId: string | null
   internalNotes: string | null
@@ -64,6 +76,7 @@ export type BookingCountAggregateOutputType = {
   propertyType: number
   address: number
   scheduledAt: number
+  durationMin: number
   status: number
   technicianId: number
   internalNotes: number
@@ -74,6 +87,14 @@ export type BookingCountAggregateOutputType = {
 }
 
 
+export type BookingAvgAggregateInputType = {
+  durationMin?: true
+}
+
+export type BookingSumAggregateInputType = {
+  durationMin?: true
+}
+
 export type BookingMinAggregateInputType = {
   id?: true
   reference?: true
@@ -82,6 +103,7 @@ export type BookingMinAggregateInputType = {
   propertyType?: true
   address?: true
   scheduledAt?: true
+  durationMin?: true
   status?: true
   technicianId?: true
   internalNotes?: true
@@ -98,6 +120,7 @@ export type BookingMaxAggregateInputType = {
   propertyType?: true
   address?: true
   scheduledAt?: true
+  durationMin?: true
   status?: true
   technicianId?: true
   internalNotes?: true
@@ -114,6 +137,7 @@ export type BookingCountAggregateInputType = {
   propertyType?: true
   address?: true
   scheduledAt?: true
+  durationMin?: true
   status?: true
   technicianId?: true
   internalNotes?: true
@@ -161,6 +185,18 @@ export type BookingAggregateArgs<ExtArgs extends runtime.Types.Extensions.Intern
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: BookingAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: BookingSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: BookingMinAggregateInputType
@@ -191,6 +227,8 @@ export type BookingGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   _count?: BookingCountAggregateInputType | true
+  _avg?: BookingAvgAggregateInputType
+  _sum?: BookingSumAggregateInputType
   _min?: BookingMinAggregateInputType
   _max?: BookingMaxAggregateInputType
 }
@@ -203,6 +241,7 @@ export type BookingGroupByOutputType = {
   propertyType: $Enums.PropertyType
   address: string | null
   scheduledAt: Date
+  durationMin: number
   status: $Enums.BookingStatus
   technicianId: string | null
   internalNotes: string | null
@@ -210,6 +249,8 @@ export type BookingGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   _count: BookingCountAggregateOutputType | null
+  _avg: BookingAvgAggregateOutputType | null
+  _sum: BookingSumAggregateOutputType | null
   _min: BookingMinAggregateOutputType | null
   _max: BookingMaxAggregateOutputType | null
 }
@@ -240,6 +281,7 @@ export type BookingWhereInput = {
   propertyType?: Prisma.EnumPropertyTypeFilter<"Booking"> | $Enums.PropertyType
   address?: Prisma.StringNullableFilter<"Booking"> | string | null
   scheduledAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  durationMin?: Prisma.IntFilter<"Booking"> | number
   status?: Prisma.EnumBookingStatusFilter<"Booking"> | $Enums.BookingStatus
   technicianId?: Prisma.StringNullableFilter<"Booking"> | string | null
   internalNotes?: Prisma.StringNullableFilter<"Booking"> | string | null
@@ -261,6 +303,7 @@ export type BookingOrderByWithRelationInput = {
   propertyType?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   scheduledAt?: Prisma.SortOrder
+  durationMin?: Prisma.SortOrder
   status?: Prisma.SortOrder
   technicianId?: Prisma.SortOrderInput | Prisma.SortOrder
   internalNotes?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -285,6 +328,7 @@ export type BookingWhereUniqueInput = Prisma.AtLeast<{
   propertyType?: Prisma.EnumPropertyTypeFilter<"Booking"> | $Enums.PropertyType
   address?: Prisma.StringNullableFilter<"Booking"> | string | null
   scheduledAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  durationMin?: Prisma.IntFilter<"Booking"> | number
   status?: Prisma.EnumBookingStatusFilter<"Booking"> | $Enums.BookingStatus
   technicianId?: Prisma.StringNullableFilter<"Booking"> | string | null
   internalNotes?: Prisma.StringNullableFilter<"Booking"> | string | null
@@ -306,6 +350,7 @@ export type BookingOrderByWithAggregationInput = {
   propertyType?: Prisma.SortOrder
   address?: Prisma.SortOrderInput | Prisma.SortOrder
   scheduledAt?: Prisma.SortOrder
+  durationMin?: Prisma.SortOrder
   status?: Prisma.SortOrder
   technicianId?: Prisma.SortOrderInput | Prisma.SortOrder
   internalNotes?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -313,8 +358,10 @@ export type BookingOrderByWithAggregationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.BookingCountOrderByAggregateInput
+  _avg?: Prisma.BookingAvgOrderByAggregateInput
   _max?: Prisma.BookingMaxOrderByAggregateInput
   _min?: Prisma.BookingMinOrderByAggregateInput
+  _sum?: Prisma.BookingSumOrderByAggregateInput
 }
 
 export type BookingScalarWhereWithAggregatesInput = {
@@ -328,6 +375,7 @@ export type BookingScalarWhereWithAggregatesInput = {
   propertyType?: Prisma.EnumPropertyTypeWithAggregatesFilter<"Booking"> | $Enums.PropertyType
   address?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   scheduledAt?: Prisma.DateTimeWithAggregatesFilter<"Booking"> | Date | string
+  durationMin?: Prisma.IntWithAggregatesFilter<"Booking"> | number
   status?: Prisma.EnumBookingStatusWithAggregatesFilter<"Booking"> | $Enums.BookingStatus
   technicianId?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
   internalNotes?: Prisma.StringNullableWithAggregatesFilter<"Booking"> | string | null
@@ -342,6 +390,7 @@ export type BookingCreateInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   internalNotes?: string | null
   customerNotes?: string | null
@@ -362,6 +411,7 @@ export type BookingUncheckedCreateInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   technicianId?: string | null
   internalNotes?: string | null
@@ -378,6 +428,7 @@ export type BookingUpdateInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -398,6 +449,7 @@ export type BookingUncheckedUpdateInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -416,6 +468,7 @@ export type BookingCreateManyInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   technicianId?: string | null
   internalNotes?: string | null
@@ -430,6 +483,7 @@ export type BookingUpdateManyMutationInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -445,6 +499,7 @@ export type BookingUncheckedUpdateManyInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -471,12 +526,17 @@ export type BookingCountOrderByAggregateInput = {
   propertyType?: Prisma.SortOrder
   address?: Prisma.SortOrder
   scheduledAt?: Prisma.SortOrder
+  durationMin?: Prisma.SortOrder
   status?: Prisma.SortOrder
   technicianId?: Prisma.SortOrder
   internalNotes?: Prisma.SortOrder
   customerNotes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type BookingAvgOrderByAggregateInput = {
+  durationMin?: Prisma.SortOrder
 }
 
 export type BookingMaxOrderByAggregateInput = {
@@ -487,6 +547,7 @@ export type BookingMaxOrderByAggregateInput = {
   propertyType?: Prisma.SortOrder
   address?: Prisma.SortOrder
   scheduledAt?: Prisma.SortOrder
+  durationMin?: Prisma.SortOrder
   status?: Prisma.SortOrder
   technicianId?: Prisma.SortOrder
   internalNotes?: Prisma.SortOrder
@@ -503,12 +564,17 @@ export type BookingMinOrderByAggregateInput = {
   propertyType?: Prisma.SortOrder
   address?: Prisma.SortOrder
   scheduledAt?: Prisma.SortOrder
+  durationMin?: Prisma.SortOrder
   status?: Prisma.SortOrder
   technicianId?: Prisma.SortOrder
   internalNotes?: Prisma.SortOrder
   customerNotes?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type BookingSumOrderByAggregateInput = {
+  durationMin?: Prisma.SortOrder
 }
 
 export type BookingScalarRelationFilter = {
@@ -691,6 +757,7 @@ export type BookingCreateWithoutTechnicianInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   internalNotes?: string | null
   customerNotes?: string | null
@@ -710,6 +777,7 @@ export type BookingUncheckedCreateWithoutTechnicianInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   internalNotes?: string | null
   customerNotes?: string | null
@@ -756,6 +824,7 @@ export type BookingScalarWhereInput = {
   propertyType?: Prisma.EnumPropertyTypeFilter<"Booking"> | $Enums.PropertyType
   address?: Prisma.StringNullableFilter<"Booking"> | string | null
   scheduledAt?: Prisma.DateTimeFilter<"Booking"> | Date | string
+  durationMin?: Prisma.IntFilter<"Booking"> | number
   status?: Prisma.EnumBookingStatusFilter<"Booking"> | $Enums.BookingStatus
   technicianId?: Prisma.StringNullableFilter<"Booking"> | string | null
   internalNotes?: Prisma.StringNullableFilter<"Booking"> | string | null
@@ -770,6 +839,7 @@ export type BookingCreateWithoutCustomerInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   internalNotes?: string | null
   customerNotes?: string | null
@@ -788,6 +858,7 @@ export type BookingUncheckedCreateWithoutCustomerInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   technicianId?: string | null
   internalNotes?: string | null
@@ -830,6 +901,7 @@ export type BookingCreateWithoutLocationInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   internalNotes?: string | null
   customerNotes?: string | null
@@ -848,6 +920,7 @@ export type BookingUncheckedCreateWithoutLocationInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   technicianId?: string | null
   internalNotes?: string | null
@@ -890,6 +963,7 @@ export type BookingCreateWithoutItemsInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   internalNotes?: string | null
   customerNotes?: string | null
@@ -909,6 +983,7 @@ export type BookingUncheckedCreateWithoutItemsInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   technicianId?: string | null
   internalNotes?: string | null
@@ -940,6 +1015,7 @@ export type BookingUpdateWithoutItemsInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -959,6 +1035,7 @@ export type BookingUncheckedUpdateWithoutItemsInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -974,6 +1051,7 @@ export type BookingCreateWithoutQuotationInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   internalNotes?: string | null
   customerNotes?: string | null
@@ -993,6 +1071,7 @@ export type BookingUncheckedCreateWithoutQuotationInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   technicianId?: string | null
   internalNotes?: string | null
@@ -1024,6 +1103,7 @@ export type BookingUpdateWithoutQuotationInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1043,6 +1123,7 @@ export type BookingUncheckedUpdateWithoutQuotationInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1060,6 +1141,7 @@ export type BookingCreateManyTechnicianInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   internalNotes?: string | null
   customerNotes?: string | null
@@ -1073,6 +1155,7 @@ export type BookingUpdateWithoutTechnicianInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1092,6 +1175,7 @@ export type BookingUncheckedUpdateWithoutTechnicianInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1109,6 +1193,7 @@ export type BookingUncheckedUpdateManyWithoutTechnicianInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1123,6 +1208,7 @@ export type BookingCreateManyCustomerInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   technicianId?: string | null
   internalNotes?: string | null
@@ -1137,6 +1223,7 @@ export type BookingUpdateWithoutCustomerInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1155,6 +1242,7 @@ export type BookingUncheckedUpdateWithoutCustomerInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1172,6 +1260,7 @@ export type BookingUncheckedUpdateManyWithoutCustomerInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1187,6 +1276,7 @@ export type BookingCreateManyLocationInput = {
   propertyType: $Enums.PropertyType
   address?: string | null
   scheduledAt: Date | string
+  durationMin?: number
   status?: $Enums.BookingStatus
   technicianId?: string | null
   internalNotes?: string | null
@@ -1201,6 +1291,7 @@ export type BookingUpdateWithoutLocationInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1219,6 +1310,7 @@ export type BookingUncheckedUpdateWithoutLocationInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1236,6 +1328,7 @@ export type BookingUncheckedUpdateManyWithoutLocationInput = {
   propertyType?: Prisma.EnumPropertyTypeFieldUpdateOperationsInput | $Enums.PropertyType
   address?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   scheduledAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  durationMin?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumBookingStatusFieldUpdateOperationsInput | $Enums.BookingStatus
   technicianId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   internalNotes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1283,6 +1376,7 @@ export type BookingSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   propertyType?: boolean
   address?: boolean
   scheduledAt?: boolean
+  durationMin?: boolean
   status?: boolean
   technicianId?: boolean
   internalNotes?: boolean
@@ -1305,6 +1399,7 @@ export type BookingSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   propertyType?: boolean
   address?: boolean
   scheduledAt?: boolean
+  durationMin?: boolean
   status?: boolean
   technicianId?: boolean
   internalNotes?: boolean
@@ -1324,6 +1419,7 @@ export type BookingSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   propertyType?: boolean
   address?: boolean
   scheduledAt?: boolean
+  durationMin?: boolean
   status?: boolean
   technicianId?: boolean
   internalNotes?: boolean
@@ -1343,6 +1439,7 @@ export type BookingSelectScalar = {
   propertyType?: boolean
   address?: boolean
   scheduledAt?: boolean
+  durationMin?: boolean
   status?: boolean
   technicianId?: boolean
   internalNotes?: boolean
@@ -1351,7 +1448,7 @@ export type BookingSelectScalar = {
   updatedAt?: boolean
 }
 
-export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reference" | "customerId" | "locationId" | "propertyType" | "address" | "scheduledAt" | "status" | "technicianId" | "internalNotes" | "customerNotes" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
+export type BookingOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "reference" | "customerId" | "locationId" | "propertyType" | "address" | "scheduledAt" | "durationMin" | "status" | "technicianId" | "internalNotes" | "customerNotes" | "createdAt" | "updatedAt", ExtArgs["result"]["booking"]>
 export type BookingInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   customer?: boolean | Prisma.CustomerDefaultArgs<ExtArgs>
   location?: boolean | Prisma.Booking$locationArgs<ExtArgs>
@@ -1388,6 +1485,7 @@ export type $BookingPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     propertyType: $Enums.PropertyType
     address: string | null
     scheduledAt: Date
+    durationMin: number
     status: $Enums.BookingStatus
     technicianId: string | null
     internalNotes: string | null
@@ -1829,6 +1927,7 @@ export interface BookingFieldRefs {
   readonly propertyType: Prisma.FieldRef<"Booking", 'PropertyType'>
   readonly address: Prisma.FieldRef<"Booking", 'String'>
   readonly scheduledAt: Prisma.FieldRef<"Booking", 'DateTime'>
+  readonly durationMin: Prisma.FieldRef<"Booking", 'Int'>
   readonly status: Prisma.FieldRef<"Booking", 'BookingStatus'>
   readonly technicianId: Prisma.FieldRef<"Booking", 'String'>
   readonly internalNotes: Prisma.FieldRef<"Booking", 'String'>

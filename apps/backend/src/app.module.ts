@@ -11,13 +11,15 @@ import { CatalogController } from "./catalog/catalog.controller";
 import { QuotesController } from "./quotes/quotes.controller";
 import { PublicController } from "./public/public.controller";
 import { AdminController } from "./admin/admin.controller";
+import { SchedulingModule } from "./scheduling/scheduling.service";
+import { SchedulingController } from "./scheduling/scheduling.controller";
 
 @Module({
   imports: [
     ThrottlerModule.forRoot([{ ttl: 60_000, limit: 120 }]),
-    DatabaseModule, AuthModule, AuditModule, NotificationsModule, CommonModule,
+    DatabaseModule, AuthModule, AuditModule, NotificationsModule, CommonModule, SchedulingModule,
   ],
-  controllers: [HealthController, CatalogController, QuotesController, PublicController, AdminController],
+  controllers: [HealthController, CatalogController, QuotesController, PublicController, SchedulingController, AdminController],
   providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }],
 })
 export class AppModule {}

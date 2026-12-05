@@ -29,6 +29,9 @@ export const api = {
   estimate: (input: EstimateInput) => request<EstimateResult>("/quotes/estimate", { method: "POST", body: JSON.stringify(input) }),
   enquiry: (body: Record<string, unknown>) => request<{ id: string; status: string }>("/enquiries", { method: "POST", body: JSON.stringify(body) }),
   booking: (body: Record<string, unknown>) => request<{ reference: string; status: string; message: string }>("/bookings", { method: "POST", body: JSON.stringify(body) }),
+  availability: (date: string, serviceSlug?: string) => request<{ date: string; live: true; slots: { start: string; end: string; availableTechnicians: number }[]; reason?: string }>(`/availability?date=${encodeURIComponent(date)}${serviceSlug ? `&serviceSlug=${encodeURIComponent(serviceSlug)}` : ""}`),
+  cancelBooking: (reference: string, phone: string) => request<{ reference: string; status: string }>(`/bookings/${encodeURIComponent(reference)}/cancel`, { method: "POST", body: JSON.stringify({ phone }) }),
+  rescheduleBooking: (reference: string, phone: string, scheduledAt: string) => request<{ reference: string; status: string; message: string }>(`/bookings/${encodeURIComponent(reference)}/reschedule`, { method: "POST", body: JSON.stringify({ phone, scheduledAt }) }),
   contact: (body: Record<string, unknown>) => request<{ id: string }>("/contact", { method: "POST", body: JSON.stringify(body) }),
 };
 

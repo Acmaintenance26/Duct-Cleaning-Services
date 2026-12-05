@@ -1,4 +1,4 @@
-import { BadRequestException, Body, Controller, NotFoundException, Post, Req } from "@nestjs/common";
+import { BadRequestException, Body, ConflictException, Controller, NotFoundException, Post, Req } from "@nestjs/common";
 import { ApiTags } from "@nestjs/swagger";
 import { Throttle } from "@nestjs/throttler";
 import { randomBytes } from "crypto";
@@ -10,6 +10,7 @@ import { Public } from "../auth/roles";
 import { ZodPipe } from "../common/zod.pipe";
 import { TurnstileService } from "../common/turnstile";
 import { NotificationsService } from "../notifications/notifications.service";
+import { SchedulingService } from "../scheduling/scheduling.service";
 
 const newReference = () => `DC-${new Date().toISOString().slice(2, 10).replace(/-/g, "")}-${randomBytes(3).toString("hex").toUpperCase()}`;
 
@@ -22,6 +23,7 @@ export class PublicController {
     private readonly prisma: PrismaService,
     private readonly turnstile: TurnstileService,
     private readonly notify: NotificationsService,
+    private readonly scheduling: SchedulingService,
   ) {}
 
   private async upsertCustomer(name: string, phone: string, email?: string) {
@@ -62,6 +64,10 @@ export class PublicController {
     if (services.length !== slugs.length) throw new NotFoundException("One or more services not found");
     const bySlug = new Map(services.map((s) => [s.slug, s.id]));
 
+    const durationMin = await this.scheduling.durationFor(slugs);
+    const slotOk = await this.scheduling.isSlotAvailable(body.scheduledAt, durationMin);
+    if (slotOk === false) throw new ConflictException("That time slot is no longer available. Please choose another.");
+
     const customer = await this.upsertCustomer(body.name, body.phone, body.email);
     const location = body.locationSlug ? await this.prisma.location.findUnique({ where: { slug: body.locationSlug } }) : null;
 
@@ -73,6 +79,7 @@ export class PublicController {
         propertyType: body.propertyType,
         address: body.address ?? null,
         scheduledAt: new Date(body.scheduledAt),
+        durationMin,
         customerNotes: body.customerNotes ?? null,
         items: {
           create: body.items.map((i) => ({

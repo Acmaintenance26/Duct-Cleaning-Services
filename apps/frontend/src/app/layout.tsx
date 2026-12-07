@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 import { SITE_URL } from "@/lib/site";
 import { JsonLd } from "@/components/JsonLd";
+import { SiteChrome } from "@/components/SiteChrome";
 import { localBusiness, website } from "@/lib/schema";
 import "@/styles/globals.css";
 
@@ -27,13 +28,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body>
         <JsonLd data={[localBusiness(), website()]} />
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <Header />
-        <main id="main">{children}</main>
-        <Footer />
-        <FloatingWhatsApp />
+        <SiteChrome header={<Header />} footer={<Footer />} widgets={<FloatingWhatsApp />}>
+          {children}
+        </SiteChrome>
       </body>
     </html>
   );

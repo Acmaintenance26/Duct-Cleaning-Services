@@ -25,7 +25,7 @@ function FitWidth() {
   useEffect(() => {
     const cam = camera as unknown as { fov: number; updateProjectionMatrix: () => void };
     const aspect = size.width / size.height;
-    cam.fov = aspect < 1.3 ? (2 * Math.atan((Math.tan(Math.PI / 8) * 1.3) / aspect) * 180) / Math.PI : 45;
+    cam.fov = aspect < 1.7 ? (2 * Math.atan((Math.tan(Math.PI / 8) * 1.7) / aspect) * 180) / Math.PI : 45;
     cam.updateProjectionMatrix();
     invalidate();
   }, [camera, size, invalidate]);

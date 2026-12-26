@@ -5,7 +5,6 @@ import { LOCATIONS, publishedServices } from "@duct/shared-config";
 import { CtaBand, Faq, PageHero } from "@/components/Common";
 import { Section, SectionHeading } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
-import { PriceTable } from "@/components/PriceTable";
 import { Prose } from "@/components/Prose";
 import { AREA_CONTENT } from "@/lib/area-content";
 import { KIND_BLOCKS, VISIT_BLOCKS } from "@/lib/area-shared";
@@ -23,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!l) return {};
   return {
     title: `AC Duct Cleaning & Repair in ${l.name}`,
-    description: `AC duct inspection, cleaning, repair and installation in ${l.name}, Dubai. Estimated prices, local tips and WhatsApp booking.`,
+    description: `AC duct inspection, cleaning, repair and installation in ${l.name}, Dubai. Local advice and WhatsApp booking.`,
     alternates: { canonical: `/service-areas/${l.slug}` },
   };
 }
@@ -45,20 +44,16 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </p>
           <Prose blocks={[...c.body, ...fill(KIND_BLOCKS[c.kind])]} />
           <h2 className="pt-4 text-3xl">Duct services available in {l.name}</h2>
-          <ul className="space-y-3">
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {publishedServices().map((s) => (
-              <li key={s.slug}>
-                <Link className="font-semibold underline underline-offset-4" href={`/services/${s.slug}`}>{s.name}</Link>
-                <span className="block text-steel">{s.short}</span>
-              </li>
+              <li key={s.slug}><Link className="underline underline-offset-4" href={`/services/${s.slug}`}>{s.name}</Link></li>
             ))}
           </ul>
           <Prose blocks={fill(VISIT_BLOCKS)} />
+          <p className="text-steel">
+            See <Link className="underline underline-offset-4" href="/pricing">estimated duct service prices</Link> before you book. They are estimates, not fixed prices.
+          </p>
         </article>
-      </Section>
-      <Section tone="mist">
-        <SectionHeading eyebrow="Estimates" title={`Estimated duct prices in ${l.name}`} />
-        <PriceTable />
       </Section>
       <Section>
         <SectionHeading eyebrow="FAQ" title={`${l.name} duct questions`} />

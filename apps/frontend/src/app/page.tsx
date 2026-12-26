@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { BUSINESS, LOCATIONS, publishedServices, whatsappLink } from "@duct/shared-config";
+import { BUSINESS, LOCATIONS, publishedServices, whatsappLink, type SceneKey } from "@duct/shared-config";
 import { Scene3D } from "@/three/Scene3D";
+import { HeroSlider } from "@/components/HeroSlider";
 import { ButtonLink, Card, Section, SectionHeading } from "@/components/ui";
 import { Calculator } from "@/components/Calculator";
 import { CtaBand, Faq } from "@/components/Common";
@@ -36,7 +37,7 @@ export default function Home() {
               <ButtonLink href={BUSINESS.phoneHref} variant="ghost">Call {BUSINESS.phone}</ButtonLink>
             </div>
           </div>
-          <Scene3D scene="hvac-system" compact />
+          <HeroSlider />
         </div>
       </section>
 
@@ -73,6 +74,20 @@ export default function Home() {
         <SectionHeading dark eyebrow="See the difference" title="Dirty versus clean ducts, in 3D" lead="Drag the slider to compare an illustrative contaminated duct with a cleaned one." />
         <Scene3D scene="dirty-vs-clean" />
       </Section>
+
+      {[
+        { key: "residential", eyebrow: "Homes", title: "Residential duct layout", lead: "See how ducts reach each room of a typical villa.", href: "/villa-apartment-ducts", link: "Villa and apartment ducts" },
+        { key: "commercial", eyebrow: "Business", title: "Commercial duct network", lead: "Explore the ceiling trunk, branches and return plenum of an office floor.", href: "/office-shop-ducts", link: "Office and shop ducts" },
+        { key: "equipment", eyebrow: "Equipment", title: "Typical cleaning equipment", lead: "Rotate and inspect the tools used in duct cleaning.", href: "/services/duct-cleaning", link: "Duct cleaning service" },
+      ].map((b, i) => (
+        <Section key={b.key} tone={i === 1 ? "mist" : "dark"}>
+          <SectionHeading dark={i !== 1} eyebrow={b.eyebrow} title={b.title} lead={b.lead} />
+          <div className={i === 1 ? "rounded-3xl bg-obsidian p-3 text-white sm:p-5" : undefined}>
+            <Scene3D scene={b.key as SceneKey} />
+          </div>
+          <Link href={b.href} className="mt-6 inline-block font-semibold underline underline-offset-4">{b.link}</Link>
+        </Section>
+      ))}
 
       {/* 9-11 segments */}
       <Section>

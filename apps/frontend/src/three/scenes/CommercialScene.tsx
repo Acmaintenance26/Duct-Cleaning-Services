@@ -13,7 +13,7 @@ const ZONES = [
 const TRUNK_Y = 3;
 const TRUNK_Z = 0;
 
-export default function CommercialScene() {
+export default function CommercialScene({ compact = false }: { compact?: boolean }) {
   const [zone, setZone] = useState<string>("open");
   const [supply, setSupply] = useState(true);
   const [ret, setRet] = useState(true);
@@ -27,9 +27,10 @@ export default function CommercialScene() {
     <SceneShell
       title="Commercial office HVAC duct network"
       description="An office floor with a ceiling trunk duct, branch ducts and diffusers, a return plenum above the ceiling and a large air handling unit."
-      camera={[8.5, 6, 9.5]}
+      camera={compact ? [11.9, 8.4, 13.3] : [8.5, 6, 9.5]}
       target={[0, 2, 0]}
-      controls={
+      height={compact ? "h-[380px] sm:h-[600px]" : undefined}
+      controls={compact ? undefined : (
         <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
           <div className="flex flex-wrap gap-2">
             {ZONES.map((x) => (
@@ -43,7 +44,7 @@ export default function CommercialScene() {
           </div>
           <InfoPanel title={z.name} body={z.desc} />
         </div>
-      }
+      )}
     >
       <mesh position={[0, -0.05, 0]}>
         <boxGeometry args={[15, 0.1, 8]} />

@@ -25,7 +25,7 @@ const ROOMS: Room[] = [
 const TRUNK_Y = [2.15, 4.95];
 const RISER_X = -4.4;
 
-export default function ResidentialScene() {
+export default function ResidentialScene({ compact = false }: { compact?: boolean }) {
   const [sel, setSel] = useState<string>("living");
   const [flow, setFlow] = useState(true);
   const [shell, setShell] = useState(true);
@@ -42,9 +42,10 @@ export default function ResidentialScene() {
     <SceneShell
       title="Residential villa HVAC duct layout"
       description="A two-storey villa cut-away. Select a room to highlight the duct route from the air handling unit to that room's air outlet."
-      camera={[7, 5.5, 9]}
+      camera={compact ? [8.75, 6.88, 11.25] : [7, 5.5, 9]}
       target={[0, 2.4, 0]}
-      controls={
+      height={compact ? "h-[380px] sm:h-[600px]" : undefined}
+      controls={compact ? undefined : (
         <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
           <div className="flex flex-wrap gap-2">
             {ROOMS.map((r) => (
@@ -57,7 +58,7 @@ export default function ResidentialScene() {
           </div>
           <InfoPanel title={room.name} body={`${room.floor === 0 ? "Ground" : "First"} floor. Air reaches this room through a branch duct from the ceiling trunk and leaves through the supply outlet. Layouts in real villas differ; this is a typical example.`} />
         </div>
-      }
+      )}
     >
       {/* slabs and walls */}
       {[0, 1].map((f) => (

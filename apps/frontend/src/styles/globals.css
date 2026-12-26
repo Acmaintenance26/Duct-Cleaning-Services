@@ -68,3 +68,12 @@ h1, h2, h3 {
   z-index: 100;
 }
 .skip-link:focus { left: 8px; }
+
+@keyframes hero-slide-in {
+  from { transform: translateX(-100%); opacity: 0.3; }
+  to { transform: translateX(0); opacity: 1; }
+}
+.hero-slide { animation: hero-slide-in 0.8s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide { animation: none; }
+}

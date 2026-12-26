@@ -182,7 +182,7 @@ function Turntable({ id, spin }: { id: Id; spin: boolean }) {
   );
 }
 
-export default function EquipmentScene() {
+export default function EquipmentScene({ compact = false }: { compact?: boolean }) {
   const [id, setId] = useState<Id>("vacuum");
   const [spin, setSpin] = useState(true);
   const item = ITEMS.find((i) => i.id === id)!;
@@ -193,7 +193,8 @@ export default function EquipmentScene() {
       camera={[2.6, 2.2, 4.2]}
       target={[0, 1, 0]}
       autoRotate={false}
-      controls={
+      height={compact ? "h-[380px] sm:h-[600px]" : undefined}
+      controls={compact ? undefined : (
         <div className="grid gap-4 lg:grid-cols-[1fr_320px]">
           <div className="flex flex-wrap gap-2">
             {ITEMS.map((i) => (
@@ -208,7 +209,7 @@ export default function EquipmentScene() {
             <p className="mt-2 text-xs text-mist/80">Illustrative models of typical equipment. The company confirms the exact equipment it uses.</p>
           </div>
         </div>
-      }
+      )}
     >
       <Turntable id={id} spin={spin} />
     </SceneShell>

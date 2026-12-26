@@ -6,7 +6,7 @@ import { serverGet } from "@/lib/api";
 
 export const metadata: Metadata = {
   title: "Customer Reviews",
-  description: "Approved customer reviews of Al Naveed AC Repair & Maintenance duct cleaning in Dubai.",
+  description: "Approved customer reviews of DuctNest duct services in Dubai.",
   alternates: { canonical: "/reviews" },
 };
 

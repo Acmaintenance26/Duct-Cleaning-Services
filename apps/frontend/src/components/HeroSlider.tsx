@@ -11,7 +11,7 @@ const SLIDES: { key: SceneKey; title: string }[] = [
   { key: "equipment", title: "Cleaning equipment" },
 ];
 
-/** Hero 3D slider. Each model slides in from the left; only one canvas is mounted at a time. */
+/** Hero 3D slider. Each model slides in from the right, moving left; only one canvas is mounted at a time. */
 export function HeroSlider() {
   const [i, setI] = useState(0);
   const [playing, setPlaying] = useState(true);

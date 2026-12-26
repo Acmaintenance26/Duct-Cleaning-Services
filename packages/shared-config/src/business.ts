@@ -1,5 +1,5 @@
 /** Change the WhatsApp number here (country code, digits only). Every WhatsApp button and form uses it. */
-const WHATSAPP_NUMBER = "971502977603";
+const WHATSAPP_NUMBER = "971543249000";
 
 /**
  * Business facts. Verified items come from https://acsolutionsdubai.com/about (2026-12-05).
@@ -15,8 +15,8 @@ export const BUSINESS = {
   experienceYears: 16,
   /** The company's general AC website (repair, gas filling, unit installation). */
   mainSiteUrl: "https://acsolutionsdubai.com",
-  phone: "+971 50 297 7603",
-  phoneHref: "tel:+971502977603",
+  phone: "+971 54 324 9000",
+  phoneHref: "tel:+971543249000",
   whatsappNumber: WHATSAPP_NUMBER,
   email: "info@acmaintenancedubai.ae",
   address: {

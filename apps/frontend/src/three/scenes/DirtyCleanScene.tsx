@@ -87,7 +87,7 @@ export default function DirtyCleanScene() {
       controls={
         <div className="glass rounded-2xl p-4 text-mist">
           <label htmlFor="cmp" className="text-sm font-medium text-white">Compare: before (left) and after (right)</label>
-          <input id="cmp" type="range" min={0} max={100} value={Math.round(split * 100)} onChange={(e) => setSplit(Number(e.target.value) / 100)} className="mt-3 w-full accent-[#38a6d9]" aria-valuetext={`${Math.round(split * 100)} percent`} />
+          <input id="cmp" type="range" min={0} max={100} value={Math.round(split * 100)} onChange={(e) => setSplit(Number(e.target.value) / 100)} className="mt-1 h-11 w-full accent-[#38a6d9]" aria-valuetext={`${Math.round(split * 100)} percent`} />
           <p className="mt-2 text-xs">Illustration only. The contamination shown is not a result from any real customer property.</p>
         </div>
       }

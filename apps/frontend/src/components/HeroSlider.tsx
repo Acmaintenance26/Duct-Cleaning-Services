@@ -29,22 +29,24 @@ export function HeroSlider() {
   const slide = SLIDES[i];
   return (
     <div className="min-w-0" role="region" aria-roledescription="carousel" aria-label="3D duct models">
-      {/* Touching a model stops the slider so it can be rotated. */}
-      <div className="overflow-hidden rounded-3xl" onPointerDown={() => setPlaying(false)}>
+      {/* Tapping or turning a model stops the slider. */}
+      <div className="overflow-hidden rounded-3xl" onClick={() => setPlaying(false)}>
         <div key={slide.key} className="hero-slide">
           <Scene3D scene={slide.key} compact />
         </div>
       </div>
-      <div className="mt-3 flex flex-wrap items-center gap-2">
-        {SLIDES.map((s, n) => (
-          <button key={s.key} type="button" aria-pressed={n === i} onClick={() => { setI(n); setPlaying(false); }}
-            className={`min-h-11 rounded-full border px-4 py-2 text-sm ${n === i ? "border-gold text-gold" : "border-white/25 text-mist hover:bg-white/10"}`}>
-            {s.title}
+      <div className="mt-2 flex items-center justify-between gap-2">
+        <p className="text-sm font-medium text-gold" aria-live="polite">{slide.title}</p>
+        <div className="flex items-center">
+          {SLIDES.map((s, n) => (
+            <button key={s.key} type="button" aria-label={s.title} aria-pressed={n === i} onClick={() => { setI(n); setPlaying(false); }} className="grid h-11 w-9 place-items-center">
+              <span className={`h-2.5 rounded-full transition-all ${n === i ? "w-6 bg-gold" : "w-2.5 bg-white/40"}`} />
+            </button>
+          ))}
+          <button type="button" onClick={() => setPlaying((v) => !v)} className="min-h-11 px-2 text-sm text-mist underline underline-offset-4">
+            {playing ? "Pause" : "Play"}
           </button>
-        ))}
-        <button type="button" onClick={() => setPlaying((v) => !v)} className="min-h-11 rounded-full px-3 py-2 text-sm text-mist underline underline-offset-4">
-          {playing ? "Pause" : "Play"}
-        </button>
+        </div>
       </div>
     </div>
   );

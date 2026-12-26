@@ -32,6 +32,22 @@ function FitWidth() {
   return null;
 }
 
+/** Lets a vertical swipe over a model scroll the page on phones; a sideways drag still rotates. */
+function TouchScroll() {
+  const canvas = useThree((s) => s.gl.domElement);
+  // The orbit controls attach to the canvas wrapper and set touch-action "none" there, so override both.
+  const wrapper = useThree((s) => s.events.connected) as HTMLElement | undefined;
+  useEffect(() => {
+    const apply = () => {
+      for (const el of [canvas, wrapper]) if (el) el.style.touchAction = "pan-y";
+    };
+    apply();
+    const id = requestAnimationFrame(apply);
+    return () => cancelAnimationFrame(id);
+  }, [canvas, wrapper]);
+  return null;
+}
+
 export function ScenePoster({ title, description }: { title: string; description: string }) {
   return (
     <div role="img" aria-label={`${title}. ${description}`} className="grid h-full w-full place-items-center bg-gradient-to-br from-obsidian via-steel to-obsidian p-6 text-center text-mist">
@@ -51,7 +67,6 @@ export function ScenePoster({ title, description }: { title: string; description
 export function SceneShell({ title, description, children, controls, camera = [6, 4, 8], target = [0, 0, 0], autoRotate = true, height = "h-[420px] sm:h-[560px]" }: ShellProps) {
   const host = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
-  const [everSeen, setEverSeen] = useState(false);
   const [tier, setTier] = useState<Tier>("low");
   const [reduced, setReduced] = useState(false);
   const [gl, setGl] = useState<boolean | null>(null);
@@ -68,7 +83,6 @@ export function SceneShell({ title, description, children, controls, camera = [6
     const io = new IntersectionObserver(
       ([e]) => {
         setInView(e.isIntersecting);
-        if (e.isIntersecting) setEverSeen(true);
       },
       { rootMargin: "200px" },
     );
@@ -79,7 +93,7 @@ export function SceneShell({ title, description, children, controls, camera = [6
   return (
     <div>
       <div ref={host} className={`relative w-full overflow-hidden rounded-3xl border border-white/10 bg-obsidian ${height}`}>
-        {gl === false || (gl === null && !everSeen) || !everSeen ? (
+        {!gl || !inView ? (
           <ScenePoster title={title} description={description} />
         ) : (
           <Canvas
@@ -94,9 +108,10 @@ export function SceneShell({ title, description, children, controls, camera = [6
             <FitWidth />
             <Suspense fallback={null}>{children}</Suspense>
             <OrbitControls target={target} enablePan={false} minDistance={3} maxDistance={22} autoRotate={autoRotate && !reduced} autoRotateSpeed={0.6} makeDefault />
+            <TouchScroll />
           </Canvas>
         )}
-        {gl && !everSeen && <span className="sr-only">3D scene loads when scrolled into view</span>}
+        {gl && !inView && <span className="sr-only">3D scene loads when scrolled into view</span>}
         <span className="pointer-events-none absolute bottom-3 left-4 rounded-full bg-black/40 px-3 py-1 text-[11px] text-mist">Drag to rotate, scroll or pinch to zoom</span>
       </div>
       {controls && <div className="mt-4">{controls}</div>}

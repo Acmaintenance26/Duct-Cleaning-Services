@@ -24,11 +24,16 @@ export default function Home() {
       <JsonLd data={faqPage(GENERAL_FAQ)} />
       {/* 2-5 hero */}
       <section className="relative overflow-hidden bg-obsidian text-white">
-        <div className="mx-auto grid w-full max-w-7xl items-center gap-8 px-5 py-14 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:py-20">
-          <div>
+        <div className="mx-auto grid w-full max-w-7xl items-center gap-6 px-5 py-8 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-x-8 lg:py-20">
+          <div className="lg:col-start-1 lg:self-end">
             <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Dubai, UAE</p>
             <h1 className="mt-4 text-5xl font-semibold leading-[1.05] sm:text-7xl">AC Duct Services Dubai</h1>
-            <p className="mt-6 max-w-xl text-lg leading-relaxed text-mist">
+          </div>
+          <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+            <HeroSlider />
+          </div>
+          <div className="lg:col-start-1 lg:self-start">
+            <p className="max-w-xl text-lg leading-relaxed text-mist">
               Inspection, cleaning, repair, insulation and installation of AC ducts, from a team with {BUSINESS.experienceYears} years of AC experience, based in Naif, Deira. See each service in 3D, then book on WhatsApp.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
@@ -37,7 +42,6 @@ export default function Home() {
               <ButtonLink href={BUSINESS.phoneHref} variant="ghost">Call {BUSINESS.phone}</ButtonLink>
             </div>
           </div>
-          <HeroSlider />
         </div>
       </section>
 
@@ -63,7 +67,7 @@ export default function Home() {
             <Card key={s.slug}>
               <h3 className="text-2xl">{s.name}</h3>
               <p className="mt-2 text-steel">{s.short}</p>
-              <Link href={`/services/${s.slug}`} className="mt-4 inline-block font-semibold text-steel underline underline-offset-4">Learn more</Link>
+              <Link href={`/services/${s.slug}`} className="mt-4 inline-flex min-h-11 items-center font-semibold text-steel underline underline-offset-4">Learn more</Link>
             </Card>
           ))}
         </div>
@@ -85,7 +89,7 @@ export default function Home() {
           <div className={i === 1 ? "rounded-3xl bg-obsidian p-3 text-white sm:p-5" : undefined}>
             <Scene3D scene={b.key as SceneKey} />
           </div>
-          <Link href={b.href} className="mt-6 inline-block font-semibold underline underline-offset-4">{b.link}</Link>
+          <Link href={b.href} className="mt-6 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">{b.link}</Link>
         </Section>
       ))}
 
@@ -100,7 +104,7 @@ export default function Home() {
             <Card key={href}>
               <h3 className="text-2xl">{t}</h3>
               <p className="mt-2 text-steel">{d}</p>
-              <Link href={href} className="mt-4 inline-block font-semibold text-steel underline underline-offset-4">Explore in 3D</Link>
+              <Link href={href} className="mt-4 inline-flex min-h-11 items-center font-semibold text-steel underline underline-offset-4">Explore in 3D</Link>
             </Card>
           ))}
         </div>

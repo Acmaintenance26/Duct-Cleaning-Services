@@ -4,7 +4,16 @@ export function PriceTable() {
   return (
     <div>
       <p className="rounded-lg border border-gold bg-white p-4 font-medium text-obsidian">{PRICE_NOTE}</p>
-      <div className="mt-4 overflow-x-auto">
+      <ul className="mt-4 grid gap-3 sm:hidden">
+        {PRICE_ROWS.map((r) => (
+          <li key={r.service + r.property} className="rounded-2xl border border-obsidian/10 bg-white p-4">
+            <p className="font-semibold text-obsidian">{r.service}</p>
+            <p className="text-sm text-steel">{r.property}</p>
+            <p className="mt-1 text-lg font-semibold text-obsidian">{r.price} <span className="text-xs font-normal text-steel">estimated</span></p>
+          </li>
+        ))}
+      </ul>
+      <div className="mt-4 hidden overflow-x-auto sm:block">
         <table className="w-full text-left text-sm sm:text-base">
           <thead>
             <tr className="border-b-2 border-obsidian/20">

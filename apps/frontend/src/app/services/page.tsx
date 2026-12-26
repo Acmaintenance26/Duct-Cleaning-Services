@@ -20,7 +20,7 @@ export default function Page() {
             <Card key={s.slug}>
               <h2 className="text-2xl">{s.name}</h2>
               <p className="mt-2 text-steel">{s.short}</p>
-              <Link href={`/services/${s.slug}`} className="mt-4 inline-block font-semibold text-steel underline underline-offset-4">View service</Link>
+              <Link href={`/services/${s.slug}`} className="mt-4 inline-flex min-h-11 items-center font-semibold text-steel underline underline-offset-4">View service</Link>
             </Card>
           ))}
         </div>

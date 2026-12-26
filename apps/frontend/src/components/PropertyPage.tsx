@@ -19,7 +19,7 @@ export function PropertyPage({ title, lead, scene, points }: { title: string; le
             <Card key={s.slug}>
               <h3 className="text-xl">{s.name}</h3>
               <p className="mt-2 text-sm text-steel">{s.short}</p>
-              <Link href={`/services/${s.slug}`} className="mt-3 inline-block font-semibold underline underline-offset-4">View</Link>
+              <Link href={`/services/${s.slug}`} className="mt-3 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">View</Link>
             </Card>
           ))}
         </div>

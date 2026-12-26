@@ -12,7 +12,7 @@ export default function Page() {
         <div className="mx-auto max-w-3xl space-y-4 text-steel">
           <p className="rounded-lg bg-mist p-3 text-sm text-obsidian">Draft text. Have this reviewed by a legal adviser before launch.</p>
           <h2 className="text-2xl text-obsidian">Estimates and quotations</h2>
-          <p>A price is confirmed only when we send you a written quotation.</p>
+          <p>Prices shown on this website are estimates. The final price is decided after a site visit and is confirmed only when we send you a written quotation.</p>
           <h2 className="text-2xl text-obsidian">Booking requests</h2>
           <p>A booking message is a request. An appointment is confirmed only when our team contacts you to confirm it.</p>
           <h2 className="text-2xl text-obsidian">Illustrations</h2>

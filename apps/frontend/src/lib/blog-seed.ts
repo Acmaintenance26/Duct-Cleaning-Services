@@ -269,7 +269,7 @@ export const SEED_POSTS: Post[] = [
     "slug": "duct-cleaning-cost-dubai",
     "title": "AC Duct Cleaning Cost in Dubai: What Affects the Price",
     "excerpt": "Why quotations differ so much, what published market prices look like and how to compare them fairly.",
-    "answer": "Published Dubai market prices for duct cleaning commonly fall around AED 300 to 900 for apartments and AED 900 to 2,800 for villas. These are estimates, not fixed prices. The number of units and grilles, access, condition and what is included decide your actual figure.",
+    "answer": "Published Dubai market prices for duct cleaning commonly fall around AED 300 to 900 for apartments and AED 900 to 2,800 for villas. These are estimates, not fixed prices; our final price is decided after a site visit. The number of units and grilles, access, condition and what is included decide your actual figure.",
     "publishedAt": "2026-12-26",
     "body": [
       "## Why there is no single price",
@@ -331,7 +331,7 @@ export const SEED_POSTS: Post[] = [
     "faq": [
       {
         "q": "Is the website price final?",
-        "a": "No. Every figure shown online is an estimate. The confirmed price is in the written quotation."
+        "a": "No. Every figure shown online is an estimate. The final price is decided after a site visit, once we have seen the work, and confirmed in a written quotation."
       },
       {
         "q": "Is it charged per vent or per unit?",

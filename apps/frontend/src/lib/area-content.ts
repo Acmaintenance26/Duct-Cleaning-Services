@@ -1296,7 +1296,7 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
       },
       {
         "q": "Do you give a fixed price on WhatsApp?",
-        "a": "Photos allow an estimate. The final figure is confirmed after seeing access and condition, and you approve it before work starts."
+        "a": "Photos allow only an estimate. The final price is decided after a site visit, once we have seen the work, and you approve it before work starts."
       },
       {
         "q": "My extension room has weak air. What is the likely cause?",

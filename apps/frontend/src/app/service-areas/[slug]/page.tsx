@@ -51,7 +51,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </ul>
           <Prose blocks={fill(VISIT_BLOCKS)} />
           <p className="text-steel">
-            See <Link className="underline underline-offset-4" href="/pricing">estimated duct service prices</Link> before you book. They are estimates, not fixed prices.
+            See <Link className="underline underline-offset-4" href="/pricing">estimated duct service prices</Link> before you book. They are estimates, not fixed prices. Final prices are decided after a site visit, once we have seen the work.
           </p>
         </article>
       </Section>

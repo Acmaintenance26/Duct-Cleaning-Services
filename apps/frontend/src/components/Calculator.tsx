@@ -38,7 +38,7 @@ export function Calculator({ defaultService }: { defaultService?: string }) {
       <div className="rounded-3xl bg-obsidian p-6 text-white">
         <p className="text-xs uppercase tracking-[0.2em] text-gold">Your quotation</p>
         <p className="mt-3 font-display text-3xl">Send us the details on WhatsApp.</p>
-        <p className="mt-3 text-sm text-mist">Price depends on the property and the duct system. Photos of your vents or ceiling help us reply.</p>
+        <p className="mt-3 text-sm text-mist">Final prices are decided after a site visit, once we have seen the work. Photos of your vents or ceiling help us reply.</p>
         <div className="mt-6 flex flex-col gap-3">
           <ButtonLink href={whatsappLink(summary)} variant="whatsapp">Request quotation on WhatsApp</ButtonLink>
           <ButtonLink href={`/booking?service=${slug}`} variant="gold">Book an inspection</ButtonLink>

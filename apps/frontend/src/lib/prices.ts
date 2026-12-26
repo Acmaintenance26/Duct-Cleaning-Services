@@ -1,6 +1,6 @@
 /** Estimated market ranges from published Dubai price guides (checked December 2026). Not fixed prices. */
 export const PRICE_NOTE =
-  "These are estimated prices, not fixed prices. They are based on published Dubai market rates checked in December 2026. Your final price is confirmed in a written quotation after we see the property or your photos.";
+  "These are estimated prices, not fixed prices. They are based on published Dubai market rates checked in December 2026. Final prices are decided after a site visit, once we have seen the work. You then receive a written quotation.";
 
 export const PRICE_ROWS: { service: string; property: string; price: string }[] = [
   { service: "Duct cleaning", property: "Studio or 1 bedroom apartment", price: "AED 300 – 600" },

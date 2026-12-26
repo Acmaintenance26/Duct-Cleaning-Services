@@ -33,13 +33,16 @@ export function Footer() {
         <div>
           <h3 className="font-sans text-sm font-semibold uppercase tracking-widest text-gold">Areas</h3>
           <ul className="mt-4 space-y-2 text-sm">
-            {LOCATIONS.map((l) => (
+            {LOCATIONS.slice(0, 8).map((l) => (
               <li key={l.slug}>
                 <Link href={`/service-areas/${l.slug}`} className="hover:text-white">
                   {l.name}
                 </Link>
               </li>
             ))}
+            <li>
+              <Link href="/service-areas" className="font-semibold hover:text-white">All service areas</Link>
+            </li>
           </ul>
         </div>
         <div>

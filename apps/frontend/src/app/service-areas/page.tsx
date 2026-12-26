@@ -6,7 +6,7 @@ import { CtaBand, PageHero } from "@/components/Common";
 
 export const metadata: Metadata = {
   title: "AC Duct Service Areas in Dubai",
-  description: "AC duct services across Dubai, including Dubai Marina, JVC, JLT, Business Bay, Downtown, Palm Jumeirah, Arabian Ranches and Al Barsha.",
+  description: "AC duct services in 30 Dubai areas, from Dubai Marina, JVC and Business Bay to Mirdif, Jumeirah and Arabian Ranches. Book on WhatsApp.",
   alternates: { canonical: "/service-areas" },
 };
 

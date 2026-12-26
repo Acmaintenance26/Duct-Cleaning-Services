@@ -20,7 +20,7 @@ export const GENERAL_FAQ = [
   { q: "What is duct cleaning?", a: "It is the removal of dust and debris from inside the ducts that carry air from your AC to your rooms." },
   { q: "How often should ducts be cleaned?", a: "It depends on the property, the system, filter care and the environment. An inspection shows whether cleaning is needed." },
   { q: "How does professional duct cleaning work?", a: "A technician inspects the ducts, loosens build-up with brushes or air tools and removes it with a vacuum unit, then checks the result." },
-  { q: "What does duct cleaning cost in Dubai?", a: "It depends on property type, number of outlets and duct accessibility. Send us the details for a customised quotation." },
+  { q: "What does duct cleaning cost in Dubai?", a: "As an estimate, an apartment is often AED 300 to 900 and a villa AED 900 to 2,800. These are not fixed prices; the final figure depends on outlets, access and condition and is confirmed in a quotation." },
   { q: "What is the difference between AC cleaning and duct cleaning?", a: "AC cleaning covers the unit (filters, coils, drain). Duct cleaning covers the ducts that distribute the air." },
   { q: "What equipment is used?", a: "Typically a negative-pressure vacuum unit, brushes, flexible hoses and an inspection camera. Exact equipment depends on the job." },
   { q: "How long does the process take?", a: "It depends on system size and condition. We confirm an expected duration when you book." },

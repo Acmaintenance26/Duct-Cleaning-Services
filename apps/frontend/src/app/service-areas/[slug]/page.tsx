@@ -2,10 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { LOCATIONS, publishedServices } from "@duct/shared-config";
-import { CtaBand, PageHero } from "@/components/Common";
-import { Section } from "@/components/ui";
+import { CtaBand, Faq, PageHero } from "@/components/Common";
+import { Section, SectionHeading } from "@/components/ui";
 import { JsonLd } from "@/components/JsonLd";
-import { breadcrumbs, service } from "@/lib/schema";
+import { PriceTable } from "@/components/PriceTable";
+import { Prose } from "@/components/Prose";
+import { AREA_CONTENT } from "@/lib/area-content";
+import { KIND_BLOCKS, VISIT_BLOCKS } from "@/lib/area-shared";
+import { breadcrumbs, faqPage, service } from "@/lib/schema";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   return LOCATIONS.map((l) => ({ slug: l.slug }));
@@ -16,8 +22,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const l = LOCATIONS.find((x) => x.slug === slug);
   if (!l) return {};
   return {
-    title: `AC Duct Services ${l.name}`,
-    description: `AC duct services in ${l.name}, Dubai. ${l.propertyTypes} Inspection, cleaning, repair and installation. Book on WhatsApp.`,
+    title: `AC Duct Cleaning & Repair in ${l.name}`,
+    description: `AC duct inspection, cleaning, repair and installation in ${l.name}, Dubai. Estimated prices, local tips and WhatsApp booking.`,
     alternates: { canonical: `/service-areas/${l.slug}` },
   };
 }
@@ -25,27 +31,39 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 export default async function Page({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
   const l = LOCATIONS.find((x) => x.slug === slug);
-  if (!l) notFound();
+  const c = AREA_CONTENT[slug];
+  if (!l || !c) notFound();
+  const fill = (blocks: string[]) => blocks.map((t) => t.replaceAll("{area}", l.name));
   return (
     <>
-      <JsonLd data={[service(`AC Duct Services ${l.name}`, l.intro, `/service-areas/${l.slug}`), breadcrumbs([{ name: "Service areas", path: "/service-areas" }, { name: l.name, path: `/service-areas/${l.slug}` }])]} />
-      <PageHero eyebrow="Service area" title={`AC Duct Services ${l.name}`} lead={l.intro} trail={[{ name: "Service areas", href: "/service-areas" }, { name: l.name }]} />
+      <JsonLd data={[service(`AC Duct Services ${l.name}`, l.intro, `/service-areas/${l.slug}`), breadcrumbs([{ name: "Service areas", path: "/service-areas" }, { name: l.name, path: `/service-areas/${l.slug}` }]), faqPage(c.faq)]} />
+      <PageHero eyebrow="Service area" title={`AC Duct Services in ${l.name}`} lead={l.intro} trail={[{ name: "Service areas", href: "/service-areas" }, { name: l.name }]} />
       <Section>
-        <div className="grid gap-10 lg:grid-cols-2">
-          <div>
-            <h2 className="text-3xl">Properties we see in {l.name}</h2>
-            <p className="mt-4 text-lg text-steel">{l.propertyTypes}</p>
-            <p className="mt-3 text-steel">{l.note}</p>
-          </div>
-          <div>
-            <h2 className="text-3xl">Services available</h2>
-            <ul className="mt-4 space-y-2">
-              {publishedServices().map((s) => (
-                <li key={s.slug}><Link className="underline underline-offset-4" href={`/services/${s.slug}`}>{s.name}</Link></li>
-              ))}
-            </ul>
-          </div>
-        </div>
+        <article className="mx-auto max-w-3xl space-y-4 text-lg leading-relaxed">
+          <p className="rounded-lg border-l-4 border-gold bg-mist p-5 font-medium">
+            <strong>In short: </strong>we inspect, clean, sanitise, maintain, repair, insulate, install and modify AC ducts in {l.name}. Book on WhatsApp at any hour.
+          </p>
+          <Prose blocks={[...c.body, ...fill(KIND_BLOCKS[c.kind])]} />
+          <h2 className="pt-4 text-3xl">Duct services available in {l.name}</h2>
+          <ul className="space-y-3">
+            {publishedServices().map((s) => (
+              <li key={s.slug}>
+                <Link className="font-semibold underline underline-offset-4" href={`/services/${s.slug}`}>{s.name}</Link>
+                <span className="block text-steel">{s.short}</span>
+              </li>
+            ))}
+          </ul>
+          <Prose blocks={fill(VISIT_BLOCKS)} />
+        </article>
+      </Section>
+      <Section tone="mist">
+        <SectionHeading eyebrow="Estimates" title={`Estimated duct prices in ${l.name}`} />
+        <PriceTable />
+      </Section>
+      <Section>
+        <SectionHeading eyebrow="FAQ" title={`${l.name} duct questions`} />
+        <Faq items={c.faq} />
+        <p className="mt-6"><Link className="underline underline-offset-4" href="/service-areas">See all service areas</Link></p>
       </Section>
       <CtaBand title={`Book a duct service in ${l.name}`} />
     </>

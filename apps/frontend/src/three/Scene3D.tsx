@@ -21,6 +21,12 @@ const scenes: Record<SceneKey, ComponentType<{ compact?: boolean }>> = {
   equipment: dynamic(() => import("./scenes/EquipmentScene"), { ssr: false, loading: Loading }),
   airflow: dynamic(() => import("./scenes/AirflowScene"), { ssr: false, loading: Loading }),
   explorer: dynamic(() => import("./scenes/ComponentExplorerScene"), { ssr: false, loading: Loading }),
+  inspection: dynamic(() => import("./scenes/DuctServiceScenes").then((m) => m.InspectionScene), { ssr: false, loading: Loading }),
+  sanitisation: dynamic(() => import("./scenes/DuctServiceScenes").then((m) => m.SanitisationScene), { ssr: false, loading: Loading }),
+  repair: dynamic(() => import("./scenes/DuctServiceScenes").then((m) => m.RepairScene), { ssr: false, loading: Loading }),
+  insulation: dynamic(() => import("./scenes/DuctServiceScenes").then((m) => m.InsulationScene), { ssr: false, loading: Loading }),
+  installation: dynamic(() => import("./scenes/DuctServiceScenes").then((m) => m.InstallationScene), { ssr: false, loading: Loading }),
+  modification: dynamic(() => import("./scenes/DuctServiceScenes").then((m) => m.ModificationScene), { ssr: false, loading: Loading }),
 };
 
 export function Scene3D({ scene, compact }: { scene: SceneKey; compact?: boolean }) {

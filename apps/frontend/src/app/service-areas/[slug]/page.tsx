@@ -16,8 +16,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const l = LOCATIONS.find((x) => x.slug === slug);
   if (!l) return {};
   return {
-    title: `Duct Cleaning ${l.name}`,
-    description: `Duct cleaning in ${l.name}, Dubai. ${l.propertyTypes} Inspection, cleaning and testing. Request a customised quotation.`,
+    title: `AC Duct Services ${l.name}`,
+    description: `AC duct services in ${l.name}, Dubai. ${l.propertyTypes} Inspection, cleaning, repair and installation. Book on WhatsApp.`,
     alternates: { canonical: `/service-areas/${l.slug}` },
   };
 }
@@ -28,8 +28,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!l) notFound();
   return (
     <>
-      <JsonLd data={[service(`Duct Cleaning ${l.name}`, l.intro, `/service-areas/${l.slug}`), breadcrumbs([{ name: "Service areas", path: "/service-areas" }, { name: l.name, path: `/service-areas/${l.slug}` }])]} />
-      <PageHero eyebrow="Service area" title={`Duct Cleaning ${l.name}`} lead={l.intro} trail={[{ name: "Service areas", href: "/service-areas" }, { name: l.name }]} />
+      <JsonLd data={[service(`AC Duct Services ${l.name}`, l.intro, `/service-areas/${l.slug}`), breadcrumbs([{ name: "Service areas", path: "/service-areas" }, { name: l.name, path: `/service-areas/${l.slug}` }])]} />
+      <PageHero eyebrow="Service area" title={`AC Duct Services ${l.name}`} lead={l.intro} trail={[{ name: "Service areas", href: "/service-areas" }, { name: l.name }]} />
       <Section>
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
@@ -47,7 +47,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
           </div>
         </div>
       </Section>
-      <CtaBand title={`Book a duct inspection in ${l.name}`} />
+      <CtaBand title={`Book a duct service in ${l.name}`} />
     </>
   );
 }

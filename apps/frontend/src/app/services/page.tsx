@@ -5,17 +5,17 @@ import { Card, Section } from "@/components/ui";
 import { CtaBand, PageHero } from "@/components/Common";
 
 export const metadata: Metadata = {
-  title: "Duct Cleaning Services Dubai",
-  description: "Residential, commercial, AC and HVAC duct cleaning services in Dubai. See what each service includes.",
+  title: "AC Duct Services Dubai",
+  description: "Duct inspection, cleaning, sanitisation, maintenance, repair, insulation, installation and modification in Dubai.",
   alternates: { canonical: "/services" },
 };
 
 export default function Page() {
   return (
     <>
-      <PageHero title="Duct Cleaning Services Dubai" lead="Choose the service that fits your property." trail={[{ name: "Services" }]} />
+      <PageHero title="AC Duct Services Dubai" lead="Eight duct services, each with its own 3D model." trail={[{ name: "Services" }]} />
       <Section>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {publishedServices().map((s) => (
             <Card key={s.slug}>
               <h2 className="text-2xl">{s.name}</h2>

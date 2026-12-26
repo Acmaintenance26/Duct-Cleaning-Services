@@ -6,7 +6,13 @@ export type SceneKey =
   | "commercial"
   | "equipment"
   | "airflow"
-  | "explorer";
+  | "explorer"
+  | "inspection"
+  | "sanitisation"
+  | "repair"
+  | "insulation"
+  | "installation"
+  | "modification";
 
 export interface ServiceDef {
   slug: string;
@@ -14,103 +20,101 @@ export interface ServiceDef {
   short: string;
   description: string;
   scene: SceneKey;
-  /** false = listed on the real site; true = needs owner confirmation before publishing */
+  /** true = needs owner confirmation before publishing */
   needsConfirmation: boolean;
+  symptoms: string[];
+  steps: string[];
   faq: { q: string; a: string }[];
 }
 
 export const SERVICES: ServiceDef[] = [
   {
-    slug: "duct-cleaning-dubai",
-    name: "Duct Cleaning Dubai",
-    short: "Professional cleaning of AC duct systems for homes and businesses.",
-    description:
-      "Over time, dust and debris collect inside the ducts that carry cooled air through a building. Our technicians inspect the system, open access points, loosen and extract the build-up, and check the result before they leave.",
-    scene: "hvac-system",
+    slug: "duct-inspection",
+    name: "Duct Inspection",
+    short: "Camera and visual check of your AC ducts before any work.",
+    description: "An inspection shows the actual condition of your ducts, so you can decide whether cleaning, repair or nothing at all is needed.",
+    scene: "inspection",
     needsConfirmation: false,
-    faq: [
-      { q: "What is duct cleaning?", a: "It is the removal of dust and debris from the inside of an air conditioning duct system, including supply and return ducts, using mechanical agitation and vacuum extraction." },
-      { q: "How often should ducts be cleaned?", a: "It depends on the property, occupancy, dust levels and the age of the system. An inspection is the best way to decide." },
-      { q: "How long does it take?", a: "Duration depends on the size and layout of the duct system and the condition found at inspection. We confirm an expected time when we book you in." },
-    ],
+    symptoms: ["Dust appearing around vents", "A musty or stale smell when the AC starts", "Weak airflow in one or more rooms", "You moved in or finished renovation work"],
+    steps: ["Discuss what you have noticed", "Open access points or remove vent covers", "Look inside with a camera and by eye", "Explain what we found and what we recommend"],
+    faq: [{ q: "Will an inspection tell me if I need cleaning?", a: "It shows the condition of the parts of the duct we can reach, which is the best basis for that decision." }, { q: "Can every duct be seen?", a: "Not always. Access depends on the duct layout and the ceiling. We tell you what could not be reached." }],
   },
   {
-    slug: "residential-duct-cleaning",
-    name: "Residential Duct Cleaning",
-    short: "Duct cleaning for apartments, villas and townhouses.",
-    description:
-      "For tenants and homeowners. We work around your household, protect floors and furnishings, and explain what we found in plain language.",
-    scene: "residential",
-    needsConfirmation: false,
-    faq: [
-      { q: "Do I need to leave home during the work?", a: "Usually not, but we will advise when we confirm your booking." },
-      { q: "Is it suitable for rented apartments?", a: "Yes. Check any building rules on contractor access and tell us when booking." },
-    ],
-  },
-  {
-    slug: "commercial-duct-cleaning",
-    name: "Commercial Duct Cleaning",
-    short: "Duct cleaning for offices, shops and commercial premises.",
-    description:
-      "Offices and shops often need the work arranged around opening hours. We are open 24 hours, so work can be scheduled outside business hours.",
-    scene: "commercial",
-    needsConfirmation: false,
-    faq: [
-      { q: "Can work be done outside office hours?", a: "We are open 24 hours every day, so ask us for an evening or night slot." },
-      { q: "Do you handle building management approvals?", a: "Tell us the building and we will explain what access documents are usually needed." },
-    ],
-  },
-  {
-    slug: "ac-duct-cleaning",
-    name: "AC Duct Cleaning",
-    short: "Duct cleaning for split, ducted and central AC systems.",
-    description:
-      "AC cleaning and duct cleaning are different jobs. Servicing cleans the unit and its coils and filters; duct cleaning cleans the pipework that distributes the air. Many properties benefit from both.",
-    scene: "dirty-vs-clean",
-    needsConfirmation: false,
-    faq: [
-      { q: "What is the difference between AC cleaning and duct cleaning?", a: "AC cleaning covers the unit itself (filters, coils, drain). Duct cleaning covers the ducts that carry air to your rooms." },
-    ],
-  },
-  {
-    slug: "hvac-duct-cleaning",
-    name: "HVAC Duct Cleaning",
-    short: "Cleaning of ducted and central HVAC systems.",
-    description:
-      "For ducted and central systems, including air handling equipment and distribution ducts, with attention to coils, filters and access points.",
+    slug: "duct-cleaning",
+    name: "Duct Cleaning",
+    short: "Removal of dust and debris from supply and return ducts.",
+    description: "Dust and debris collect inside the ducts that carry cooled air through a property. We open access points, loosen the build-up, extract it with a vacuum unit and check the result.",
     scene: "process",
     needsConfirmation: false,
-    faq: [
-      { q: "What equipment is used?", a: "Typically a negative-pressure vacuum unit, rotary or air-driven brushes, flexible hoses and an inspection camera. Exact equipment depends on the job." },
-    ],
-  },
-  {
-    slug: "air-duct-inspection",
-    name: "Air Duct Inspection",
-    short: "Camera and visual inspection of your duct system.",
-    description:
-      "An inspection tells you whether cleaning is needed and what condition the system is in, before you decide.",
-    scene: "equipment",
-    needsConfirmation: true,
-    faq: [{ q: "Is inspection a separate service?", a: "PLACEHOLDER: owner to confirm whether inspection is offered separately." }],
+    symptoms: ["Visible dust inside the duct or grille", "Dust settling quickly on furniture", "Recent construction or renovation", "A long time since the ducts were last checked"],
+    steps: ["Inspect the duct system", "Protect floors and furnishings", "Set up negative-pressure extraction", "Brush and agitate the duct walls", "Check the filter and inspect again"],
+    faq: [{ q: "What is duct cleaning?", a: "Removing dust and debris from inside supply and return ducts using brushes or air tools and vacuum extraction." }, { q: "Is it the same as AC servicing?", a: "No. Servicing covers the unit, its filters, coils and drain. Duct cleaning covers the ducts that carry the air." }],
   },
   {
     slug: "duct-sanitisation",
     name: "Duct Sanitisation",
-    short: "Sanitising treatment after cleaning.",
-    description: "PLACEHOLDER: owner to confirm this service and describe the treatment actually used.",
-    scene: "dirty-vs-clean",
-    needsConfirmation: true,
-    faq: [],
+    short: "A treatment applied inside the ducts after cleaning.",
+    description: "Sanitisation is a separate step done on a clean duct. Ask us which product is used, and read its safety information, before you approve it.",
+    scene: "sanitisation",
+    needsConfirmation: false,
+    symptoms: ["A smell that remains after cleaning", "Moisture has been found in the duct", "You want a treatment after cleaning"],
+    steps: ["Clean the duct first", "Agree the product with you", "Apply it inside the duct as the label directs", "Follow the label's waiting time before normal use"],
+    faq: [{ q: "Does sanitising replace cleaning?", a: "No. Dust and debris are removed first." }, { q: "Which product do you use?", a: "Ask us for the product name and safety data sheet before the work. If anyone in your home has breathing problems or allergies, tell us and check with a doctor." }],
   },
   {
-    slug: "kitchen-exhaust-duct-cleaning",
-    name: "Kitchen Exhaust Duct Cleaning",
-    short: "Cleaning of kitchen exhaust ducts.",
-    description: "PLACEHOLDER: owner to confirm this service is offered.",
-    scene: "commercial",
-    needsConfirmation: true,
-    faq: [],
+    slug: "duct-maintenance",
+    name: "Duct Maintenance",
+    short: "Planned checks that keep the duct system in good order.",
+    description: "Regular checks of filters, dampers, joints and vents help you catch small problems early.",
+    scene: "explorer",
+    needsConfirmation: false,
+    symptoms: ["Offices and shops with long AC running hours", "Villas with several duct runs", "Rooms that are hard to keep balanced"],
+    steps: ["Check filters", "Check dampers and vents", "Look at accessible joints and insulation", "Report anything that needs cleaning or repair"],
+    faq: [{ q: "How often is maintenance needed?", a: "It depends on the system, how long the AC runs and the surroundings. We suggest an interval after the first inspection." }],
+  },
+  {
+    slug: "duct-repair",
+    name: "Duct Repair",
+    short: "Fixing leaking joints, loose sections and damaged ducts.",
+    description: "Gaps and damaged sections let cooled air escape into the ceiling space. We find the fault, repair or replace the section and check it.",
+    scene: "repair",
+    needsConfirmation: false,
+    symptoms: ["Weak airflow in some rooms", "Water marks or dust stains on the ceiling near ducts", "Rattling or whistling from the ceiling", "Rooms that stay warm"],
+    steps: ["Locate the leak or damage", "Explain repair or replacement", "Seal, refit or replace the section", "Run the system and check the joint"],
+    faq: [{ q: "Repair or replace?", a: "It depends on how far the damage goes. We show you what we found before you decide." }],
+  },
+  {
+    slug: "duct-insulation",
+    name: "Duct Insulation",
+    short: "Insulating ducts, or replacing damaged insulation.",
+    description: "Insulation keeps cooled air cold on its way to the room and helps prevent condensation on the duct surface.",
+    scene: "insulation",
+    needsConfirmation: false,
+    symptoms: ["Water drops or damp patches near ducts", "Torn or missing insulation", "Rooms far from the unit are less cool"],
+    steps: ["Check the existing insulation", "Remove damaged material", "Dry and prepare the duct surface", "Wrap, seal the joints and check"],
+    faq: [{ q: "Why do ducts sweat?", a: "Cold duct metal meeting warm humid air forms water drops. Sound insulation with sealed joints reduces this." }],
+  },
+  {
+    slug: "duct-installation",
+    name: "Duct Installation",
+    short: "New ductwork for villas, offices and shops.",
+    description: "We measure the space, plan the duct route and outlets, then fit, seal, insulate and test the new ductwork.",
+    scene: "installation",
+    needsConfirmation: false,
+    symptoms: ["New fit-out or renovation", "A room added without air supply", "Old ductwork that needs full replacement"],
+    steps: ["Visit and measure", "Plan sizes, route and outlets", "Give you a written quotation", "Fit, seal and insulate", "Test airflow with you"],
+    faq: [{ q: "Do you install AC units as well?", a: "This website covers ductwork. For AC units, see our main AC website." }],
+  },
+  {
+    slug: "duct-modification",
+    name: "Duct Modification",
+    short: "Moving, adding or rerouting ducts and vents.",
+    description: "When a layout changes, ducts and vents often need to move. We adapt the existing system and rebalance the airflow.",
+    scene: "modification",
+    needsConfirmation: false,
+    symptoms: ["A wall has been moved or a room divided", "A vent blows onto a desk or bed", "A new room needs air"],
+    steps: ["Review the existing system", "Check the system can serve the change", "Cut in, extend or reroute", "Rebalance dampers and test"],
+    faq: [{ q: "Can any room get a new vent?", a: "Not always. It depends on the unit's capacity and the space available. We check before quoting." }],
   },
 ];
 

@@ -9,7 +9,14 @@ export function Footer() {
       <Container className="grid gap-10 py-16 md:grid-cols-4">
         <div className="md:col-span-1">
           <Logo dark />
-          <p className="mt-4 text-sm leading-relaxed">{BUSINESS.hours}. Serving homes and businesses across Dubai.</p>
+          <p className="mt-4 text-sm leading-relaxed">{BUSINESS.hours}. AC duct services for homes and businesses across Dubai.</p>
+          <p className="mt-3 text-sm"><a className="underline hover:text-white" href={BUSINESS.mainSiteUrl}>AC repair and other AC services</a></p>
+          <ul className="mt-3 space-y-1 text-sm">
+            <li><Link href="/villa-apartment-ducts" className="hover:text-white">Villas and apartments</Link></li>
+            <li><Link href="/office-shop-ducts" className="hover:text-white">Offices and shops</Link></li>
+            <li><Link href="/blog" className="hover:text-white">Articles</Link></li>
+            <li><Link href="/faq" className="hover:text-white">FAQ</Link></li>
+          </ul>
         </div>
         <div>
           <h3 className="font-sans text-sm font-semibold uppercase tracking-widest text-gold">Services</h3>

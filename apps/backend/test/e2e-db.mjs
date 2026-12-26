@@ -42,7 +42,7 @@ try {
   r = await j("/services/kitchen-exhaust-duct-cleaning"); check("unconfirmed service not public", r.status === 404);
   r = await j("/locations"); check("locations", r.body.length === 8);
   r = await j("/reviews"); check("no fake reviews seeded", Array.isArray(r.body) && r.body.length === 0);
-  r = await j("/quotes/estimate", { method: "POST", body: JSON.stringify({ serviceSlug: "duct-cleaning-dubai", propertyType: "VILLA", vents: 6, systems: 1, addOnIds: [] }) });
+  r = await j("/quotes/estimate", { method: "POST", body: JSON.stringify({ serviceSlug: "duct-cleaning", propertyType: "VILLA", vents: 6, systems: 1, addOnIds: [] }) });
   check("estimate with no pricing rules => QUOTE_REQUIRED", r.body?.mode === "QUOTE_REQUIRED", JSON.stringify(r.body));
   r = await j("/admin/dashboard"); check("admin requires auth", r.status === 401);
   r = await j("/auth/login", { method: "POST", body: JSON.stringify({ email: "admin@example.test", password: "wrong-password-123" }) }); check("bad login rejected", r.status === 401);
@@ -56,11 +56,11 @@ try {
   r = await j("/auth/refresh", { method: "POST", headers: { cookie } }); check("refresh rotates token", r.status === 200 && !!r.body.accessToken);
   r = await j("/auth/refresh", { method: "POST", headers: { cookie } }); check("old refresh token is single-use", r.status === 401);
 
-  r = await j("/enquiries", { method: "POST", body: JSON.stringify({ name: "Test Customer", phone: "+971501234567", serviceSlug: "duct-cleaning-dubai", message: "Hello" }) });
+  r = await j("/enquiries", { method: "POST", body: JSON.stringify({ name: "Test Customer", phone: "+971501234567", serviceSlug: "duct-cleaning", message: "Hello" }) });
   check("create enquiry", r.status === 201, JSON.stringify(r.body));
   r = await j("/enquiries", { method: "POST", body: JSON.stringify({ name: "X", phone: "bad" }) }); check("invalid enquiry rejected", r.status === 400);
   const when = new Date(Date.now() + 3 * 864e5).toISOString();
-  r = await j("/bookings", { method: "POST", body: JSON.stringify({ name: "Test Customer", phone: "+971501234567", propertyType: "VILLA", locationSlug: "jvc", scheduledAt: when, items: [{ serviceSlug: "duct-cleaning-dubai", quantity: 1, vents: 6 }] }) });
+  r = await j("/bookings", { method: "POST", body: JSON.stringify({ name: "Test Customer", phone: "+971501234567", propertyType: "VILLA", locationSlug: "jvc", scheduledAt: when, items: [{ serviceSlug: "duct-cleaning", quantity: 1, vents: 6 }] }) });
   check("create booking (PENDING request)", r.status === 201 && r.body.status === "PENDING" && /^DC-/.test(r.body.reference), JSON.stringify(r.body));
   const ref = r.body?.reference;
   r = await j("/contact", { method: "POST", body: JSON.stringify({ name: "Test", message: "Hello there" }) }); check("contact message", r.status === 201);
@@ -72,9 +72,9 @@ try {
   r = await j("/admin/enquiries", { headers: A }); check("admin lists enquiries", r.body.data.length === 1);
   r = await j("/admin/audit-logs", { headers: A }); check("audit log written", r.body.data.length >= 1);
 
-  r = await j("/admin/pricing", { method: "POST", headers: A, body: JSON.stringify({ serviceId: (await j("/services/duct-cleaning-dubai")).body.id, method: "PER_VENT", unitPriceAed: 10, isAddOn: false, isActive: true }) });
+  r = await j("/admin/pricing", { method: "POST", headers: A, body: JSON.stringify({ serviceId: (await j("/services/duct-cleaning")).body.id, method: "PER_VENT", unitPriceAed: 10, isAddOn: false, isActive: true }) });
   check("admin adds pricing rule", r.status === 201, JSON.stringify(r.body).slice(0, 120));
-  r = await j("/quotes/estimate", { method: "POST", body: JSON.stringify({ serviceSlug: "duct-cleaning-dubai", propertyType: "VILLA", vents: 6, systems: 1, addOnIds: [] }) });
+  r = await j("/quotes/estimate", { method: "POST", body: JSON.stringify({ serviceSlug: "duct-cleaning", propertyType: "VILLA", vents: 6, systems: 1, addOnIds: [] }) });
   check("estimate now computed from rule (6 x 10 = 60, test data)", r.body?.mode === "ESTIMATE" && r.body.total === 60, JSON.stringify(r.body));
 
   r = await j("/admin/blog", { method: "POST", headers: A, body: JSON.stringify({ slug: "e2e-post", title: "E2E post", body: "Body text", status: "PUBLISHED" }) }); check("admin creates blog post", r.status === 201);
@@ -88,20 +88,20 @@ try {
   r = await j("/admin/users", { method: "POST", headers: A, body: JSON.stringify({ email: "tech1@example.test", name: "Tech One", password: "Tech-Password-12345", role: "TECHNICIAN" }) });
   check("admin creates technician", r.status === 201, JSON.stringify(r.body));
   const techId = r.body?.id;
-  r = await j("/availability?date=" + day + "&serviceSlug=duct-cleaning-dubai"); check("slots appear once a technician exists", r.status === 200 && r.body.slots.length > 0, JSON.stringify(r.body).slice(0, 200));
+  r = await j("/availability?date=" + day + "&serviceSlug=duct-cleaning"); check("slots appear once a technician exists", r.status === 200 && r.body.slots.length > 0, JSON.stringify(r.body).slice(0, 200));
   const slot0 = r.body.slots[0].start;
-  const mk = (phone, at) => j("/bookings", { method: "POST", body: JSON.stringify({ name: "Slot Customer", phone, propertyType: "APARTMENT", scheduledAt: at, items: [{ serviceSlug: "duct-cleaning-dubai", quantity: 1 }] }) });
+  const mk = (phone, at) => j("/bookings", { method: "POST", body: JSON.stringify({ name: "Slot Customer", phone, propertyType: "APARTMENT", scheduledAt: at, items: [{ serviceSlug: "duct-cleaning", quantity: 1 }] }) });
   r = await mk("+971509999999", new Date(new Date(slot0).getTime() + 17 * 60000).toISOString()); check("off-slot time rejected (409)", r.status === 409, JSON.stringify(r.body));
   r = await mk("+971509999999", slot0); check("booking on an available slot accepted as PENDING", r.status === 201 && r.body.status === "PENDING", JSON.stringify(r.body));
   const refA = r.body.reference;
   r = await j("/admin/bookings?search=" + refA, { headers: A }); const idA = r.body.data[0].id;
   r = await j("/admin/bookings/" + idA, { method: "PATCH", headers: A, body: JSON.stringify({ technicianId: techId, status: "CONFIRMED" }) }); check("admin assigns technician and confirms", r.status === 200 && r.body.technicianId === techId && r.body.status === "CONFIRMED", JSON.stringify(r.body));
-  r = await j("/availability?date=" + day + "&serviceSlug=duct-cleaning-dubai"); check("taken slot disappears from availability", !r.body.slots.some((x) => x.start === slot0));
+  r = await j("/availability?date=" + day + "&serviceSlug=duct-cleaning"); check("taken slot disappears from availability", !r.body.slots.some((x) => x.start === slot0));
   r = await mk("+971508888888", slot0); check("same slot cannot be booked twice (409)", r.status === 409);
   r = await j("/admin/bookings/" + id, { method: "PATCH", headers: A, body: JSON.stringify({ technicianId: techId, scheduledAt: slot0 }) }); check("admin double-booking a technician refused (409)", r.status === 409, JSON.stringify(r.body));
   r = await j("/bookings/" + refA + "/cancel", { method: "POST", body: JSON.stringify({ phone: "+971500000000" }) }); check("cancel with wrong phone looks like not found (404)", r.status === 404);
   r = await j("/bookings/" + refA + "/cancel", { method: "POST", body: JSON.stringify({ phone: "+971509999999" }) }); check("customer cancels with matching phone", r.status === 201 && r.body.status === "CANCELLED", JSON.stringify(r.body));
-  r = await j("/availability?date=" + day + "&serviceSlug=duct-cleaning-dubai"); check("cancelled slot is available again", r.body.slots.some((x) => x.start === slot0));
+  r = await j("/availability?date=" + day + "&serviceSlug=duct-cleaning"); check("cancelled slot is available again", r.body.slots.some((x) => x.start === slot0));
   r = await mk("+971507777777", slot0); const refB = r.body.reference;
   r = await j("/availability?date=" + day); const other = r.body.slots[r.body.slots.length - 1].start;
   r = await j("/bookings/" + refB + "/reschedule", { method: "POST", body: JSON.stringify({ phone: "+971507777777", scheduledAt: other }) }); check("reschedule returns to PENDING for staff confirmation", r.status === 201 && r.body.status === "PENDING", JSON.stringify(r.body));

@@ -11,10 +11,10 @@ export function Logo({ dark }: { dark?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-3" aria-label={`${BUSINESS.name} home`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/logo.jpg" alt="" width={40} height={40} className="h-10 w-10 rounded-xl" />
+      <img src={BUSINESS.logo} alt="" width={40} height={40} className="h-10 w-10 rounded-xl" />
       <span className={dark ? "text-white" : "text-obsidian"}>
-        <span className="block font-display text-lg leading-none">Al Naveed</span>
-        <span className="block text-[10px] uppercase tracking-[0.2em] opacity-70">AC &amp; Duct Cleaning</span>
+        <span className="block font-display text-lg leading-none">{BUSINESS.shortName.replace(/ AC$/, "")}</span>
+        <span className="block text-[10px] uppercase tracking-[0.2em] opacity-70">{BUSINESS.brandLine}</span>
       </span>
     </Link>
   );
@@ -34,11 +34,11 @@ export function Header() {
           ))}
         </nav>
         <div className="hidden lg:flex items-center gap-3">
-          <a href={BUSINESS.phoneHref} className="flex items-center gap-2 text-sm text-mist hover:text-white">
+          <a href={BUSINESS.phoneHref} className="hidden xl:flex items-center gap-2 text-sm text-mist hover:text-white">
             <Phone size={16} /> {BUSINESS.phone}
           </a>
-          <ButtonLink href="/booking" variant="gold" className="!py-2">
-            Book Inspection
+          <ButtonLink href={whatsappLink("Hello, I would like to book a duct service.")} variant="whatsapp" className="!py-2">
+            Book on WhatsApp
           </ButtonLink>
         </div>
         <button
@@ -63,7 +63,7 @@ export function Header() {
             ))}
           </ul>
           <div className="mt-4 flex flex-col gap-3">
-            <ButtonLink href={whatsappLink("Hello, I would like a duct cleaning inspection.")} variant="whatsapp">
+            <ButtonLink href={whatsappLink("Hello, I would like to ask about your duct services.")} variant="whatsapp">
               WhatsApp us
             </ButtonLink>
             <ButtonLink href="/booking" variant="gold">

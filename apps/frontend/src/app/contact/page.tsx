@@ -24,7 +24,7 @@ export default function Page() {
               <p><a className="underline underline-offset-4" href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></p>
             </address>
             <div className="mt-6 flex flex-wrap gap-3">
-              <ButtonLink href={whatsappLink("Hello, I have a question about duct cleaning.")} variant="whatsapp">WhatsApp us</ButtonLink>
+              <ButtonLink href={whatsappLink("Hello, I have a question about your duct services.")} variant="whatsapp">WhatsApp us</ButtonLink>
               <ButtonLink href={BUSINESS.phoneHref} variant="dark">Call now</ButtonLink>
             </div>
           </div>

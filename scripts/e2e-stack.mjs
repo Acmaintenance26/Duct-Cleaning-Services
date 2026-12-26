@@ -111,8 +111,8 @@ try {
 
   // --- technician completes a job; the customer sees the report ---
   const dayJ = new Date(Date.now() + 5 * 864e5 + 4 * 3600e3).toISOString().slice(0, 10);
-  const av = await (await fetch(`${API}/availability?date=${dayJ}&serviceSlug=duct-cleaning-dubai`)).json();
-  const bk = await (await fetch(API + "/bookings", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Stack Test", phone: "+971501112233", propertyType: "VILLA", scheduledAt: av.slots[0].start, items: [{ serviceSlug: "duct-cleaning-dubai", quantity: 1 }] }) })).json();
+  const av = await (await fetch(`${API}/availability?date=${dayJ}&serviceSlug=duct-cleaning`)).json();
+  const bk = await (await fetch(API + "/bookings", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: "Stack Test", phone: "+971501112233", propertyType: "VILLA", scheduledAt: av.slots[0].start, items: [{ serviceSlug: "duct-cleaning", quantity: 1 }] }) })).json();
   const AH = { "content-type": "application/json", authorization: "Bearer " + lg.accessToken };
   const list = await (await fetch(`${API}/admin/bookings?search=${bk.reference}`, { headers: AH })).json();
   const techUsers = await (await fetch(`${API}/admin/technicians`, { headers: AH })).json();

@@ -15,7 +15,7 @@ describe("validation schemas", () => {
   it("requires at least one booking item and ISO date", () => {
     const base = { name: "Ali", phone: "0502977603", propertyType: "VILLA", scheduledAt: "2026-12-10T08:00:00.000Z" };
     expect(bookingSchema.safeParse({ ...base, items: [] }).success).toBe(false);
-    expect(bookingSchema.safeParse({ ...base, items: [{ serviceSlug: "duct-cleaning-dubai" }] }).success).toBe(true);
+    expect(bookingSchema.safeParse({ ...base, items: [{ serviceSlug: "duct-cleaning" }] }).success).toBe(true);
     expect(bookingSchema.safeParse({ ...base, scheduledAt: "tomorrow", items: [{ serviceSlug: "x" }] }).success).toBe(false);
   });
 

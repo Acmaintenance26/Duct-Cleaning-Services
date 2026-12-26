@@ -18,18 +18,18 @@ export function Faq({ items, dark }: { items: { q: string; a: string }[]; dark?:
   );
 }
 
-export function CtaBand({ title = "Book a duct inspection" }: { title?: string }) {
+export function CtaBand({ title = "Book a duct service" }: { title?: string }) {
   return (
     <section className="bg-gradient-to-br from-steel to-obsidian py-16 text-white">
       <Container className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
         <div>
           <h2 className="text-3xl sm:text-4xl">{title}</h2>
-          <p className="mt-2 text-mist">{BUSINESS.hours}. Call, message or send a booking request.</p>
+          <p className="mt-2 text-mist">{BUSINESS.hours}. Message us on WhatsApp or call.</p>
         </div>
         <div className="flex flex-wrap gap-3">
-          <ButtonLink href={whatsappLink("Hello, I would like a duct cleaning inspection.")} variant="whatsapp">WhatsApp us</ButtonLink>
+          <ButtonLink href={whatsappLink("Hello, I would like to book a duct service.")} variant="whatsapp">WhatsApp us</ButtonLink>
           <ButtonLink href={BUSINESS.phoneHref} variant="ghost">Call {BUSINESS.phone}</ButtonLink>
-          <ButtonLink href="/booking" variant="gold">Book Inspection</ButtonLink>
+          <ButtonLink href="/booking" variant="gold">Booking form</ButtonLink>
         </div>
       </Container>
     </section>

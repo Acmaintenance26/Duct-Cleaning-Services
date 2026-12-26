@@ -12,11 +12,11 @@ import "@/styles/globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `Duct Cleaning Dubai | ${BUSINESS.shortName}`,
+    default: `AC Duct Services Dubai | ${BUSINESS.shortName}`,
     template: `%s | ${BUSINESS.shortName}`,
   },
   description:
-    "Professional duct cleaning in Dubai for homes and businesses. Inspection, cleaning and testing by an AC company open 24 hours. Request a customised quotation.",
+    "AC duct inspection, cleaning, repair, insulation and installation in Dubai, open 24 hours. Book on WhatsApp.",
   openGraph: { type: "website", locale: "en_AE", siteName: BUSINESS.name },
 };
 

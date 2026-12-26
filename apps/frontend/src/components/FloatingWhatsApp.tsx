@@ -4,7 +4,7 @@ import { whatsappLink } from "@duct/shared-config";
 export function FloatingWhatsApp() {
   return (
     <a
-      href={whatsappLink("Hello, I would like to ask about duct cleaning.")}
+      href={whatsappLink("Hello, I would like to ask about your duct services.")}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"

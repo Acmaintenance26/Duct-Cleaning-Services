@@ -1,6 +1,6 @@
 "use client";
 
-import { Canvas } from "@react-three/fiber";
+import { Canvas, useThree } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { detectTier, hasWebGL, prefersReducedMotion, type Tier } from "./device";
@@ -17,6 +17,19 @@ export interface ShellProps {
   target?: [number, number, number];
   autoRotate?: boolean;
   height?: string;
+}
+
+/** Widens the view on narrow (phone) canvases so the model is not cut off at the sides. */
+function FitWidth() {
+  const { camera, size, invalidate } = useThree();
+  useEffect(() => {
+    const cam = camera as unknown as { fov: number; updateProjectionMatrix: () => void };
+    const aspect = size.width / size.height;
+    cam.fov = aspect < 1.3 ? (2 * Math.atan((Math.tan(Math.PI / 8) * 1.3) / aspect) * 180) / Math.PI : 45;
+    cam.updateProjectionMatrix();
+    invalidate();
+  }, [camera, size, invalidate]);
+  return null;
 }
 
 export function ScenePoster({ title, description }: { title: string; description: string }) {
@@ -78,6 +91,7 @@ export function SceneShell({ title, description, children, controls, camera = [6
           >
             <color attach="background" args={["#0b1426"]} />
             <Lights />
+            <FitWidth />
             <Suspense fallback={null}>{children}</Suspense>
             <OrbitControls target={target} enablePan={false} minDistance={3} maxDistance={22} autoRotate={autoRotate && !reduced} autoRotateSpeed={0.6} makeDefault />
           </Canvas>

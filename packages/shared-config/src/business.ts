@@ -6,11 +6,11 @@ const WHATSAPP_NUMBER = "971502977603";
  * Anything marked PLACEHOLDER must be replaced before launch.
  */
 export const BUSINESS = {
-  name: "Al Naveed AC Repair & Maintenance",
-  shortName: "Al Naveed AC",
+  name: "DuctNest",
+  shortName: "DuctNest",
   tagline: "AC duct services across Dubai",
   brandLine: "AC Duct Services",
-  logo: "/logo.jpg",
+  logo: "/logo.svg",
   /** Stated by the owner: the team has 16 years of AC work. */
   experienceYears: 16,
   /** The company's general AC website (repair, gas filling, unit installation). */

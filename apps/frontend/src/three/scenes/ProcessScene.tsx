@@ -6,6 +6,7 @@ import * as THREE from "three";
 import { SceneShell, Toggle, InfoPanel } from "../SceneShell";
 import { AirFlow, DuctRun, Floor, COLORS } from "../parts";
 import { clampStep, type V3 } from "../math";
+import { usePlaying } from "../auto";
 
 export const STEPS = [
   { title: "1. Initial duct inspection", text: "A technician looks inside the ducts, often with an inspection camera, to see the condition and plan the work.", cam: [0, 2.4, 5.5] as V3 },
@@ -64,16 +65,17 @@ const ductTo: V3 = [3, 0.6, 0];
 
 export default function ProcessScene() {
   const [step, setStep] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = usePlaying();
 
   useEffect(() => {
     if (!playing) return;
-    const id = setInterval(() => setStep((s) => clampStep(s + 1, STEPS.length)), 4500);
+    const id = setInterval(() => setStep((s) => (s + 1) % STEPS.length), 4500);
     return () => clearInterval(id);
   }, [playing]);
-  useEffect(() => {
-    if (step === STEPS.length - 1) setPlaying(false);
-  }, [step]);
+  const go = (next: (x: number) => number) => {
+    setPlaying(false);
+    setStep(next);
+  };
 
   const dirty = step <= 4;
   const s = STEPS[step];
@@ -90,13 +92,13 @@ export default function ProcessScene() {
           <div>
             <div className="flex flex-wrap gap-2">
               <Toggle pressed={playing} onClick={() => setPlaying((p) => !p)}>{playing ? "Pause" : "Play walkthrough"}</Toggle>
-              <button type="button" className="min-h-11 rounded-full border border-white/25 px-4 text-sm text-mist hover:bg-white/10" onClick={() => setStep((x) => clampStep(x - 1, STEPS.length))}>Previous</button>
-              <button type="button" className="min-h-11 rounded-full border border-white/25 px-4 text-sm text-mist hover:bg-white/10" onClick={() => setStep((x) => clampStep(x + 1, STEPS.length))}>Next</button>
+              <button type="button" className="min-h-11 rounded-full border border-white/25 px-4 text-sm text-mist hover:bg-white/10" onClick={() => go((x) => clampStep(x - 1, STEPS.length))}>Previous</button>
+              <button type="button" className="min-h-11 rounded-full border border-white/25 px-4 text-sm text-mist hover:bg-white/10" onClick={() => go((x) => clampStep(x + 1, STEPS.length))}>Next</button>
             </div>
             <ol className="mt-3 grid grid-cols-4 gap-2 text-xs text-mist sm:grid-cols-8">
               {STEPS.map((st, i) => (
                 <li key={st.title}>
-                  <button type="button" onClick={() => setStep(i)} aria-current={i === step} className={`w-full rounded-lg border px-1 py-2 ${i === step ? "border-gold text-gold" : "border-white/15 hover:bg-white/10"}`}>
+                  <button type="button" onClick={() => go(() => i)} aria-current={i === step} className={`w-full rounded-lg border px-1 py-2 ${i === step ? "border-gold text-gold" : "border-white/15 hover:bg-white/10"}`}>
                     {i + 1}
                   </button>
                 </li>

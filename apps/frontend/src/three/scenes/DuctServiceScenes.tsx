@@ -1,17 +1,32 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
-import { SceneShell, InfoPanel } from "../SceneShell";
+import { SceneShell, InfoPanel, Toggle } from "../SceneShell";
 import { Ahu, AirFlow, Damper, DuctRun, Floor, Vent, COLORS } from "../parts";
 import type { V3 } from "../math";
+import { Appear, useAutoStep } from "../auto";
+
+/** Eases its children from the loose position into line. */
+function Refit({ loose, children }: { loose: boolean; children: ReactNode }) {
+  const ref = useRef<THREE.Group>(null);
+  useFrame((_, dt) => {
+    const g = ref.current;
+    if (!g) return;
+    const k = 1 - Math.pow(0.02, dt);
+    g.rotation.z += ((loose ? -0.09 : 0) - g.rotation.z) * k;
+    g.position.x += ((loose ? 0.35 : 0) - g.position.x) * k;
+    g.position.y += ((loose ? -0.2 : 0) - g.position.y) * k;
+  });
+  return <group ref={ref}>{children}</group>;
+}
 
 /** Illustrative models for the service pages. Each one is a short sequence of stages the visitor can step through. */
 interface Stage { label: string; text: string }
 
 function Stepper({ title, stages, camera, target, compact, children }: { title: string; stages: Stage[]; camera: V3; target: V3; compact?: boolean; children: (step: number) => ReactNode }) {
-  const [step, setStep] = useState(0);
+  const { step, pick, playing, toggle } = useAutoStep(stages.length);
   return (
     <SceneShell
       title={title}
@@ -24,11 +39,12 @@ function Stepper({ title, stages, camera, target, compact, children }: { title: 
         <div className="grid gap-4 lg:grid-cols-[1fr_340px]">
           <div className="flex flex-wrap content-start gap-2">
             {stages.map((s, i) => (
-              <button key={s.label} type="button" aria-pressed={step === i} onClick={() => setStep(i)}
+              <button key={s.label} type="button" aria-pressed={step === i} onClick={() => pick(i)}
                 className={`min-h-11 rounded-full border px-4 py-2 text-sm ${step === i ? "border-gold bg-gold text-obsidian" : "border-white/25 text-mist hover:bg-white/10"}`}>
                 {i + 1}. {s.label}
               </button>
             ))}
+            <Toggle pressed={playing} onClick={toggle}>{playing ? "Pause" : "Play"}</Toggle>
           </div>
           <InfoPanel title={stages[step].label} body={stages[step].text} />
         </div>
@@ -128,9 +144,9 @@ export function RepairScene({ compact }: { compact?: boolean }) {
       {(step) => (
         <>
           <DuctRun from={[-3.5, 0, 0]} to={[0, 0, 0]} w={1.2} h={0.9} />
-          <group rotation={[0, 0, step === 0 ? -0.09 : 0]} position={step === 0 ? [0.35, -0.2, 0] : [0, 0, 0]}>
+          <Refit loose={step === 0}>
             <DuctRun from={[0, 0, 0]} to={[3.5, 0, 0]} w={1.2} h={0.9} />
-          </group>
+          </Refit>
           {step === 0 && <AirFlow path={[[0.05, 0.3, 0], [0.3, 1, 0.3], [0.7, 2, 0.7]]} color="#e0524a" speed={0.4} count={18} />}
           {step === 0 && <AirFlow path={[[0.05, 0, 0.5], [0.2, 0, 1.2], [0.5, 0.4, 2]]} color="#e0524a" speed={0.4} count={18} />}
           {step === 2 && <Box pos={[0, 0, 0]} size={[0.3, 1, 1.3]} color={COLORS.ok} glow />}
@@ -159,7 +175,7 @@ export function InsulationScene({ compact }: { compact?: boolean }) {
               <meshStandardMaterial color="#7fd0ff" emissive="#2f8fd0" emissiveIntensity={0.5} />
             </mesh>
           ))}
-          {step > 0 && [-2.4, 0, ...(step === 2 ? [2.4] : [])].map((x) => <Box key={x} pos={[x, 0, 0]} size={[2.3, 1.15, 1.45]} color="#c9ccd1" />)}
+          {step > 0 && [-2.4, 0, ...(step === 2 ? [2.4] : [])].map((x) => <Appear key={x}><Box pos={[x, 0, 0]} size={[2.3, 1.15, 1.45]} color="#c9ccd1" /></Appear>)}
           {step === 2 && [-3.55, -1.2, 1.2, 3.55].map((x) => <Box key={x} pos={[x, 0, 0]} size={[0.14, 1.2, 1.5]} color={COLORS.returnAir} />)}
         </>
       )}
@@ -186,8 +202,8 @@ export function InstallationScene({ compact }: { compact?: boolean }) {
               {x.map((v) => <Box key={v} pos={[v, 0, 1.5]} size={[0.06, 0.06, 3]} color={COLORS.highlight} glow />)}
             </>
           )}
-          {step >= 1 && <DuctRun from={[-2.5, 0, 0]} to={[3, 0, 0]} w={1} h={0.7} xray={step === 3} />}
-          {step >= 2 && x.map((v) => <DuctRun key={v} from={[v, 0, 0.5]} to={[v, 0, 3]} w={0.6} h={0.5} xray={step === 3} />)}
+          {step >= 1 && <Appear><DuctRun from={[-2.5, 0, 0]} to={[3, 0, 0]} w={1} h={0.7} xray={step === 3} /></Appear>}
+          {step >= 2 && x.map((v) => <Appear key={v} from={[0, 0, 2]}><DuctRun from={[v, 0, 0.5]} to={[v, 0, 3]} w={0.6} h={0.5} xray={step === 3} /></Appear>)}
           {step === 3 && x.map((v) => (
             <group key={v}>
               <Vent pos={[v, 0, 3.15]} size={0.7} facing="up" />
@@ -218,7 +234,7 @@ export function ModificationScene({ compact }: { compact?: boolean }) {
           <AirFlow path={[[-3.1, 0, -1], [-1.8, 0, -1], [-1.8, 0, 1.8], [-1.8, -1.5, 2.2]]} />
           {step === 2 && (
             <>
-              <DuctRun from={[1.8, 0, -0.55]} to={[1.8, 0, 1.8]} w={0.55} h={0.45} highlight />
+              <Appear from={[0, 0, 2]}><DuctRun from={[1.8, 0, -0.55]} to={[1.8, 0, 1.8]} w={0.55} h={0.45} highlight /></Appear>
               <Damper pos={[1.8, 0, -0.3]} axis="z" size={0.4} />
               <Vent pos={[1.8, 0, 2]} size={0.6} facing="up" highlight />
               <AirFlow path={[[-3.1, 0, -1], [1.8, 0, -1], [1.8, 0, 1.8], [1.8, -1.5, 2.2]]} />

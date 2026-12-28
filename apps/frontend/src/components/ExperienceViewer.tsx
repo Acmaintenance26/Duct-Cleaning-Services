@@ -14,7 +14,7 @@ export function ExperienceViewer() {
       <div className="mb-6 grid grid-cols-2 gap-2 sm:grid-cols-4" role="group" aria-label="Choose a duct service">
         {services.map((s) => (
           <button key={s.slug} type="button" aria-pressed={s.slug === slug} onClick={() => setSlug(s.slug)}
-            className={`min-h-12 rounded-xl border px-3 py-2 text-sm font-medium ${s.slug === slug ? "border-arctic bg-arctic text-obsidian" : "border-white/25 text-mist hover:bg-white/10"}`}>
+            className={`min-h-12 rounded-xl border px-3 py-2 text-sm font-medium ${s.slug === slug ? "border-gold bg-gold text-obsidian" : "border-white/25 text-mist hover:bg-white/10"}`}>
             {s.name}
           </button>
         ))}

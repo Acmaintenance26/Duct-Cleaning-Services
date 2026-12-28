@@ -131,7 +131,7 @@ export function Toggle({ pressed, onClick, children }: { pressed: boolean; onCli
       aria-pressed={pressed}
       onClick={onClick}
       className={`min-h-11 self-start rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-        pressed ? "border-arctic bg-arctic text-obsidian" : "border-white/25 text-mist hover:bg-white/10"
+        pressed ? "border-gold bg-gold text-obsidian" : "border-white/25 text-mist hover:bg-white/10"
       }`}
     >
       {children}

@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import * as THREE from "three";
-import { SceneShell, InfoPanel } from "../SceneShell";
+import { SceneShell, Toggle, InfoPanel } from "../SceneShell";
+import { usePlaying } from "../auto";
 import { Ahu, Damper, DuctRun, Floor, Vent, COLORS } from "../parts";
 import type { V3 } from "../math";
 
@@ -64,11 +65,23 @@ function Hotspot({ pos, active, onPick }: { pos: V3; active: boolean; onPick: ()
 export default function ComponentExplorerScene({ compact = false }: { compact?: boolean }) {
   const [sel, setSel] = useState<Id>("ahu");
   const [goal, setGoal] = useState<{ cam: V3; look: V3 } | null>(null);
-  const pick = (id: Id) => {
+  const [playing, setPlaying] = usePlaying();
+  const ids = Object.keys(PARTS) as Id[];
+  const show = (id: Id) => {
     setSel(id);
     setGoal({ cam: PARTS[id].cam, look: PARTS[id].look });
   };
-  const ids = Object.keys(PARTS) as Id[];
+  const pick = (id: Id) => {
+    setPlaying(false);
+    show(id);
+  };
+
+  // Guided tour: fly to each part in turn until the visitor picks one.
+  useEffect(() => {
+    if (!playing) return;
+    const t = setTimeout(() => show(ids[(ids.indexOf(sel) + 1) % ids.length]), 3500);
+    return () => clearTimeout(t);
+  }, [sel, playing]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <SceneShell
@@ -92,7 +105,8 @@ export default function ComponentExplorerScene({ compact = false }: { compact?: 
                 {PARTS[id].name}
               </button>
             ))}
-            <button type="button" onClick={() => setGoal({ cam: [4.5, 3.2, 6], look: [0, -0.3, 0.5] })} className="min-h-11 self-start rounded-full border border-white/25 px-4 py-2 text-sm text-mist hover:bg-white/10">
+            <Toggle pressed={playing} onClick={() => setPlaying((p) => !p)}>{playing ? "Pause" : "Play tour"}</Toggle>
+            <button type="button" onClick={() => { setPlaying(false); setGoal({ cam: [4.5, 3.2, 6], look: [0, -0.3, 0.5] }); }} className="min-h-11 self-start rounded-full border border-white/25 px-4 py-2 text-sm text-mist hover:bg-white/10">
               Reset view
             </button>
           </div>

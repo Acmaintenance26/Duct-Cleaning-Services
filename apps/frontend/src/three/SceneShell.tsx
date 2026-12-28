@@ -105,7 +105,7 @@ export function SceneShell({ title, description, children, controls, camera = [6
             gl={{ antialias: tier === "high", powerPreference: tier === "high" ? "high-performance" : "low-power" }}
             aria-label={`${title}. ${description}`}
           >
-            <color attach="background" args={["#0b1426"]} />
+            <color attach="background" args={["#070a12"]} />
             <Lights />
             <FitWidth fit={fit} />
             <Suspense fallback={null}>{children}</Suspense>

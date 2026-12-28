@@ -8,8 +8,8 @@ const swatches = [
   ["Royal Steel Blue", "bg-steel text-white"],
   ["Arctic Blue", "bg-arctic text-obsidian"],
   ["Champagne Gold", "bg-gold text-obsidian"],
-  ["Platinum White", "bg-platinum text-obsidian border border-mist"],
-  ["Silver Mist", "bg-mist text-obsidian"],
+  ["Platinum White", "bg-card text-ivory border border-gold/20"],
+  ["Silver Mist", "bg-card text-ivory"],
   ["Emerald Green", "bg-emerald text-white"],
 ];
 

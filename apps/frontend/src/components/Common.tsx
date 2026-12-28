@@ -9,7 +9,7 @@ export function Faq({ items, dark }: { items: { q: string; a: string }[]; dark?:
         <details key={i.q} className="group py-4">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium min-h-11">
             {i.q}
-            <span aria-hidden className={`transition-transform group-open:rotate-45 ${dark ? "text-gold" : "text-steel"}`}>+</span>
+            <span aria-hidden className={`transition-transform group-open:rotate-45 ${dark ? "text-gold" : "text-muted"}`}>+</span>
           </summary>
           <p className="mt-3 max-w-3xl leading-relaxed opacity-85">{i.a}</p>
         </details>

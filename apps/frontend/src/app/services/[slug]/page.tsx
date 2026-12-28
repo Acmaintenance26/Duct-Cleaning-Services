@@ -47,9 +47,9 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <div className="grid gap-10 lg:grid-cols-2">
           <div>
             <h2 className="text-3xl">About this service</h2>
-            <p className="mt-4 text-lg leading-relaxed text-steel">{s.description}</p>
+            <p className="mt-4 text-lg leading-relaxed text-muted">{s.description}</p>
             <h2 className="mt-10 text-3xl">When to ask for it</h2>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-steel">
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-muted">
               {s.symptoms.map((x) => <li key={x}>{x}</li>)}
             </ul>
           </div>
@@ -57,7 +57,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             <h2 className="text-3xl">How it works</h2>
             <ol className="mt-4 space-y-3">
               {s.steps.map((x, i) => (
-                <li key={x} className="flex gap-4 rounded-2xl border border-mist bg-white p-4">
+                <li key={x} className="flex gap-4 rounded-2xl border border-gold/20 bg-card p-4">
                   <span className="font-display text-2xl text-gold">{i + 1}</span>
                   <span className="self-center">{x}</span>
                 </li>
@@ -80,10 +80,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
         <h2 className="text-2xl">Other duct services</h2>
         <div className="mt-4 flex flex-wrap gap-3">
           {others.map((o) => (
-            <Link key={o.slug} href={`/services/${o.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-steel/30 bg-white px-5 py-2 text-sm hover:bg-obsidian hover:text-white">{o.name}</Link>
+            <Link key={o.slug} href={`/services/${o.slug}`} className="inline-flex min-h-11 items-center rounded-full border border-gold/20 bg-card px-5 py-2 text-sm hover:bg-gold hover:text-obsidian">{o.name}</Link>
           ))}
         </div>
-        <p className="mt-6 text-sm text-steel">Areas: {LOCATIONS.map((l, i) => (
+        <p className="mt-6 text-sm text-muted">Areas: {LOCATIONS.map((l, i) => (
           <span key={l.slug}>{i > 0 && ", "}<Link className="underline" href={`/service-areas/${l.slug}`}>{l.name}</Link></span>
         ))}</p>
       </Section>

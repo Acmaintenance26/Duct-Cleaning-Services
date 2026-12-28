@@ -20,8 +20,8 @@ export const BUSINESS = {
   whatsappNumber: WHATSAPP_NUMBER,
   email: "info@acmaintenancedubai.ae",
   address: {
-    street: "Shop 2, Ayesha Mohammed Belhool Building, 28C Street",
-    area: "Naif, Deira",
+    street: "", // add the JLT unit and tower here; hidden while empty
+    area: "JLT",
     city: "Dubai",
     country: "AE",
     poBox: "39322",

@@ -38,7 +38,7 @@ export default function Home() {
           </div>
           <div className="lg:col-start-1 lg:self-start">
             <p className="max-w-xl text-lg leading-relaxed text-mist">
-              Inspection, cleaning, repair, insulation and installation of AC ducts, from a team with {BUSINESS.experienceYears} years of AC experience, based in Naif, Deira. See each service in 3D, then book on WhatsApp.
+              Inspection, cleaning, repair, insulation and installation of AC ducts, from a team with {BUSINESS.experienceYears} years of AC experience, based in JLT. See each service in 3D, then book on WhatsApp.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <span className="hidden lg:contents"><ButtonLink href={whatsappLink("Hello, I would like to book a duct service.")} variant="whatsapp">Book on WhatsApp</ButtonLink></span>
@@ -50,15 +50,15 @@ export default function Home() {
       </section>
 
       {/* 6 trust */}
-      <section className="border-b border-mist bg-white">
+      <section className="border-b border-gold/20 bg-card">
         <ul className="mx-auto grid w-full max-w-7xl gap-px px-5 py-6 text-sm sm:grid-cols-2 sm:px-8 lg:grid-cols-4">
           {[
             ["Open 24 hours", "Every day of the week"],
-            ["Based in Naif, Deira", "Serving homes and businesses across Dubai"],
+            ["Based in JLT", "Serving homes and businesses across Dubai"],
             [`${BUSINESS.experienceYears} years`, "AC work experience in our team"],
             ["Plain-language reports", "You hear what we found and what we recommend"],
           ].map(([a, b]) => (
-            <li key={a} className="py-2"><p className="font-semibold text-obsidian">{a}</p><p className="text-steel">{b}</p></li>
+            <li key={a} className="py-2"><p className="font-semibold text-ivory">{a}</p><p className="text-muted">{b}</p></li>
           ))}
         </ul>
       </section>
@@ -70,8 +70,8 @@ export default function Home() {
           {services.map((s) => (
             <Card key={s.slug}>
               <h3 className="text-2xl">{s.name}</h3>
-              <p className="mt-2 text-steel">{s.short}</p>
-              <Link href={`/services/${s.slug}`} className="mt-4 inline-flex min-h-11 items-center font-semibold text-steel underline underline-offset-4">Learn more</Link>
+              <p className="mt-2 text-muted">{s.short}</p>
+              <Link href={`/services/${s.slug}`} className="mt-4 inline-flex min-h-11 items-center font-semibold text-muted underline underline-offset-4">Learn more</Link>
             </Card>
           ))}
         </div>
@@ -107,8 +107,8 @@ export default function Home() {
           ].map(([href, t, d]) => (
             <Card key={href}>
               <h3 className="text-2xl">{t}</h3>
-              <p className="mt-2 text-steel">{d}</p>
-              <Link href={href} className="mt-4 inline-flex min-h-11 items-center font-semibold text-steel underline underline-offset-4">Explore in 3D</Link>
+              <p className="mt-2 text-muted">{d}</p>
+              <Link href={href} className="mt-4 inline-flex min-h-11 items-center font-semibold text-muted underline underline-offset-4">Explore in 3D</Link>
             </Card>
           ))}
         </div>
@@ -119,10 +119,10 @@ export default function Home() {
         <SectionHeading eyebrow="Our process" title="How professional duct cleaning works" lead="Procedures vary with duct design and site conditions. This is a typical visit." />
         <ol className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {PROCESS.map((p, i) => (
-            <li key={p.title} className="rounded-2xl bg-white p-5">
+            <li key={p.title} className="rounded-2xl bg-card p-5">
               <span className="font-display text-3xl text-gold">{i + 1}</span>
               <h3 className="mt-1 text-lg font-semibold font-sans">{p.title}</h3>
-              <p className="mt-1 text-sm text-steel">{p.text}</p>
+              <p className="mt-1 text-sm text-muted">{p.text}</p>
             </li>
           ))}
         </ol>
@@ -140,7 +140,7 @@ export default function Home() {
         <SectionHeading eyebrow="Why choose us" title="AC people working on your ducts" />
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {WHY.map((w) => (
-            <Card key={w.title}><h3 className="text-xl">{w.title}</h3><p className="mt-2 text-sm text-steel">{w.text}</p></Card>
+            <Card key={w.title}><h3 className="text-xl">{w.title}</h3><p className="mt-2 text-sm text-muted">{w.text}</p></Card>
           ))}
         </div>
       </Section>
@@ -152,7 +152,7 @@ export default function Home() {
         <SectionHeading eyebrow="Service areas" title="Duct services across Dubai" />
         <div className="flex flex-wrap gap-3">
           {LOCATIONS.map((l) => (
-            <Link key={l.slug} href={`/service-areas/${l.slug}`} className="rounded-full border border-steel/30 bg-white px-5 py-2 text-sm hover:bg-obsidian hover:text-white min-h-11 inline-flex items-center">{l.name}</Link>
+            <Link key={l.slug} href={`/service-areas/${l.slug}`} className="rounded-full border border-gold/20 bg-card px-5 py-2 text-sm hover:bg-gold hover:text-obsidian min-h-11 inline-flex items-center">{l.name}</Link>
           ))}
         </div>
       </Section>

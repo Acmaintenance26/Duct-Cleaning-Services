@@ -39,7 +39,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <PageHero eyebrow="Service area" title={`AC Duct Services in ${l.name}`} lead={l.intro} trail={[{ name: "Service areas", href: "/service-areas" }, { name: l.name }]} />
       <Section>
         <article className="mx-auto max-w-3xl space-y-4 text-lg leading-relaxed">
-          <p className="rounded-lg border-l-4 border-gold bg-mist p-5 font-medium">
+          <p className="rounded-lg border-l-4 border-gold bg-card p-5 font-medium">
             <strong>In short: </strong>we inspect, clean, sanitise, maintain, repair, insulate, install and modify AC ducts in {l.name}. Book on WhatsApp at any hour.
           </p>
           <Prose blocks={[...c.body, ...fill(KIND_BLOCKS[c.kind])]} />
@@ -50,7 +50,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             ))}
           </ul>
           <Prose blocks={fill(VISIT_BLOCKS)} />
-          <p className="text-steel">
+          <p className="text-muted">
             See <Link className="underline underline-offset-4" href="/pricing">estimated duct service prices</Link> before you book. They are estimates, not fixed prices. Final prices are decided after a site visit, once we have seen the work.
           </p>
         </article>

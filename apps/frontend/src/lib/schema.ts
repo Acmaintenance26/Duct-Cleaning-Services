@@ -14,7 +14,7 @@ export function localBusiness() {
     email: BUSINESS.email,
     address: {
       "@type": "PostalAddress",
-      streetAddress: BUSINESS.address.street,
+      streetAddress: BUSINESS.address.street || undefined,
       addressLocality: `${BUSINESS.address.area}, ${BUSINESS.address.city}`,
       postalCode: undefined,
       addressCountry: BUSINESS.address.country,

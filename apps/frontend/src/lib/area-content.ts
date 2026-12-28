@@ -377,7 +377,7 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
       "## Access and planning",
       "Parking and unloading are the main constraints, so early morning or late night slots often work best. Trading hours matter to shop owners. Send us a location pin, the floor number and whether there is a lift.",
       "## One of the oldest trading districts",
-      "Deira grew up beside Dubai Creek around its souks, and the Gold, Spice and Perfume Souks still draw crowds. Naif, where we are based, is made up largely of older mid rise apartment, shop and hotel buildings on narrow, congested streets. In buildings like these, cooling has often been added or replaced piece by piece over many years. One floor may have window units, the next a ducted system fitted during a shop refit. Do not assume your premises match the one next door.",
+      "Deira grew up beside Dubai Creek around its souks, and the Gold, Spice and Perfume Souks still draw crowds. Naif is made up largely of older mid rise apartment, shop and hotel buildings on narrow, congested streets. In buildings like these, cooling has often been added or replaced piece by piece over many years. One floor may have window units, the next a ducted system fitted during a shop refit. Do not assume your premises match the one next door.",
       "## Shops, stores and open fronts",
       "A shop door that stays open all day lets in heat, humidity and street dust, and the system never settles. Where possible, use an air curtain or keep the door closed and check how quickly the filter loads over two weeks. Goods stacked to the ceiling block grilles and returns, a common cause of a hot sales floor. Perfume and incense linger in duct lining and on coils, so tell the technician what you sell. That affects what can sensibly be cleaned and whether part of a lined duct should be replaced.",
       "## Old buildings need gentle methods",
@@ -394,11 +394,11 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
       },
       {
         "q": "Are you based nearby?",
-        "a": "Our base is in Naif, Deira. Message us to agree a time."
+        "a": "Our base is in JLT. Message us to agree a time."
       },
       {
         "q": "Is your team near Deira?",
-        "a": "Our base is in Naif, Deira. Arrival still depends on traffic, parking and the day's bookings, so send your location and preferred time on WhatsApp and we will confirm."
+        "a": "Our base is in JLT. Arrival still depends on traffic, parking and the day's bookings, so send your location and preferred time on WhatsApp and we will confirm."
       },
       {
         "q": "The building is very old. Can cleaning damage the duct?",

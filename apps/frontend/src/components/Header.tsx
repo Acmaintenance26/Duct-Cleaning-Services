@@ -12,7 +12,7 @@ export function Logo({ dark }: { dark?: boolean }) {
     <Link href="/" className="flex items-center gap-3" aria-label={`${BUSINESS.name} home`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={BUSINESS.logo} alt="" width={40} height={40} className="h-10 w-10 rounded-xl" />
-      <span className={dark ? "text-white" : "text-obsidian"}>
+      <span className={dark ? "text-white" : "text-ivory"}>
         <span className="block font-display text-lg leading-none">{BUSINESS.shortName.replace(/ AC$/, "")}</span>
         <span className="block text-[10px] uppercase tracking-[0.2em] opacity-70">{BUSINESS.brandLine}</span>
       </span>

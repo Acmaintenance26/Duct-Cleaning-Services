@@ -18,10 +18,10 @@ export default function Page() {
       <Section>
         <ol className="grid gap-5 md:grid-cols-2">
           {PROCESS.map((p, i) => (
-            <li key={p.title} className="rounded-2xl border border-mist bg-white p-6">
+            <li key={p.title} className="rounded-2xl border border-gold/20 bg-card p-6">
               <span className="font-display text-4xl text-gold">{i + 1}</span>
               <h2 className="mt-1 font-sans text-xl font-semibold">{p.title}</h2>
-              <p className="mt-2 text-steel">{p.text}</p>
+              <p className="mt-2 text-muted">{p.text}</p>
             </li>
           ))}
         </ol>

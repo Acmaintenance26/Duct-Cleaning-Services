@@ -24,7 +24,7 @@ export function ContactForm() {
     <form onSubmit={onSubmit} noValidate className="grid gap-4" aria-label="Contact form">
       <Field id="c-name" name="name" label="Your name" required />
       <TextArea id="c-msg" name="message" label="How can we help?" required />
-      {error && <p role="alert" className="text-red-700">{error}</p>}
+      {error && <p role="alert" className="text-red-400">{error}</p>}
       <div className="flex flex-wrap gap-3">
         <Button type="submit" variant="whatsapp">Send on WhatsApp</Button>
         <Button type="submit" value="email" variant="ghost">Send by email</Button>

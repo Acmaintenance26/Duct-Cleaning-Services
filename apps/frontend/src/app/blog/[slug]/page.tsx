@@ -40,7 +40,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
       <PageHero title={p.title} trail={[{ name: "Blog", href: "/blog" }, { name: p.title }]} />
       <Section>
         <article className="mx-auto max-w-3xl space-y-4 text-lg leading-relaxed">
-          {p.answer && <p className="rounded-lg border-l-4 border-gold bg-mist p-5 font-medium"><strong>Quick answer: </strong>{p.answer}</p>}
+          {p.answer && <p className="rounded-lg border-l-4 border-gold bg-card p-5 font-medium"><strong>Quick answer: </strong>{p.answer}</p>}
           <Prose blocks={p.paragraphs} />
           {p.faq.length > 0 && (
             <>

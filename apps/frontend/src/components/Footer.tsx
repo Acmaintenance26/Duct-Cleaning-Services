@@ -49,7 +49,7 @@ export function Footer() {
           <h3 className="font-sans text-sm font-semibold uppercase tracking-widest text-gold">Contact</h3>
           <address className="mt-4 space-y-2 text-sm not-italic">
             <p>
-              {BUSINESS.address.street}, {BUSINESS.address.area}, {BUSINESS.address.city}
+              {BUSINESS.address.street && `${BUSINESS.address.street}, `}{BUSINESS.address.area}, {BUSINESS.address.city}
             </p>
             <p>P.O. Box {BUSINESS.address.poBox}</p>
             <p>

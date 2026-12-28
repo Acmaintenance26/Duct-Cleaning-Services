@@ -6,7 +6,7 @@ import { ButtonLink, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: `Call ${BUSINESS.phone} or message us. Open 24 hours, every day, in Naif, Deira, Dubai.`,
+  description: `Call ${BUSINESS.phone} or message us. Open 24 hours, every day, in JLT, Dubai.`,
   alternates: { canonical: "/contact" },
 };
 
@@ -18,7 +18,7 @@ export default function Page() {
         <div className="grid gap-12 lg:grid-cols-2">
           <div>
             <address className="space-y-3 not-italic text-lg">
-              <p>{BUSINESS.address.street}, {BUSINESS.address.area}, {BUSINESS.address.city}</p>
+              <p>{BUSINESS.address.street && `${BUSINESS.address.street}, `}{BUSINESS.address.area}, {BUSINESS.address.city}</p>
               <p>P.O. Box {BUSINESS.address.poBox}</p>
               <p><a className="underline underline-offset-4" href={BUSINESS.phoneHref}>{BUSINESS.phone}</a></p>
               <p><a className="underline underline-offset-4" href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a></p>

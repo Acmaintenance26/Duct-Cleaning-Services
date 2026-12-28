@@ -39,7 +39,7 @@ export function ManageBooking() {
 
   if (state === "done") {
     return (
-      <div role="status" className="rounded-2xl border border-emerald bg-white p-8">
+      <div role="status" className="rounded-2xl border border-emerald bg-card p-8">
         <h2 className="text-3xl">Done</h2>
         <p className="mt-3">{message}</p>
       </div>
@@ -58,10 +58,10 @@ export function ManageBooking() {
       {action === "reschedule" && (
         <>
           <Field id="when" name="when" label="New preferred date and time" type="datetime-local" required />
-          <p className="text-sm text-steel">A reschedule is a request. Our team will contact you to confirm the new time.</p>
+          <p className="text-sm text-muted">A reschedule is a request. Our team will contact you to confirm the new time.</p>
         </>
       )}
-      {state === "error" && <p role="alert" className="text-red-700">{message}</p>}
+      {state === "error" && <p role="alert" className="text-red-400">{message}</p>}
       <div>
         <Button type="submit" variant="dark" disabled={state === "sending"}>{state === "sending" ? "Sending..." : action === "cancel" ? "Cancel booking" : "Request new time"}</Button>
       </div>

@@ -22,7 +22,7 @@ export default async function Page() {
           {posts.map((p) => (
             <Card key={p.slug}>
               <h2 className="text-2xl">{p.title}</h2>
-              {p.excerpt && <p className="mt-2 text-steel">{p.excerpt}</p>}
+              {p.excerpt && <p className="mt-2 text-muted">{p.excerpt}</p>}
               <Link href={`/blog/${p.slug}`} className="mt-4 inline-flex min-h-11 items-center font-semibold underline underline-offset-4">Read article</Link>
             </Card>
           ))}

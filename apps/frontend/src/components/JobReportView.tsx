@@ -18,7 +18,7 @@ function Photo({ id }: { id: string }) {
     return () => { if (url) URL.revokeObjectURL(url); };
   }, [id]);
   // eslint-disable-next-line @next/next/no-img-element
-  return src ? <img src={src} alt="Service photograph" className="h-40 w-40 rounded-lg object-cover" /> : <span className="grid h-40 w-40 place-items-center rounded-lg bg-mist text-sm">Loading...</span>;
+  return src ? <img src={src} alt="Service photograph" className="h-40 w-40 rounded-lg object-cover" /> : <span className="grid h-40 w-40 place-items-center rounded-lg bg-card text-sm">Loading...</span>;
 }
 
 function View() {
@@ -63,8 +63,8 @@ function View() {
         </div>
       ))}
       {r.signedBy && <p className="mt-6 text-sm">Signed off by {r.signedBy} on {fmt(r.signedAt)}.</p>}
-      <p className="mt-6 text-xs text-steel">This report records the work done on this visit. It is not a warranty or a guarantee of results.</p>
-      <button type="button" onClick={() => window.print()} className="mt-4 min-h-11 rounded-full border border-obsidian px-5 text-sm print:hidden">Print or save as PDF</button>
+      <p className="mt-6 text-xs text-muted">This report records the work done on this visit. It is not a warranty or a guarantee of results.</p>
+      <button type="button" onClick={() => window.print()} className="mt-4 min-h-11 rounded-full border border-gold px-5 text-sm print:hidden">Print or save as PDF</button>
     </article>
   );
 }

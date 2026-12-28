@@ -60,21 +60,21 @@ export function BookingForm({ defaultService }: { defaultService?: string }) {
       <div className="sm:col-span-2">
         <TextArea id="notes" name="notes" label="Anything we should know? (optional)" />
       </div>
-      {error && <p role="alert" className="sm:col-span-2 text-red-700">{error}</p>}
+      {error && <p role="alert" className="sm:col-span-2 text-red-400">{error}</p>}
       <div className="flex flex-wrap items-center gap-3 sm:col-span-2">
         <Button type="submit" variant="whatsapp">Book on WhatsApp</Button>
         <Button type="submit" value="email" variant="ghost">Send by email instead</Button>
       </div>
       <div className="sm:col-span-2" aria-live="polite">
         {sent && (
-          <p className="rounded-2xl border border-emerald bg-white p-4 text-sm">
+          <p className="rounded-2xl border border-emerald bg-card p-4 text-sm">
             Your message is ready. Press send in WhatsApp or your email app to reach us. Nothing opened?{" "}
             <a className="underline" href={sent.wa} target="_blank" rel="noopener noreferrer">Open WhatsApp</a> or{" "}
             <a className="underline" href={sent.mail}>open email</a>.
           </p>
         )}
       </div>
-      <p className="text-sm text-steel sm:col-span-2">A request is not a confirmed appointment until our team replies.</p>
+      <p className="text-sm text-muted sm:col-span-2">A request is not a confirmed appointment until our team replies.</p>
     </form>
   );
 }

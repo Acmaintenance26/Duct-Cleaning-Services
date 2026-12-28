@@ -96,7 +96,7 @@ export function PortalApp() {
       <div className="max-w-md">
         <div className="mb-4 flex gap-2">
           {(["login", "register"] as const).map((m) => (
-            <button key={m} type="button" aria-pressed={mode === m} onClick={() => { setMode(m); setErr(""); }} className={`min-h-11 rounded-full border px-4 text-sm ${mode === m ? "border-obsidian bg-obsidian text-white" : "border-steel/40"}`}>
+            <button key={m} type="button" aria-pressed={mode === m} onClick={() => { setMode(m); setErr(""); }} className={`min-h-11 rounded-full border px-4 text-sm ${mode === m ? "border-gold bg-obsidian text-white" : "border-gold/20"}`}>
               {m === "login" ? "Sign in" : "Create account"}
             </button>
           ))}
@@ -105,7 +105,7 @@ export function PortalApp() {
           {mode === "register" && <Field id="name" name="name" label="Full name" autoComplete="name" required />}
           <Field id="email" name="email" label="Email" type="email" autoComplete="email" required />
           <Field id="password" name="password" label={mode === "register" ? "Password (12+ characters)" : "Password"} type="password" autoComplete={mode === "register" ? "new-password" : "current-password"} required />
-          {err && <p role="alert" className="text-red-700">{err}</p>}
+          {err && <p role="alert" className="text-red-400">{err}</p>}
           <div><Button type="submit" variant="dark" disabled={busy}>{busy ? "Please wait..." : mode === "login" ? "Sign in" : "Create account"}</Button></div>
         </form>
       </div>
@@ -120,9 +120,9 @@ export function PortalApp() {
       </div>
 
       {!me?.linked && (
-        <section aria-labelledby="link-h" className="rounded-2xl border border-steel/30 bg-white p-6">
+        <section aria-labelledby="link-h" className="rounded-2xl border border-gold/20 bg-card p-6">
           <h2 id="link-h" className="text-2xl">Link your bookings</h2>
-          <p className="mt-2 max-w-2xl text-steel">To protect your privacy, we only show bookings after you prove they are yours. Enter a booking reference and the phone number you booked with.</p>
+          <p className="mt-2 max-w-2xl text-muted">To protect your privacy, we only show bookings after you prove they are yours. Enter a booking reference and the phone number you booked with.</p>
           <form onSubmit={link} className="mt-4 grid max-w-2xl gap-4 sm:grid-cols-2" aria-label="Link booking">
             <Field id="reference" name="reference" label="Booking reference" required />
             <Field id="phone" name="phone" label="Phone used for the booking" type="tel" required />
@@ -135,16 +135,16 @@ export function PortalApp() {
       <section aria-labelledby="bk-h">
         <h2 id="bk-h" className="text-2xl">Your bookings</h2>
         {bookings.length === 0 ? (
-          <p className="mt-3 text-steel">No bookings to show yet. <Link className="underline" href="/booking">Request an inspection</Link>.</p>
+          <p className="mt-3 text-muted">No bookings to show yet. <Link className="underline" href="/booking">Request an inspection</Link>.</p>
         ) : (
           <ul className="mt-4 grid gap-4 md:grid-cols-2">
             {bookings.map((b) => (
-              <li key={b.reference} className="rounded-2xl border border-steel/30 bg-white p-5">
+              <li key={b.reference} className="rounded-2xl border border-gold/20 bg-card p-5">
                 <p className="font-display text-xl">{b.reference}</p>
                 <p className="mt-1 text-sm">{b.services.join(", ")}</p>
                 <p className="mt-1 text-sm">{new Date(b.scheduledAt).toLocaleString("en-AE", { timeZone: "Asia/Dubai" })} (Dubai time)</p>
                 <p className="mt-2 text-sm"><strong>{STATUS_TEXT[b.status] ?? b.status}</strong>{b.technician ? `, technician: ${b.technician}` : ""}</p>
-                {!b.isConfirmed && b.status !== "CANCELLED" && <p className="mt-1 text-xs text-steel">This is a request until we confirm it.</p>}
+                {!b.isConfirmed && b.status !== "CANCELLED" && <p className="mt-1 text-xs text-muted">This is a request until we confirm it.</p>}
                 {b.status === "COMPLETED" && <Link href={`/account/report?ref=${encodeURIComponent(b.reference)}`} className="mt-3 inline-flex min-h-11 items-center underline">View service report</Link>}
                 {b.status !== "CANCELLED" && b.status !== "COMPLETED" && b.status !== "IN_PROGRESS" && (
                   <Link href="/booking/manage" className="mt-3 inline-flex min-h-11 items-center underline">Reschedule or cancel</Link>
@@ -158,11 +158,11 @@ export function PortalApp() {
       <section aria-labelledby="q-h">
         <h2 id="q-h" className="text-2xl">Your quotations</h2>
         {quotes.length === 0 ? (
-          <p className="mt-3 text-steel">No quotations yet.</p>
+          <p className="mt-3 text-muted">No quotations yet.</p>
         ) : (
           <ul className="mt-4 grid gap-4 md:grid-cols-2">
             {quotes.map((q) => (
-              <li key={q.id} className="rounded-2xl border border-steel/30 bg-white p-5">
+              <li key={q.id} className="rounded-2xl border border-gold/20 bg-card p-5">
                 <p className="text-sm">{new Date(q.createdAt).toLocaleDateString("en-AE")} · {q.status}</p>
                 <p className="mt-1 text-lg">{q.isConfirmed ? `AED ${q.totalAed}` : q.estimateAed ? `Estimate: AED ${q.estimateAed} (not a confirmed quotation)` : "Awaiting our quotation"}</p>
               </li>

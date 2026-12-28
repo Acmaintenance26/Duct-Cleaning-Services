@@ -17,18 +17,20 @@ export interface ShellProps {
   target?: [number, number, number];
   autoRotate?: boolean;
   height?: string;
+  /** How much to widen the view on phones. Lower shows the model bigger. */
+  fit?: number;
 }
 
 /** Widens the view on narrow (phone) canvases so the model is not cut off at the sides. */
-function FitWidth() {
+function FitWidth({ fit }: { fit: number }) {
   const { camera, size, invalidate } = useThree();
   useEffect(() => {
     const cam = camera as unknown as { fov: number; updateProjectionMatrix: () => void };
     const aspect = size.width / size.height;
-    cam.fov = size.width < 600 && aspect < 1.7 ? (2 * Math.atan((Math.tan(Math.PI / 8) * 1.7) / aspect) * 180) / Math.PI : 45;
+    cam.fov = size.width < 600 && aspect < fit ? (2 * Math.atan((Math.tan(Math.PI / 8) * fit) / aspect) * 180) / Math.PI : 45;
     cam.updateProjectionMatrix();
     invalidate();
-  }, [camera, size, invalidate]);
+  }, [camera, size, invalidate, fit]);
   return null;
 }
 
@@ -64,7 +66,7 @@ export function ScenePoster({ title, description }: { title: string; description
  * Wraps a scene: mounts the WebGL canvas only when scrolled into view, pauses rendering when off screen,
  * caps pixel ratio on weak devices, respects reduced motion and falls back to a poster when WebGL is missing.
  */
-export function SceneShell({ title, description, children, controls, camera = [6, 4, 8], target = [0, 0, 0], autoRotate = true, height = "h-[420px] sm:h-[560px]" }: ShellProps) {
+export function SceneShell({ title, description, children, controls, camera = [6, 4, 8], target = [0, 0, 0], autoRotate = true, height = "h-[420px] sm:h-[560px]", fit = 1.7 }: ShellProps) {
   const host = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   const [tier, setTier] = useState<Tier>("low");
@@ -105,14 +107,17 @@ export function SceneShell({ title, description, children, controls, camera = [6
           >
             <color attach="background" args={["#0b1426"]} />
             <Lights />
-            <FitWidth />
+            <FitWidth fit={fit} />
             <Suspense fallback={null}>{children}</Suspense>
             <OrbitControls target={target} enablePan={false} minDistance={3} maxDistance={22} autoRotate={autoRotate && !reduced} autoRotateSpeed={0.6} makeDefault />
             <TouchScroll />
           </Canvas>
         )}
         {gl && !inView && <span className="sr-only">3D scene loads when scrolled into view</span>}
-        <span className="pointer-events-none absolute bottom-3 left-4 rounded-full bg-black/40 px-3 py-1 text-[11px] text-mist">Drag to rotate, scroll or pinch to zoom</span>
+        <span className="pointer-events-none absolute bottom-3 left-4 rounded-full bg-black/40 px-3 py-1 text-[11px] text-mist">
+          <span className="sm:hidden">Swipe sideways to rotate · pinch to zoom</span>
+          <span className="hidden sm:inline">Drag to rotate, scroll or pinch to zoom</span>
+        </span>
       </div>
       {controls && <div className="mt-4">{controls}</div>}
     </div>

@@ -26,8 +26,12 @@ export default function Home() {
       <section className="relative overflow-hidden bg-obsidian text-white">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-6 px-5 py-8 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-x-8 lg:py-20">
           <div className="lg:col-start-1 lg:self-end">
-            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-gold">Dubai, UAE</p>
-            <h1 className="mt-4 text-5xl font-semibold leading-[1.05] sm:text-7xl">AC Duct Services Dubai</h1>
+            <h1 className="text-4xl font-semibold leading-[1.08] min-[400px]:text-5xl sm:text-7xl">AC Duct Services Dubai</h1>
+            {/* Phones: booking buttons sit above the 3D model. */}
+            <div className="mt-6 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:hidden [&>a]:whitespace-nowrap [&>a]:!px-2">
+              <ButtonLink href={whatsappLink("Hello, I would like to book a duct service.")} variant="whatsapp">Book on WhatsApp</ButtonLink>
+              <ButtonLink href={BUSINESS.phoneHref} variant="ghost">Call now</ButtonLink>
+            </div>
           </div>
           <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <HeroSlider />
@@ -37,9 +41,9 @@ export default function Home() {
               Inspection, cleaning, repair, insulation and installation of AC ducts, from a team with {BUSINESS.experienceYears} years of AC experience, based in Naif, Deira. See each service in 3D, then book on WhatsApp.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href={whatsappLink("Hello, I would like to book a duct service.")} variant="whatsapp">Book on WhatsApp</ButtonLink>
+              <span className="hidden lg:contents"><ButtonLink href={whatsappLink("Hello, I would like to book a duct service.")} variant="whatsapp">Book on WhatsApp</ButtonLink></span>
               <ButtonLink href="/booking" variant="gold">Booking form</ButtonLink>
-              <ButtonLink href={BUSINESS.phoneHref} variant="ghost">Call {BUSINESS.phone}</ButtonLink>
+              <span className="hidden lg:contents"><ButtonLink href={BUSINESS.phoneHref} variant="ghost">Call {BUSINESS.phone}</ButtonLink></span>
             </div>
           </div>
         </div>

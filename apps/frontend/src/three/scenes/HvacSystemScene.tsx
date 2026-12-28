@@ -37,6 +37,7 @@ export default function HvacSystemScene({ compact = false }: { compact?: boolean
       title="Interactive 3D HVAC duct system"
       description="An air handling unit with filter, main duct, three branch ducts, supply vents and a return duct. Select any part to read about it."
       camera={[4.5, 3.2, 6]}
+      fit={compact ? 1.4 : undefined}
       target={[0, -0.3, 0.5]}
       height={compact ? "h-[300px] sm:h-[600px]" : undefined}
       controls={compact ? undefined : (

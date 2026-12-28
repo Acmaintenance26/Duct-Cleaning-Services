@@ -28,6 +28,7 @@ export default function CommercialScene({ compact = false }: { compact?: boolean
       title="Commercial office HVAC duct network"
       description="An office floor with a ceiling trunk duct, branch ducts and diffusers, a return plenum above the ceiling and a large air handling unit."
       camera={compact ? [11.9, 8.4, 13.3] : [8.5, 6, 9.5]}
+      fit={compact ? 1.2 : undefined}
       target={[0, 2, 0]}
       height={compact ? "h-[300px] sm:h-[600px]" : undefined}
       controls={compact ? undefined : (

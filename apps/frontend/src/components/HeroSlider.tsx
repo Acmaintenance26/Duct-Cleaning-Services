@@ -6,7 +6,6 @@ import { Scene3D } from "@/three/Scene3D";
 
 const SLIDES: { key: SceneKey; title: string }[] = [
   { key: "hvac-system", title: "Complete duct system" },
-  { key: "residential", title: "Residential duct layout" },
   { key: "commercial", title: "Commercial duct network" },
   { key: "equipment", title: "Cleaning equipment" },
 ];

@@ -28,9 +28,8 @@ export default function Home() {
           <div className="lg:col-start-1 lg:self-end">
             <h1 className="text-4xl font-semibold leading-[1.08] min-[400px]:text-5xl sm:text-7xl">AC Duct Services Dubai</h1>
             {/* Phones: booking buttons sit above the 3D model. */}
-            <div className="mt-6 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 lg:hidden [&>a]:whitespace-nowrap [&>a]:!px-2">
+            <div className="mt-6 grid lg:hidden">
               <ButtonLink href={whatsappLink("Hello, I would like to book a duct service.")} variant="whatsapp">Book on WhatsApp</ButtonLink>
-              <ButtonLink href={BUSINESS.phoneHref} variant="ghost">Call now</ButtonLink>
             </div>
           </div>
           <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
@@ -43,7 +42,6 @@ export default function Home() {
             <div className="mt-8 flex flex-wrap gap-3">
               <span className="hidden lg:contents"><ButtonLink href={whatsappLink("Hello, I would like to book a duct service.")} variant="whatsapp">Book on WhatsApp</ButtonLink></span>
               <ButtonLink href="/booking" variant="gold">Booking form</ButtonLink>
-              <span className="hidden lg:contents"><ButtonLink href={BUSINESS.phoneHref} variant="ghost">Call {BUSINESS.phone}</ButtonLink></span>
             </div>
           </div>
         </div>

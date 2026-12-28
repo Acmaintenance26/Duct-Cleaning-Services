@@ -34,15 +34,19 @@ export function Header() {
           ))}
         </nav>
         <div className="hidden lg:flex items-center gap-3">
-          <a href={BUSINESS.phoneHref} className="hidden xl:flex items-center gap-2 text-sm text-mist hover:text-white">
-            <Phone size={16} /> {BUSINESS.phone}
+          <a href={BUSINESS.phoneHref} aria-label={`Call ${BUSINESS.phone}`} className="flex min-h-11 min-w-11 items-center justify-center gap-2 text-sm text-mist hover:text-white">
+            <Phone size={16} /> <span className="hidden xl:inline">{BUSINESS.phone}</span>
           </a>
           <ButtonLink href={whatsappLink("Hello, I would like to book a duct service.")} variant="whatsapp" className="!py-2">
             Book on WhatsApp
           </ButtonLink>
         </div>
+        <div className="flex items-center gap-1 lg:hidden">
+        <a href={BUSINESS.phoneHref} aria-label={`Call ${BUSINESS.phone}`} className="grid h-11 w-11 place-items-center rounded-full border border-gold/50 text-gold">
+          <Phone size={18} />
+        </a>
         <button
-          className="lg:hidden grid h-11 w-11 place-items-center rounded-lg hover:bg-white/10"
+          className="grid h-11 w-11 place-items-center rounded-lg hover:bg-white/10"
           aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
           aria-controls="mobile-nav"
@@ -50,6 +54,7 @@ export function Header() {
         >
           {open ? <X /> : <Menu />}
         </button>
+        </div>
       </div>
       {open && (
         <nav id="mobile-nav" aria-label="Mobile" className="lg:hidden border-t border-white/10 bg-obsidian px-5 pb-6 pt-3">

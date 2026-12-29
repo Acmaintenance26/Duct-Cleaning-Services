@@ -6,10 +6,10 @@ const WHATSAPP_NUMBER = "971543249000";
  * Anything marked PLACEHOLDER must be replaced before launch.
  */
 export const BUSINESS = {
-  name: "DuctNest",
-  shortName: "DuctNest",
+  name: "Duct AC Services",
+  shortName: "Duct AC Services",
   tagline: "AC duct services across Dubai",
-  brandLine: "AC Duct Services",
+  brandLine: "Dubai",
   logo: "/logo.svg",
   /** Stated by the owner: the team has 16 years of AC work. */
   experienceYears: 16,

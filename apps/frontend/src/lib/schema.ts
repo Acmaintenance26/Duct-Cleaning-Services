@@ -12,6 +12,8 @@ export function localBusiness() {
     url: absoluteUrl("/"),
     telephone: BUSINESS.phone,
     email: BUSINESS.email,
+    logo: absoluteUrl("/icon.png"),
+    image: absoluteUrl("/icon.png"),
     address: {
       "@type": "PostalAddress",
       streetAddress: BUSINESS.address.street || undefined,
@@ -60,9 +62,11 @@ export const article = (title: string, description: string, path: string, date?:
   headline: title,
   description,
   url: absoluteUrl(path),
-  ...(date ? { datePublished: date } : {}),
+  image: absoluteUrl("/services/duct-cleaning.jpg"),
+  mainEntityOfPage: absoluteUrl(path),
+  ...(date ? { datePublished: date, dateModified: date } : {}),
   author: { "@type": "Organization", name: BUSINESS.name },
-  publisher: { "@type": "Organization", name: BUSINESS.name },
+  publisher: { "@type": "Organization", name: BUSINESS.name, logo: { "@type": "ImageObject", url: absoluteUrl("/icon.png") } },
 });
 
 export const calculatorApp = (name: string, description: string, path: string) => ({

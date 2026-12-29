@@ -46,7 +46,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
 
   return (
     <>
-      <JsonLd data={[service(s.name, s.short, `/services/${s.slug}`), breadcrumbs([{ name: "Services", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }]), faqPage(faq)]} />
+      <JsonLd data={[service(s.name.startsWith("Duct") ? `AC ${s.name}` : s.name, s.short, `/services/${s.slug}`), breadcrumbs([{ name: "Home", path: "/" }, { name: "Services", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }]), faqPage(faq)]} />
       <PageHero imageAlt={page.alt} image={`/services/${s.slug}-banner.jpg`} imagePosition="50% 18%" bright eyebrow="Duct service" title={page.h1} lead={s.short} trail={[{ name: "Services", href: "/services" }, { name: s.name }]} />
       <Section tone="dark" className="!pt-8 !pb-14">
         <div className="mb-6 flex flex-wrap gap-3">

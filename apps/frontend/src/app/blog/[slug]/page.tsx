@@ -36,7 +36,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   if (!p) notFound();
   return (
     <>
-      <JsonLd data={[article(p.title, p.excerpt, `/blog/${slug}`, p.date), breadcrumbs([{ name: "Blog", path: "/blog" }, { name: p.title, path: `/blog/${slug}` }]), ...(p.faq.length ? [faqPage(p.faq)] : [])]} />
+      <JsonLd data={[article(p.title, p.excerpt, `/blog/${slug}`, p.date), breadcrumbs([{ name: "Home", path: "/" }, { name: "Blog", path: "/blog" }, { name: p.title, path: `/blog/${slug}` }]), ...(p.faq.length ? [faqPage(p.faq)] : [])]} />
       <PageHero title={p.title} trail={[{ name: "Blog", href: "/blog" }, { name: p.title }]} />
       <Section>
         <article className="mx-auto max-w-3xl space-y-4 text-lg leading-relaxed">

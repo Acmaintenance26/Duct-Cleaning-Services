@@ -15,8 +15,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { faqPage } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: { absolute: "AC Duct Services | AC Duct Cleaning Dubai & Repair" },
-  description: "AC Duct Services for AC duct cleaning Dubai wide, plus inspection, repair, insulation and installation. 24-hour emergency service available.",
+  title: { absolute: "AC Duct Services Dubai | Cleaning, Repair & Installation" },
+  description: "AC duct services in Dubai: inspection, cleaning, repair, insulation and installation for homes and businesses. 24-hour emergency service available.",
   alternates: { canonical: "/" },
 };
 
@@ -36,7 +36,7 @@ export default function Home() {
       <section className="relative overflow-hidden bg-obsidian text-white">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-6 px-5 py-8 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-x-8 lg:py-20">
           <div className="lg:col-start-1 lg:self-end">
-            <h1 className="text-4xl font-semibold leading-[1.08] min-[400px]:text-5xl sm:text-7xl">AC Duct Cleaning <span className="text-gold">Dubai</span></h1>
+            <h1 className="text-4xl font-semibold leading-[1.08] min-[400px]:text-5xl sm:text-7xl">AC Duct Services in <span className="text-gold">Dubai</span></h1>
             <span aria-hidden className="mt-4 block h-px w-16 bg-gold/70 md:hidden" />
           </div>
           <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">

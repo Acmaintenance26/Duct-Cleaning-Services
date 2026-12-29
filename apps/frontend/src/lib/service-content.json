@@ -150,8 +150,8 @@
   ]
  },
  "duct-cleaning": {
-  "title": "AC Duct Cleaning Dubai | Duct Cleaning Service",
-  "description": "AC duct cleaning in Dubai for villas, apartments, offices and shops. AC Duct Services removes dust and debris from supply and return ducts. Book today.",
+  "title": "AC Duct Cleaning Dubai | AC Duct Services",
+  "description": "AC duct cleaning Dubai for villas, apartments, offices and shops: supply and return ducts, inspection first and estimated prices. Book on WhatsApp.",
   "focus": "ac duct cleaning dubai",
   "secondary": "duct cleaning Dubai, ac duct cleaning services dubai, best ac duct cleaning dubai, duct cleaning near me, HVAC duct cleaning",
   "h1": "AC Duct Cleaning in Dubai",
@@ -272,11 +272,21 @@
    },
    {
     "t": "h2",
-    "text": "Choosing the Best AC Duct Cleaning in Dubai"
+    "text": "Why Choose Our AC Duct Cleaning Company in Dubai"
    },
    {
     "t": "p",
-    "text": "When comparing ac duct cleaning services in Dubai, ask three questions. First, does the company clean both supply and return ducts? Second, does it inspect before and after the work? Third, is the quote clear about what is included? A careful company answers all three without pressure. AC Duct Services focuses on inspection-led cleaning, so you approve work based on what your ducts actually need."
+    "text": "Comparing AC duct cleaning companies in Dubai? The best AC duct cleaning Dubai can offer your property is the one that shows you the problem first and explains the work before it starts. Ask every company the same questions, including us."
+   },
+   {
+    "t": "ul",
+    "items": [
+     "AC experience: our team has 16 years of AC work behind it.",
+     "Inspection first: the ducts are checked before cleaning, so you approve work based on what they actually need.",
+     "Both sides of the system: supply ducts and return ducts are cleaned, not only the vent covers.",
+     "Clear prices: estimated ranges are published on this page, and you receive a written quotation after a site visit.",
+     "Easy booking: we are based in JLT, open 24 hours, and you can book on WhatsApp."
+    ]
    },
    {
     "t": "h2",
@@ -291,12 +301,12 @@
     "text": "The service also reaches Al Barsha, Al Furjan, Discovery Gardens, Dubai Sports City, Motor City, DAMAC Hills and Town Square. In the older side of the city, cleaning is available in Deira and Naif, Bur Dubai, Al Karama, Al Nahda, Al Qusais, Mirdif and Al Warqa, plus Dubai Silicon Oasis and International City."
    }
   ],
-  "answer": "AC Duct Services provides AC duct cleaning in Dubai for villas, apartments, offices and shops. The team removes dust and debris from supply and return ducts using brushing and vacuum extraction. Clean ducts help your AC blow cleaner air, cool rooms more evenly and reduce dust settling in your home.",
+  "answer": "Looking for AC duct cleaning Dubai homes and businesses can book directly? AC Duct Services offers AC duct cleaning services Dubai wide, for villas, apartments, offices and shops. The team removes dust and debris from supply and return ducts using brushing and vacuum extraction. Clean ducts help your AC blow cleaner air, cool rooms more evenly and reduce dust settling in your home.",
   "faqTitle": "FAQs: AC Duct Cleaning Dubai",
   "faq": [
    [
-    "How much does AC duct cleaning cost in Dubai?",
-    "The cost depends on property size, number of vents and duct condition. AC Duct Services gives a clear quote after understanding your property, so there are no surprises."
+    "What is the AC duct cleaning price in Dubai?",
+    "As an estimate, a studio or 1 bedroom apartment is AED 300 to 600, a 2 to 3 bedroom apartment AED 500 to 900, a 3 to 4 bedroom villa AED 900 to 1,800 and a larger villa AED 1,800 to 2,800. These are not fixed prices. The final price is decided after a site visit."
    ],
    [
     "How long does duct cleaning take?",
@@ -319,12 +329,26 @@
     "Yes. Duct cleaning is available for offices, shops, clinics, restaurants and other commercial spaces, planned to reduce disruption to your working hours."
    ]
   ],
-  "alt": "AC Duct Services technician cleaning a ceiling AC duct vent with a rotary brush during duct cleaning in Dubai",
+  "alt": "AC duct cleaning Dubai technician cleaning ceiling duct vent",
   "cta": "Ready for cleaner air at home? Book AC duct cleaning today.",
   "linkText": [
    "Duct inspection in Dubai to check ducts before cleaning",
    "Duct sanitisation in Dubai for treatment after cleaning",
-   "Duct maintenance in Dubai to keep ducts in good order year round"
+   "Duct repair in Dubai for leaking or damaged sections"
+  ],
+  "areaLinks": [
+   [
+    "jlt",
+    "Duct cleaning in JLT"
+   ],
+   [
+    "dubai-marina",
+    "Duct cleaning in Dubai Marina"
+   ],
+   [
+    "jvt",
+    "Duct cleaning in JVT"
+   ]
   ]
  },
  "duct-sanitisation": {

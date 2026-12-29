@@ -8,6 +8,7 @@ import { BookingForm } from "@/components/BookingForm";
 import { CtaBand, Faq, PageHero } from "@/components/Common";
 import { ButtonLink, Section, SectionHeading } from "@/components/ui";
 import { SERVICE_PAGES, ServiceContent } from "@/components/ServiceContent";
+import { PRICE_NOTE, PRICE_ROWS } from "@/lib/prices";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbs, faqPage, service } from "@/lib/schema";
 
@@ -63,12 +64,30 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             {related.map((r) => (
               <li key={r.slug}><Link className="underline underline-offset-4" href={`/services/${r.slug}`}>{r.text}</Link></li>
             ))}
+            {page.areaLinks?.map(([area, text]) => (
+              <li key={area}><Link className="underline underline-offset-4" href={`/service-areas/${area}`}>{text}</Link></li>
+            ))}
           </ul>
           <p className="rounded-2xl border border-gold/30 bg-card p-5 font-medium">{page.cta}</p>
         </article>
       </Section>
       <Section>
-        <SectionHeading eyebrow="Calculator" title="Estimate your price" />
+        {s.slug === "duct-cleaning" ? (
+          <>
+            <SectionHeading eyebrow="Price" title="AC Duct Cleaning Price in Dubai" lead="The AC duct cleaning price Dubai properties pay depends on size, vents and duct condition. These are the estimated ranges." />
+            <ul className="mb-4 max-w-3xl divide-y divide-gold/15 overflow-hidden rounded-2xl border border-gold/25 bg-card">
+              {PRICE_ROWS.filter((r) => r.service === "Duct cleaning").map((r) => (
+                <li key={r.property} className="flex items-center justify-between gap-4 p-4">
+                  <span className="text-muted">{r.property}</span>
+                  <span className="shrink-0 font-semibold text-gold">{r.price}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mb-8 max-w-3xl text-sm text-muted">{PRICE_NOTE}</p>
+          </>
+        ) : (
+          <SectionHeading eyebrow="Calculator" title="Estimate your price" />
+        )}
         <Calculator defaultService={s.slug} />
       </Section>
       <Section tone="mist" id="book">

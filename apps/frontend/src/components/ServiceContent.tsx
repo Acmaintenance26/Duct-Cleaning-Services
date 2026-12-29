@@ -10,7 +10,7 @@ export type Block =
 
 export type ServicePage = {
   title: string; description: string; h1: string; answer: string; alt: string; cta: string;
-  faqTitle: string; faq: string[][]; blocks: Block[]; linkText: string[];
+  faqTitle: string; faq: string[][]; blocks: Block[]; linkText: string[]; areaLinks?: string[][];
 };
 
 export const SERVICE_PAGES = content as unknown as Record<string, ServicePage>;

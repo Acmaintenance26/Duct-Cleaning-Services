@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `${s.name} Dubai`,
     description: `${s.short} Homes and businesses across Dubai. Book on WhatsApp.`,
     alternates: { canonical: `/services/${s.slug}` },
+    openGraph: { images: [`/services/${s.slug}.jpg`] },
   };
 }
 
@@ -36,8 +37,8 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <>
       <JsonLd data={[service(s.name, s.short, `/services/${s.slug}`), breadcrumbs([{ name: "Services", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }]), ...(s.faq.length ? [faqPage(s.faq)] : [])]} />
-      <PageHero eyebrow="Duct service" title={`${s.name} in Dubai`} lead={s.short} trail={[{ name: "Services", href: "/services" }, { name: s.name }]} />
-      <Section tone="dark" className="!pt-0 !pb-14">
+      <PageHero image={`/services/${s.slug}-banner.jpg`} imagePosition="50% 22%" eyebrow="Duct service" title={`${s.name} in Dubai`} lead={s.short} trail={[{ name: "Services", href: "/services" }, { name: s.name }]} />
+      <Section tone="dark" className="!pt-8 !pb-14">
         <div className="mb-6 flex flex-wrap gap-3">
           <ButtonLink href={whatsappLink(`Hello, I would like to book ${s.name}.`)} variant="whatsapp">Book on WhatsApp</ButtonLink>
           <ButtonLink href="#book" variant="ghost">Booking form</ButtonLink>

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero title="AC Duct Services Dubai" lead="Eight duct services, each with its own 3D model." trail={[{ name: "Services" }]} />
+      <PageHero image="/services/duct-installation-banner.jpg" imagePosition="50% 35%" title="AC Duct Services Dubai" lead="Eight duct services, each with its own 3D model." trail={[{ name: "Services" }]} />
       <Section>
         <ServiceCards heading="h2" link="View service" />
       </Section>

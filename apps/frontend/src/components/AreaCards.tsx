@@ -10,7 +10,7 @@ export function AreaCards({ heading: Heading = "h3", intro = false, className }:
         <li key={l.slug}>
           <Link href={`/service-areas/${l.slug}`} className="group relative block aspect-[4/5] overflow-hidden rounded-2xl border border-gold/20 bg-card transition-colors hover:border-gold/60 active:border-gold/60">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`/areas/${l.slug}.jpg`} alt={`${l.name}, Dubai illustration`} width={600} height={766} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <img src={`/areas/${l.slug}.jpg`} alt={`AC duct cleaning in ${l.name}, Dubai`} width={600} height={766} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
             <span aria-hidden className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-obsidian via-obsidian/70 to-transparent" />
             <span className="absolute inset-x-0 bottom-0 block p-3 sm:p-4">
               <Heading className="text-base font-semibold leading-tight text-ivory sm:text-lg">{l.name}</Heading>

@@ -1,0 +1,392 @@
+{
+ "dubai-marina": {
+  "lead": "Need duct cleaning in Dubai Marina? We handle AC duct cleaning Dubai Marina residents book for high-rise flats, and duct repair in Dubai Marina where a joint leaks or a drip appears above the ceiling.",
+  "sanitisation": "A flat that stays shut between tenants can smell stale when the cooling restarts. We look for damp and residue first, then apply sanitisation after cleaning where it is needed, not as a substitute for fixing a leak.",
+  "maintenance": "For waterfront towers, check filters more often in the months when balcony doors stay open. A planned visit looks at the drain tray, the drain line and the joints beside the unit before summer load begins.",
+  "insulation": "Sweating on a duct above a bathroom or hallway ceiling often points to thin or torn insulation. We check the run we can reach and replace the damaged wrap before the gypsum stains.",
+  "installation": "New ductwork in a Marina flat usually follows a renovation. Ceiling depth, the existing unit and building approval set what can be run, so send the tower name and a rough plan first.",
+  "modification": "Opening up a kitchen or splitting a large living room changes where cool air is needed. We check the unit can serve the new layout before moving a grille or extending a branch.",
+  "near": [
+   "jlt",
+   "palm-jumeirah",
+   "discovery-gardens"
+  ]
+ },
+ "jvc": {
+  "lead": "Searching for duct cleaning JVC? We offer AC duct cleaning JVC homes can book for apartments and townhouses, plus duct repair in JVC when a top floor room stays warm or a joint has come loose.",
+  "sanitisation": "In a newly handed over flat, remove construction dust first. Sanitisation comes afterwards and only where there is odour or visible growth, so ask what was found before agreeing.",
+  "maintenance": "Townhouses in JVC often run more than one unit. A yearly check of each filter, drain and plenum, noted unit by unit, shows which one is falling behind.",
+  "insulation": "Roof spaces above townhouse bedrooms get very hot. Where a branch has lost its wrap or sags against hot surfaces, repairing the insulation and support helps the far room.",
+  "installation": "For a townhouse extension or a fit-out that was left without ducting, we plan supply and return together so the upper floor is not starved of air.",
+  "modification": "Turning a maid's room or terrace into living space usually needs a new outlet and a return path. The unit's spare capacity is checked before any duct is cut.",
+  "near": [
+   "jvt",
+   "dubai-sports-city",
+   "motor-city"
+  ]
+ },
+ "jlt": {
+  "lead": "We are based in JLT. Book duct cleaning in JLT for a cluster apartment or office, with AC duct cleaning JLT tenants can arrange around work, and duct repair in JLT for leaking or noisy runs.",
+  "sanitisation": "JLT offices often hold many people behind closed partitions. If a room smells musty on Monday mornings, we check for damp at the unit before suggesting sanitisation.",
+  "maintenance": "For offices around the lakes, a schedule by zone keeps disruption low: filters and drains one visit, grilles and accessible joints the next.",
+  "insulation": "Water marks on ceiling tiles below a long office trunk can mean failed insulation rather than a burst pipe. We trace the run before replacing any tile.",
+  "installation": "An empty shell office in a JLT tower needs ducting designed around the desk plan. Building management approval comes first, then supply, return and grille positions.",
+  "modification": "New glass meeting rooms often end up with no supply or no return. We move or add diffusers and rebalance so one room is not freezing while the next is stuffy.",
+  "near": [
+   "dubai-marina",
+   "jvt",
+   "discovery-gardens"
+  ]
+ },
+ "business-bay": {
+  "lead": "For duct cleaning in Business Bay, we work with canal side flats and office floors. AC duct cleaning Business Bay premises request is planned around permits, and duct repair in Business Bay is quoted after we see the fault.",
+  "sanitisation": "Serviced units with frequent guests can hold food and smoke odours. Cleaning the duct and coil area comes first; sanitisation is considered if the smell has a microbial source.",
+  "maintenance": "Buildings mixing offices and homes rarely share one timetable. We suggest a written list of units per floor so filters and drain lines are not missed between tenants.",
+  "insulation": "Where a commercial ceiling hides long runs, cold duct surfaces can sweat at any gap in the wrap. Joints and hanger points are the first places to look.",
+  "installation": "For a fit-out on a bare floor, duct routes must avoid sprinklers, lights and the building's own services, so drawings and landlord rules are needed early.",
+  "modification": "When a tenant takes half a floor, shared ducts and returns may need separating. We confirm with building management which parts may be altered.",
+  "near": [
+   "downtown-dubai",
+   "al-karama",
+   "jumeirah"
+  ]
+ },
+ "downtown-dubai": {
+  "lead": "We take bookings for duct cleaning in Downtown Dubai apartments and retail units. AC duct cleaning Downtown Dubai towers allow needs contractor approval, as does duct repair in Downtown Dubai behind finished ceilings.",
+  "sanitisation": "Premium interiors with heavy curtains and rugs can trap odour that seems to come from the AC. We check the duct and unit before recommending sanitisation.",
+  "maintenance": "Holiday homes near the fountain district may sit empty for weeks. A check before arrival covers filter, drain flow and any smell on start up.",
+  "insulation": "Slot diffusers that drip onto wood or stone floors need quick attention. We inspect the insulation on the neck and plenum behind them.",
+  "installation": "Replacing ductwork here is usually part of an interior refit. We coordinate access panel positions with your designer so the system can still be serviced later.",
+  "modification": "Moving a diffuser to suit a new ceiling design is possible if the branch length and airflow still work. We check both before the ceiling is closed.",
+  "near": [
+   "business-bay",
+   "al-karama",
+   "jumeirah"
+  ]
+ },
+ "palm-jumeirah": {
+  "lead": "Book duct cleaning in Palm Jumeirah for villas, townhouses or shoreline flats. AC duct cleaning Palm Jumeirah homes need often covers several units, and duct repair in Palm Jumeirah starts with tracing which unit serves the weak room.",
+  "sanitisation": "Sea air keeps humidity high on the fronds. Where closed guest rooms develop a musty smell, we find the moisture source first and then treat the duct if required.",
+  "maintenance": "With several units in one villa, label each and record its service date. Salt laden air makes outdoor parts and drain lines worth regular checks.",
+  "insulation": "Duct runs in roof voids above large living rooms carry cold air through hot space. Damaged wrap there wastes cooling and can drip.",
+  "installation": "A villa renovation is the time to size new ducts properly, including returns for double height rooms that are often left short.",
+  "modification": "Garden rooms and enclosed terraces add load the old system was not planned for. We check capacity before extending any duct to them.",
+  "near": [
+   "dubai-marina",
+   "barsha-heights",
+   "umm-suqeim"
+  ]
+ },
+ "arabian-ranches": {
+  "lead": "We provide duct cleaning in Arabian Ranches villas and townhouses. AC duct cleaning Arabian Ranches families book covers upstairs and downstairs units, and duct repair in Arabian Ranches fixes loose flexible branches in the roof space.",
+  "sanitisation": "Homes with pets can carry odour into return ducts. After hair and dust are removed, sanitisation can be considered; tell us about pets and any sensitivities first.",
+  "maintenance": "Desert dust loads filters quickly in villa communities. Plan checks before and after the hottest months, and keep return grilles clear of furniture.",
+  "insulation": "Older flexible ducts under tiled roofs may have brittle outer foil. We replace damaged sections and support them so they do not sag again.",
+  "installation": "For an added bedroom or converted garage, a new duct run or a separate unit may suit better. We explain both before you decide.",
+  "modification": "If one upstairs room is always warm, a damper adjustment or a shorter, straighter branch may solve it without changing the unit.",
+  "near": [
+   "motor-city",
+   "damac-hills",
+   "town-square"
+  ]
+ },
+ "al-barsha": {
+  "lead": "Ask us about duct cleaning in Al Barsha for apartments and villas. AC duct cleaning Al Barsha households need depends on system age, so duct repair in Al Barsha often begins with an inspection.",
+  "sanitisation": "In older Al Barsha villas, past leaks may have left damp lining. Sanitisation will not fix wet material, so damaged parts are replaced first.",
+  "maintenance": "Where the age of a system is unknown, a first visit records unit condition, duct material and access points, giving a baseline for later checks.",
+  "insulation": "Ageing wrap can split at bends and joints. We check accessible runs and renew the sections that sweat or have come apart.",
+  "installation": "New ductwork suits villas being renovated throughout. We plan routes while ceilings are open, with access panels where the unit needs service.",
+  "modification": "Dividing a large villa room for two children needs its own supply and a way for air to get back. We add both rather than only a second grille.",
+  "near": [
+   "barsha-heights",
+   "umm-suqeim",
+   "jvc"
+  ]
+ },
+ "deira": {
+  "lead": "We offer duct cleaning in Deira and Naif for trading offices, shops and flats. AC duct cleaning Deira businesses book can be zoned so work continues, and duct repair in Deira deals with old joints above busy floors.",
+  "sanitisation": "Shops that store textiles, spices or perfumes can find smells lingering in the return. Cleaning comes first, and treatment is chosen so it does not affect stock.",
+  "maintenance": "Street dust and frequent door opening load filters fast near the souks. A simple filter log by date helps a small office see how often to check.",
+  "insulation": "Low ceilings in older buildings leave little room around ducts, so wrap gets crushed. Crushed or torn sections are where we look for sweating.",
+  "installation": "A shop fit-out needs supply at the customer area and a return away from the entrance. Send the floor plan and your landlord's conditions.",
+  "modification": "Changing a storeroom into an office means adding air where there was none. We check what the existing unit can carry first.",
+  "near": [
+   "bur-dubai",
+   "al-qusais",
+   "al-nahda"
+  ]
+ },
+ "bur-dubai": {
+  "lead": "For duct cleaning in Bur Dubai, we attend family flats, clinics and offices. AC duct cleaning Bur Dubai premises need varies with building age, and duct repair in Bur Dubai is agreed after the fault is shown to you.",
+  "sanitisation": "Clinics and waiting areas need care about what is sprayed and when. Tell us your own hygiene rules so any sanitisation is planned around them.",
+  "maintenance": "Small offices near the Creek benefit from a fixed reminder for filters and drains, especially where nobody is clearly responsible for the AC.",
+  "insulation": "Humid air near the water can condense on poorly wrapped ducts. A brown ring on the ceiling is worth checking before it spreads.",
+  "installation": "Installing new ducts in an older flat depends on beam positions and ceiling height. We look before promising a route.",
+  "modification": "A home turned into a consulting room may need quieter outlets and a proper return. We adjust the branches to suit the new use.",
+  "near": [
+   "al-karama",
+   "deira",
+   "jumeirah"
+  ]
+ },
+ "al-karama": {
+  "lead": "Book duct cleaning in Al Karama for a mid-rise flat, restaurant dining area or small office. We also take AC duct cleaning Al Karama families request and duct repair in Al Karama for dripping or rattling ducts.",
+  "sanitisation": "Cooking smells can travel into the AC return from an open kitchen. Keep extraction working, and ask for sanitisation only if odour remains after cleaning.",
+  "maintenance": "Long occupied flats often have years between checks. Start with filter, drain and the neck behind each grille, then set a sensible interval.",
+  "insulation": "Where a unit sits above a bathroom, moisture can reach unwrapped metal. We renew insulation on the affected length and check the extractor.",
+  "installation": "For a small office or tailoring unit with no ducting, we first confirm whether ducts are practical or a split unit is the better choice.",
+  "modification": "Adding a vent to a back room is only worthwhile if air can return. We check the door gap or return grille as part of the change.",
+  "near": [
+   "bur-dubai",
+   "downtown-dubai",
+   "deira"
+  ]
+ },
+ "al-nahda": {
+  "lead": "We handle duct cleaning in Al Nahda residential towers. AC duct cleaning Al Nahda tenants book suits systems that run most of the day, and duct repair in Al Nahda covers leaks, noise and weak airflow.",
+  "sanitisation": "In fully occupied flats, bedrooms stay closed for long hours and can smell stuffy. That is often ventilation, so we check airflow before any treatment.",
+  "maintenance": "Heavy daily running means filters and drain lines need attention more often. Ask who in the building services the unit and who services your filters.",
+  "insulation": "Condensation around a hallway unit can drip through the gypsum. We check the wrap on the plenum and first branches.",
+  "installation": "Where a flat is being refurbished between tenancies, damaged ducts can be replaced while the ceiling is already open.",
+  "modification": "A partitioned living room may need a second outlet. We confirm with you that the change is allowed by the landlord and building.",
+  "near": [
+   "al-qusais",
+   "mirdif",
+   "deira"
+  ]
+ },
+ "al-qusais": {
+  "lead": "Get duct cleaning in Al Qusais for flats, villas, staff housing or workshop offices. AC duct cleaning Al Qusais properties need differs widely, and duct repair in Al Qusais is priced after inspection.",
+  "sanitisation": "Shared housing with many occupants builds up moisture and odour. We advise on airflow and cleaning first, and use sanitisation where there is a clear reason.",
+  "maintenance": "For warehouses with a ducted office, include only the ducted area in the schedule and record split units separately so nothing is assumed.",
+  "insulation": "Ducts passing through unconditioned store areas gain heat and sweat. Those lengths need sound, continuous insulation.",
+  "installation": "A new office inside an industrial unit can be ducted if there is ceiling space and suitable equipment. We check both on site.",
+  "modification": "When racking or new walls block a diffuser, moving it is usually better than raising the unit's workload.",
+  "near": [
+   "al-nahda",
+   "deira",
+   "mirdif"
+  ]
+ },
+ "mirdif": {
+  "lead": "We offer duct cleaning in Mirdif villas and townhouses. AC duct cleaning Mirdif households book usually covers more than one unit, and duct repair in Mirdif targets the branch feeding the warm room.",
+  "sanitisation": "A majlis or guest room that stays closed can smell musty when opened. Run the AC, note the smell, and we check for damp before treating.",
+  "maintenance": "Mirdif villas with gardens collect outdoor dust indoors. Regular filter checks and a yearly look in the roof space catch loose joints early.",
+  "insulation": "Summer roof heat is hard on flexible ducts. Torn foil and exposed wool should be replaced, not taped over.",
+  "installation": "Extensions added after handover often rely on a stretched branch. A properly planned duct or separate unit works better.",
+  "modification": "Splitting a large majlis or adding a study needs outlets and returns matched to the new rooms.",
+  "near": [
+   "al-warqa",
+   "international-city",
+   "al-qusais"
+  ]
+ },
+ "dubai-silicon-oasis": {
+  "lead": "Looking for duct cleaning DSO? We provide AC duct cleaning Dubai Silicon Oasis flats, villas and offices can book, and duct repair in Dubai Silicon Oasis for damaged joints and weak outlets.",
+  "sanitisation": "Offices with many people and computers feel stale mainly through poor airflow. Sanitisation is only worth it where the duct shows a hygiene problem.",
+  "maintenance": "Villa clusters in DSO suit a two visit plan: filters and drains before summer, accessible ducts and grilles after it.",
+  "insulation": "Check roof level runs in villas for wrap that has slipped from hangers, since exposed metal will sweat.",
+  "installation": "Office fit-outs need ducts matched to the desk count and any server room kept on its own cooling.",
+  "modification": "When a workspace gains more desks, adding supply without a return rarely helps. We change both together.",
+  "near": [
+   "international-city",
+   "al-warqa",
+   "mirdif"
+  ]
+ },
+ "international-city": {
+  "lead": "Book duct cleaning in International City for cluster flats and ground floor shops. We carry out AC duct cleaning International City residents request and duct repair in International City after checking the unit type.",
+  "sanitisation": "Compact studios hold cooking smells easily. If the odour returns after cleaning, the source may be outside the duct, and we will say so.",
+  "maintenance": "Short duct systems are quick to check. Filter, drain line and grille are the three things to keep an eye on between visits.",
+  "insulation": "Even a short run can drip if the wrap is missing near the unit. We check it while the access panel is open.",
+  "installation": "Many units here have no long ductwork. We confirm what your system needs before suggesting any new duct.",
+  "modification": "Ground floor shops that change trade may need the outlet moved away from the counter or door.",
+  "near": [
+   "dubai-silicon-oasis",
+   "al-warqa",
+   "mirdif"
+  ]
+ },
+ "discovery-gardens": {
+  "lead": "We do duct cleaning in Discovery Gardens studios and apartments. AC duct cleaning Discovery Gardens residents book is usually a short system, and duct repair in Discovery Gardens often concerns the joint beside the unit.",
+  "sanitisation": "Ground floor flats near gardens can feel damp. Check for leaks and keep extractors working before considering sanitisation.",
+  "maintenance": "Because layouts repeat across buildings, ask neighbours which fault is common, then have your own unit checked rather than assuming.",
+  "insulation": "A patch on the hallway ceiling may come from sweating insulation or a blocked drain. We separate the two before repair.",
+  "installation": "Replacing a short, crushed duct section is often all the new ductwork a flat needs.",
+  "modification": "A studio divided with a screen or partition may leave one side without air. A second outlet can be checked for.",
+  "near": [
+   "al-furjan",
+   "jlt",
+   "dubai-marina"
+  ]
+ },
+ "al-furjan": {
+  "lead": "For duct cleaning in Al Furjan, we attend newer townhouses, villas and apartments. AC duct cleaning Al Furjan owners book often follows handover, and duct repair in Al Furjan includes joints left loose at fit-out.",
+  "sanitisation": "New homes can smell of paint and sealant, which sanitisation does not remove. Ventilate, clean out dust, then judge what remains.",
+  "maintenance": "Start a record from handover: filter checks, drain flushing and any snag reported, so warranty questions are easier.",
+  "insulation": "Check that wrap is continuous at bends in the roof void. Gaps left at handover show up in the first humid months.",
+  "installation": "Where owners add a room on a roof or yard, we look at whether a new duct run is practical or a separate unit is wiser.",
+  "modification": "Moving grilles to suit furniture is simplest before a second round of decoration.",
+  "near": [
+   "discovery-gardens",
+   "jvt",
+   "jlt"
+  ]
+ },
+ "jumeirah": {
+  "lead": "We offer duct cleaning in Jumeirah villas, clinics and salons. AC duct cleaning Jumeirah premises need is affected by coastal humidity, and duct repair in Jumeirah often involves older runs.",
+  "sanitisation": "Salons use sprays and chemicals that linger in returns. Tell us what is used so cleaning and any treatment are chosen with care.",
+  "maintenance": "Older coastal villas reward two checks a year, with attention to drain lines, rusting metal and damp patches.",
+  "insulation": "Beach side moisture finds every gap in duct wrap. Flaking paint around a grille is an early sign.",
+  "installation": "Converting a villa to business use changes occupancy. New duct routes are planned around the rooms as they will be used.",
+  "modification": "A former bedroom used as a waiting area needs more air than before. We check the branch and return can provide it.",
+  "near": [
+   "umm-suqeim",
+   "bur-dubai",
+   "downtown-dubai"
+  ]
+ },
+ "umm-suqeim": {
+  "lead": "Book duct cleaning in Umm Suqeim beachside villas. AC duct cleaning Umm Suqeim homes request may cover several units, and duct repair in Umm Suqeim starts with the roof space and plenum joints.",
+  "sanitisation": "Rooms used only for guests can develop a damp smell. We confirm the cause before applying any duct treatment.",
+  "maintenance": "Large plots mean long runs. Note each unit's rooms so every branch is included when the system is checked.",
+  "insulation": "Roof mounted duct lengths face strong sun and sea air. Damaged cladding and wet wrap need renewal.",
+  "installation": "Rebuilds and major refits are the chance to add generous returns and reachable access panels.",
+  "modification": "A new glazed extension adds afternoon heat. We check capacity before feeding it from an existing duct.",
+  "near": [
+   "jumeirah",
+   "al-barsha",
+   "palm-jumeirah"
+  ]
+ },
+ "dubai-hills-estate": {
+  "lead": "We provide duct cleaning in Dubai Hills Estate villas, townhouses and apartments. AC duct cleaning Dubai Hills Estate residents book helps after nearby works, and duct repair in Dubai Hills Estate fixes weak outlets.",
+  "sanitisation": "In recent homes, smell is more often new materials than mould. We check before suggesting sanitisation so you do not pay for what you do not need.",
+  "maintenance": "Keep handover documents with a short service log. It helps show when a fault first appeared.",
+  "insulation": "A top floor room that lags behind may have poorly wrapped or kinked flexible duct overhead.",
+  "installation": "For basement or roof room fit-outs, supply, return and drainage are planned together.",
+  "modification": "Home offices with closed doors need a return path. We add or enlarge one where the door gap is too small.",
+  "near": [
+   "al-barsha",
+   "motor-city",
+   "jvc"
+  ]
+ },
+ "the-springs": {
+  "lead": "Need duct cleaning in The Springs? We offer AC duct cleaning The Springs townhouse owners can book, and duct repair in The Springs for older joints and flexible branches.",
+  "sanitisation": "Lake side homes can hold humidity in closed rooms. Fix any drip first; sanitisation is for what remains after cleaning.",
+  "maintenance": "These townhouses are established, so check duct condition as well as filters at least once a year.",
+  "insulation": "Old wrap in the roof space can be thin or torn. Renewing it helps upstairs rooms and limits sweating.",
+  "installation": "Townhouse upgrades may justify replacing tired flexible duct with properly supported new runs.",
+  "modification": "Extended ground floors need their own look at airflow before a branch is simply lengthened.",
+  "near": [
+   "the-meadows",
+   "jlt",
+   "jvt"
+  ]
+ },
+ "the-meadows": {
+  "lead": "We take on duct cleaning in The Meadows villas. AC duct cleaning The Meadows families book can be planned unit by unit, and duct repair in The Meadows addresses long branches serving far rooms.",
+  "sanitisation": "Double height rooms move a lot of air. If odour is noticed there, we trace which unit and return are involved before treating.",
+  "maintenance": "Make one sheet listing each unit, its rooms and last check. In a large villa this prevents a unit being forgotten.",
+  "insulation": "Long ceiling and roof runs lose more cooling where wrap has failed. We inspect what is reachable and quote the damaged lengths.",
+  "installation": "Replacing ductwork in a large villa is best done in stages so part of the home stays cool.",
+  "modification": "Changing a family room into two bedrooms needs separate outlets, returns and balancing.",
+  "near": [
+   "the-springs",
+   "barsha-heights",
+   "jlt"
+  ]
+ },
+ "dubai-sports-city": {
+  "lead": "Book duct cleaning in Dubai Sports City apartments and villas. AC duct cleaning Dubai Sports City residents need rises with nearby dust, and duct repair in Dubai Sports City covers leaks and loose sections.",
+  "sanitisation": "Gym clothes and sports kit can add odour indoors. Check where the smell is strongest before assuming the duct holds it.",
+  "maintenance": "Where construction is close, shorten the gap between filter checks and wipe grilles to see how fast dust returns.",
+  "insulation": "A sweating grille in a tower flat often traces to the neck behind it. We rewrap that section and recheck.",
+  "installation": "Small gyms or studios need airflow sized for active people, which a standard office layout may not give.",
+  "modification": "Moving a wall between kitchen and living area usually means repositioning at least one diffuser.",
+  "near": [
+   "motor-city",
+   "jvc",
+   "damac-hills"
+  ]
+ },
+ "motor-city": {
+  "lead": "We carry out duct cleaning in Motor City flats and villas. AC duct cleaning Motor City households book includes return paths, and duct repair in Motor City is advised for whistling or dripping outlets.",
+  "sanitisation": "Where a flat was closed over summer travel, a stale smell may clear after cleaning. Sanitisation is added only if it does not.",
+  "maintenance": "An annual visit before summer suits most apartments here, with filter checks by the resident in between.",
+  "insulation": "Check ducts near external walls and roof slabs, where heat gain and sweating start.",
+  "installation": "A villa refit can include new ducts to rooms that currently rely on one distant grille.",
+  "modification": "Enclosing a balcony changes the cooling load. Confirm community rules before any duct is extended to it.",
+  "near": [
+   "dubai-sports-city",
+   "arabian-ranches",
+   "jvc"
+  ]
+ },
+ "damac-hills": {
+  "lead": "For duct cleaning in DAMAC Hills, we visit villas, townhouses and apartments. AC duct cleaning DAMAC Hills homes need reflects desert wind, and duct repair in DAMAC Hills seals leaks that draw in dust.",
+  "sanitisation": "Sand and dust are a cleaning matter, not a disinfection one. We recommend sanitisation only where damp or growth is found.",
+  "maintenance": "After windy weeks, look at return grilles and filters. A planned check also covers roof space joints that can pull in grit.",
+  "insulation": "Exposed desert conditions heat roof voids strongly, so intact wrap matters for upstairs comfort.",
+  "installation": "For added rooms facing open land, we plan sealed joints and filtered returns from the start.",
+  "modification": "If a golf facing room overheats, more airflow may help, but shading and capacity are checked too.",
+  "near": [
+   "town-square",
+   "arabian-ranches",
+   "dubai-sports-city"
+  ]
+ },
+ "town-square": {
+  "lead": "We offer duct cleaning in Town Square apartments and townhouses. AC duct cleaning Town Square families request follows dust from the Al Qudra side, and duct repair in Town Square fixes loose or crushed runs.",
+  "sanitisation": "For homes with young children, ask what product is proposed and when rooms can be used again before agreeing to sanitisation.",
+  "maintenance": "A ten minute monthly look at grilles and the access panel, plus a yearly visit, suits compact townhouses.",
+  "insulation": "Water marks under an upstairs duct route deserve a check of wrap and joints before repainting.",
+  "installation": "Loft or yard conversions need a plan for return air as much as supply.",
+  "modification": "Adding a downstairs vent can affect upstairs airflow, so the system is balanced after the change.",
+  "near": [
+   "arabian-ranches",
+   "damac-hills",
+   "motor-city"
+  ]
+ },
+ "jvt": {
+  "lead": "Searching for duct cleaning JVT? We offer AC duct cleaning JVT villas and townhouses can book, and duct repair in JVT for leaks in roof space branches.",
+  "sanitisation": "Villas with pets or gardens may carry odour into returns. Clean first, then decide on treatment with the findings in front of you.",
+  "maintenance": "Leafy streets mean pollen and leaf dust near intakes. Seasonal filter checks keep airflow steady.",
+  "insulation": "Single and two storey homes have ducts close under the roof. Damaged wrap there shows quickly as sweating.",
+  "installation": "Owners upgrading an older layout can have new supply and return runs planned while ceilings are open.",
+  "modification": "Turning a garage into a room calls for a capacity check before any branch is added.",
+  "near": [
+   "jvc",
+   "jlt",
+   "al-furjan"
+  ]
+ },
+ "al-warqa": {
+  "lead": "Book duct cleaning in Al Warqa family villas and flats. AC duct cleaning Al Warqa households need often spans several units, and duct repair in Al Warqa restores air to weak rooms.",
+  "sanitisation": "A majlis used at weekends can smell closed in. Run it before the visit so the source can be identified.",
+  "maintenance": "Note which family member reports which room, then check those units first at each seasonal visit.",
+  "insulation": "Wide villa roofs mean long duct runs through heat. Failed wrap is replaced section by section.",
+  "installation": "A new annex may be better on its own unit than on a long duct from the main house. We explain the trade off.",
+  "modification": "Rearranging rooms for a growing family usually needs outlets moved and dampers reset.",
+  "near": [
+   "mirdif",
+   "international-city",
+   "dubai-silicon-oasis"
+  ]
+ },
+ "barsha-heights": {
+  "lead": "Looking for duct cleaning Tecom? We provide duct cleaning in Barsha Heights offices and hotel apartments, AC duct cleaning Barsha Heights operators can book, and duct repair in Barsha Heights for drips and noise.",
+  "sanitisation": "Short stay units change guests often. Smoke or food odour needs cleaning first, with sanitisation where hygiene calls for it.",
+  "maintenance": "Operators can log each room's grille, smell and drip at check out, then group flagged units into one visit.",
+  "insulation": "Office ceilings with many short branches have many joints to sweat. Stained tiles show where to start.",
+  "installation": "Vacant office suites can be re-ducted to a new plan with landlord approval.",
+  "modification": "Adding glass cabins to an open office needs supply and return for each one.",
+  "near": [
+   "al-barsha",
+   "dubai-marina",
+   "the-meadows"
+  ]
+ }
+}

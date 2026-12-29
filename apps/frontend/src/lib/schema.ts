@@ -38,14 +38,14 @@ export const breadcrumbs = (trail: { name: string; path: string }[]) => ({
   itemListElement: trail.map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.name, item: absoluteUrl(t.path) })),
 });
 
-export const service = (name: string, description: string, path: string) => ({
+export const service = (name: string, description: string, path: string, area?: string) => ({
   "@context": "https://schema.org",
   "@type": "Service",
   name,
   description,
   url: absoluteUrl(path),
   provider: { "@id": absoluteUrl("/#business") },
-  areaServed: { "@type": "City", name: "Dubai" },
+  areaServed: area ? { "@type": "Place", name: `${area}, Dubai` } : { "@type": "City", name: "Dubai" },
 });
 
 export const faqPage = (items: { q: string; a: string }[]) => ({

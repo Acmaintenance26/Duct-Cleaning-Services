@@ -43,7 +43,9 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
       {
         "q": "Can work be done while I am at the office?",
         "a": "Only if your building and you agree who opens the door and signs the contractor in. Send that name in advance, move valuables and ask for photographs of the panel before and after, so you can see what was done."
-      }
+      },
+      {"q": "How often should a Marina flat's ducts be cleaned?", "a": "It depends on use, dust and whether balcony doors are often open. Have the system inspected once a year and clean when dust or odour is actually found."},
+      {"q": "What is the estimated price for duct cleaning in Dubai Marina?", "a": "Estimated price: AED 300 to 600 for a studio or 1 bedroom and AED 500 to 900 for 2 to 3 bedrooms. The final price is decided after a site visit."}
     ]
   },
   "jvc": {
@@ -82,7 +84,9 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
       {
         "q": "The developer is still on site for repairs. Should I wait?",
         "a": "Report defects to the developer first while cover applies, especially leaks or loose ducting. Outside work on the same parts may affect that cover, so get the position in writing before booking a repair. A visual check with photos can still help you describe the fault clearly."
-      }
+      },
+      {"q": "What is the estimated price for duct cleaning in JVC?", "a": "Estimated price: AED 300 to 900 for apartments, and from AED 900 for 3 to 4 bedroom villas and townhouses. The final price is decided after a site visit."},
+      {"q": "Can one room in a JVC townhouse be repaired on its own?", "a": "Often, yes. If the fault is in one branch or grille, that part can be repaired after the unit and the other outlets are checked."}
     ]
   },
   "jlt": {

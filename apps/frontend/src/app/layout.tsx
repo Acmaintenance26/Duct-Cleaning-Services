@@ -17,7 +17,7 @@ export const metadata: Metadata = {
   },
   description:
     "AC duct inspection, cleaning, repair, insulation and installation in Dubai. 24-hour emergency service available. Book on WhatsApp.",
-  openGraph: { type: "website", locale: "en_AE", siteName: BUSINESS.name },
+  openGraph: { type: "website", locale: "en_AE", siteName: BUSINESS.name, images: ["/services/duct-cleaning.jpg"] },
 };
 
 export const viewport: Viewport = { themeColor: "#05070c", width: "device-width", initialScale: 1 };

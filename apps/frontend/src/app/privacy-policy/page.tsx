@@ -3,7 +3,7 @@ import { BUSINESS } from "@duct/shared-config";
 import { PageHero } from "@/components/Common";
 import { Section } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Privacy Policy", alternates: { canonical: "/privacy-policy" }, robots: { index: true } };
+export const metadata: Metadata = { title: "Privacy Policy", description: "How AC Duct Services in Dubai handles the details you send by website, phone or WhatsApp.", alternates: { canonical: "/privacy-policy" }, robots: { index: true } };
 
 export default function Page() {
   return (

@@ -10,7 +10,8 @@
    "jlt",
    "palm-jumeirah",
    "discovery-gardens"
-  ]
+  ],
+  "inspection": "Tell us whether the flat uses chilled water or its own unit; the inspection then follows the duct from there to each slot diffuser."
  },
  "jvc": {
   "lead": "Searching for duct cleaning JVC? We offer AC duct cleaning JVC homes can book for apartments and townhouses, plus duct repair in JVC when a top floor room stays warm or a joint has come loose.",
@@ -23,7 +24,8 @@
    "jvt",
    "dubai-sports-city",
    "motor-city"
-  ]
+  ],
+  "inspection": "We compare airflow at upstairs and downstairs grilles before opening panels, so the weak branch is found first."
  },
  "jlt": {
   "lead": "We are based in JLT. Book duct cleaning in JLT for a cluster apartment or office, with AC duct cleaning JLT tenants can arrange around work, and duct repair in JLT for leaking or noisy runs.",
@@ -36,7 +38,8 @@
    "dubai-marina",
    "jvt",
    "discovery-gardens"
-  ]
+  ],
+  "inspection": "For an office, mark the desks that feel warm or stuffy on a floor plan and we start there."
  },
  "business-bay": {
   "lead": "For duct cleaning in Business Bay, we work with canal side flats and office floors. AC duct cleaning Business Bay premises request is planned around permits, and duct repair in Business Bay is quoted after we see the fault.",
@@ -49,7 +52,8 @@
    "downtown-dubai",
    "al-karama",
    "jumeirah"
-  ]
+  ],
+  "inspection": "Send the unit number and building permit rules; findings can then be shared with facility management."
  },
  "downtown-dubai": {
   "lead": "We take bookings for duct cleaning in Downtown Dubai apartments and retail units. AC duct cleaning Downtown Dubai towers allow needs contractor approval, as does duct repair in Downtown Dubai behind finished ceilings.",
@@ -62,7 +66,8 @@
    "business-bay",
    "al-karama",
    "jumeirah"
-  ]
+  ],
+  "inspection": "We check through existing access panels first, so finished ceilings are not cut without your agreement."
  },
  "palm-jumeirah": {
   "lead": "Book duct cleaning in Palm Jumeirah for villas, townhouses or shoreline flats. AC duct cleaning Palm Jumeirah homes need often covers several units, and duct repair in Palm Jumeirah starts with tracing which unit serves the weak room.",
@@ -75,7 +80,8 @@
    "dubai-marina",
    "barsha-heights",
    "umm-suqeim"
-  ]
+  ],
+  "inspection": "In a villa, each unit is noted with its rooms before any duct is opened."
  },
  "arabian-ranches": {
   "lead": "We provide duct cleaning in Arabian Ranches villas and townhouses. AC duct cleaning Arabian Ranches families book covers upstairs and downstairs units, and duct repair in Arabian Ranches fixes loose flexible branches in the roof space.",
@@ -88,7 +94,8 @@
    "motor-city",
    "damac-hills",
    "town-square"
-  ]
+  ],
+  "inspection": "The roof space hatch is the starting point, followed by supports, joints and the plenum."
  },
  "al-barsha": {
   "lead": "Ask us about duct cleaning in Al Barsha for apartments and villas. AC duct cleaning Al Barsha households need depends on system age, so duct repair in Al Barsha often begins with an inspection.",
@@ -101,7 +108,8 @@
    "barsha-heights",
    "umm-suqeim",
    "jvc"
-  ]
+  ],
+  "inspection": "Unknown system age is common, so duct material and past repairs are recorded on the first visit."
  },
  "deira": {
   "lead": "We offer duct cleaning in Deira and Naif for trading offices, shops and flats. AC duct cleaning Deira businesses book can be zoned so work continues, and duct repair in Deira deals with old joints above busy floors.",
@@ -114,7 +122,8 @@
    "bur-dubai",
    "al-qusais",
    "al-nahda"
-  ]
+  ],
+  "inspection": "We look above the busiest part of the shop first and agree a time that does not block customers."
  },
  "bur-dubai": {
   "lead": "For duct cleaning in Bur Dubai, we attend family flats, clinics and offices. AC duct cleaning Bur Dubai premises need varies with building age, and duct repair in Bur Dubai is agreed after the fault is shown to you.",
@@ -127,7 +136,8 @@
    "al-karama",
    "deira",
    "jumeirah"
-  ]
+  ],
+  "inspection": "Ceiling stains, weak outlets and old joints are checked and explained room by room."
  },
  "al-karama": {
   "lead": "Book duct cleaning in Al Karama for a mid-rise flat, restaurant dining area or small office. We also take AC duct cleaning Al Karama families request and duct repair in Al Karama for dripping or rattling ducts.",
@@ -140,7 +150,8 @@
    "bur-dubai",
    "downtown-dubai",
    "deira"
-  ]
+  ],
+  "inspection": "A short visit can cover the unit, the neck behind each grille and the return path."
  },
  "al-nahda": {
   "lead": "We handle duct cleaning in Al Nahda residential towers. AC duct cleaning Al Nahda tenants book suits systems that run most of the day, and duct repair in Al Nahda covers leaks, noise and weak airflow.",
@@ -153,7 +164,8 @@
    "al-qusais",
    "mirdif",
    "deira"
-  ]
+  ],
+  "inspection": "Say which bedroom stays warm with the door closed; it helps separate a duct fault from an air return problem."
  },
  "al-qusais": {
   "lead": "Get duct cleaning in Al Qusais for flats, villas, staff housing or workshop offices. AC duct cleaning Al Qusais properties need differs widely, and duct repair in Al Qusais is priced after inspection.",
@@ -166,7 +178,8 @@
    "al-nahda",
    "deira",
    "mirdif"
-  ]
+  ],
+  "inspection": "For mixed premises we first list which areas are ducted and which use split units."
  },
  "mirdif": {
   "lead": "We offer duct cleaning in Mirdif villas and townhouses. AC duct cleaning Mirdif households book usually covers more than one unit, and duct repair in Mirdif targets the branch feeding the warm room.",
@@ -179,7 +192,8 @@
    "al-warqa",
    "international-city",
    "al-qusais"
-  ]
+  ],
+  "inspection": "We trace the unit serving the warm room and follow its branch as far as the roof space allows."
  },
  "dubai-silicon-oasis": {
   "lead": "Looking for duct cleaning DSO? We provide AC duct cleaning Dubai Silicon Oasis flats, villas and offices can book, duct cleaning in Dubai Silicon Oasis clusters, and duct repair in Dubai Silicon Oasis for damaged joints and weak outlets.",
@@ -192,7 +206,8 @@
    "international-city",
    "al-warqa",
    "mirdif"
-  ]
+  ],
+  "inspection": "In offices, outlet positions are compared with where people now sit."
  },
  "international-city": {
   "lead": "Book duct cleaning in International City for cluster flats and ground floor shops. We carry out AC duct cleaning International City residents request and duct repair in International City after checking the unit type.",
@@ -205,7 +220,8 @@
    "dubai-silicon-oasis",
    "al-warqa",
    "mirdif"
-  ]
+  ],
+  "inspection": "The first question is whether there is ductwork at all; we confirm this before quoting."
  },
  "discovery-gardens": {
   "lead": "We do duct cleaning in Discovery Gardens studios and apartments. AC duct cleaning Discovery Gardens residents book is usually a short system, and duct repair in Discovery Gardens often concerns the joint beside the unit.",
@@ -218,7 +234,8 @@
    "al-furjan",
    "jlt",
    "dubai-marina"
-  ]
+  ],
+  "inspection": "The hallway panel usually shows the unit, plenum and drain together."
  },
  "al-furjan": {
   "lead": "For duct cleaning in Al Furjan, we attend newer townhouses, villas and apartments. AC duct cleaning Al Furjan owners book often follows handover, and duct repair in Al Furjan includes joints left loose at fit-out.",
@@ -231,7 +248,8 @@
    "discovery-gardens",
    "jvt",
    "jlt"
-  ]
+  ],
+  "inspection": "After handover, an inspection can record loose joints or debris to report to the builder."
  },
  "jumeirah": {
   "lead": "We offer duct cleaning in Jumeirah villas, clinics and salons. AC duct cleaning Jumeirah premises need is affected by coastal humidity, and duct repair in Jumeirah often involves older runs.",
@@ -244,7 +262,8 @@
    "umm-suqeim",
    "bur-dubai",
    "downtown-dubai"
-  ]
+  ],
+  "inspection": "Older alterations are common, so we look for capped, crushed or forgotten branches."
  },
  "umm-suqeim": {
   "lead": "Book duct cleaning in Umm Suqeim beachside villas. AC duct cleaning Umm Suqeim homes request may cover several units, and duct repair in Umm Suqeim starts with the roof space and plenum joints.",
@@ -257,7 +276,8 @@
    "jumeirah",
    "al-barsha",
    "palm-jumeirah"
-  ]
+  ],
+  "inspection": "Roof mounted lengths and indoor plenums are both checked where safe access exists."
  },
  "dubai-hills-estate": {
   "lead": "We provide duct cleaning in Dubai Hills Estate villas, townhouses and apartments. AC duct cleaning Dubai Hills Estate residents book helps after nearby works, and duct repair in Dubai Hills Estate fixes weak outlets.",
@@ -270,7 +290,8 @@
    "al-barsha",
    "motor-city",
    "jvc"
-  ]
+  ],
+  "inspection": "A baseline inspection in a recent home gives you something to compare with later."
  },
  "the-springs": {
   "lead": "Need duct cleaning in The Springs? We offer AC duct cleaning The Springs townhouse owners can book, and duct repair in The Springs for older joints and flexible branches.",
@@ -283,7 +304,8 @@
    "the-meadows",
    "jlt",
    "jvt"
-  ]
+  ],
+  "inspection": "Flexible ducts in the roof space are checked for sagging, tears and failed tape."
  },
  "the-meadows": {
   "lead": "We take on duct cleaning in The Meadows villas. AC duct cleaning The Meadows families book can be planned unit by unit, and duct repair in The Meadows addresses long branches serving far rooms.",
@@ -296,7 +318,8 @@
    "the-springs",
    "barsha-heights",
    "jlt"
-  ]
+  ],
+  "inspection": "We work through one unit at a time so no wing of the villa is missed."
  },
  "dubai-sports-city": {
   "lead": "Book duct cleaning in Dubai Sports City apartments and villas. AC duct cleaning Dubai Sports City residents need rises with nearby dust, and duct repair in Dubai Sports City covers leaks and loose sections.",
@@ -309,7 +332,8 @@
    "motor-city",
    "jvc",
    "damac-hills"
-  ]
+  ],
+  "inspection": "Weak airflow is measured by feel at each grille, then the filter and duct neck are checked."
  },
  "motor-city": {
   "lead": "We carry out duct cleaning in Motor City flats and villas. AC duct cleaning Motor City households book includes return paths, and duct repair in Motor City is advised for whistling or dripping outlets.",
@@ -322,7 +346,8 @@
    "dubai-sports-city",
    "arabian-ranches",
    "jvc"
-  ]
+  ],
+  "inspection": "Tell us when the noise or smell appears, and we run the system to match."
  },
  "damac-hills": {
   "lead": "For duct cleaning in DAMAC Hills, we visit villas, townhouses and apartments. AC duct cleaning DAMAC Hills homes need reflects desert wind, and duct repair in DAMAC Hills seals leaks that draw in dust.",
@@ -335,7 +360,8 @@
    "town-square",
    "arabian-ranches",
    "dubai-sports-city"
-  ]
+  ],
+  "inspection": "We look for gaps that draw grit into the return side."
  },
  "town-square": {
   "lead": "We offer duct cleaning in Town Square apartments and townhouses. AC duct cleaning Town Square families request follows dust from the Al Qudra side, and duct repair in Town Square fixes loose or crushed runs.",
@@ -348,7 +374,8 @@
    "arabian-ranches",
    "damac-hills",
    "motor-city"
-  ]
+  ],
+  "inspection": "Compact layouts allow the unit and most branches to be reviewed from a few access points."
  },
  "jvt": {
   "lead": "Searching for duct cleaning JVT? We offer AC duct cleaning JVT villas and townhouses can book, plus duct cleaning in JVT apartments and duct repair in JVT for leaks in roof space branches.",
@@ -361,7 +388,8 @@
    "jvc",
    "jlt",
    "al-furjan"
-  ]
+  ],
+  "inspection": "Upstairs and garage side runs are checked first, where heat gain tends to be highest."
  },
  "al-warqa": {
   "lead": "Book duct cleaning in Al Warqa family villas and flats. AC duct cleaning Al Warqa households need often spans several units, and duct repair in Al Warqa restores air to weak rooms.",
@@ -374,7 +402,8 @@
    "mirdif",
    "international-city",
    "dubai-silicon-oasis"
-  ]
+  ],
+  "inspection": "A simple list of problem rooms from the family guides where the check begins."
  },
  "barsha-heights": {
   "lead": "Looking for duct cleaning Tecom? We provide duct cleaning in Barsha Heights offices and hotel apartments, AC duct cleaning Barsha Heights operators can book, and duct repair in Barsha Heights for drips and noise.",
@@ -387,6 +416,7 @@
    "al-barsha",
    "dubai-marina",
    "the-meadows"
-  ]
+  ],
+  "inspection": "For hotel apartments, flagged rooms can be inspected one after another on the same day."
  }
 }

@@ -13,7 +13,11 @@ import { breadcrumbs, faqPage, service } from "@/lib/schema";
 
 export const dynamicParams = false;
 
+// Keeps long area names from being cut off in search results.
+const SHORT_NAMES: Record<string, string> = { jvc: "JVC", jlt: "JLT", jvt: "JVT", "barsha-heights": "Barsha Heights" };
+
 const SERVICE_HEADS = [
+  ["inspection", "inspection"],
   ["sanitisation", "sanitisation"],
   ["maintenance", "maintenance"],
   ["insulation", "insulation"],
@@ -32,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const l = LOCATIONS.find((x) => x.slug === slug);
   if (!l) return {};
   return {
-    title: `AC Duct Cleaning & Repair in ${l.name}`,
+    title: `AC Duct Cleaning & Repair in ${SHORT_NAMES[slug] ?? l.name}`,
     description: `AC duct inspection, cleaning, repair and installation in ${l.name}, Dubai. Local advice and WhatsApp booking.`,
     alternates: { canonical: `/service-areas/${l.slug}` },
     openGraph: { images: [`/areas/${l.slug}.jpg`] },

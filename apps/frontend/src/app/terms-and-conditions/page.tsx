@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { PageHero } from "@/components/Common";
 import { Section } from "@/components/ui";
 
-export const metadata: Metadata = { title: "Terms and Conditions", alternates: { canonical: "/terms-and-conditions" } };
+export const metadata: Metadata = { title: "Terms and Conditions", description: "Terms for using the AC Duct Services website, its estimates and bookings for duct work in Dubai.", alternates: { canonical: "/terms-and-conditions" } };
 
 export default function Page() {
   return (

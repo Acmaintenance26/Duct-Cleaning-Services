@@ -43,6 +43,7 @@ export default function ResidentialScene({ compact = false }: { compact?: boolea
       title="Residential villa HVAC duct layout"
       description="A two-storey villa cut-away. Select a room to highlight the duct route from the air handling unit to that room's air outlet."
       camera={compact ? [8.75, 6.88, 11.25] : [7, 5.5, 9]}
+      fit={compact ? 1.2 : undefined}
       target={[0, 2.4, 0]}
       height={compact ? "h-[300px] sm:h-[600px]" : undefined}
       controls={compact ? undefined : (

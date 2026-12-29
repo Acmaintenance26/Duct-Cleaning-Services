@@ -150,6 +150,8 @@ export default function DirtyCleanScene() {
       description="A cut-away duct. The left of the slider shows an illustrative dust-laden interior, the right shows a clean interior."
       camera={[0, 3.2, 6.5]}
       autoRotate={false}
+      height="h-[300px] sm:h-[560px]"
+      fit={1.2}
       controls={
         <div className="glass rounded-2xl p-4 text-mist">
           <label htmlFor="cmp" className="text-sm font-medium text-white">Compare: before (left) and after (right)</label>

@@ -11,9 +11,9 @@ export default function Page() {
   return (
     <PropertyPage
       title="Office and shop duct services"
-      lead="We are open 24 hours, so work can be arranged outside your business hours."
+      lead="Normal hours are 8:00 AM to 8:00 PM, Sunday off. 24-hour emergency service available."
       scene="commercial"
-      points={["Evening and night slots can be requested.", "Tell us the building so access approval can be arranged.", "Planned maintenance suits premises with long AC hours."]}
+      points={["Visits can be requested around your business hours.", "Tell us the building so access approval can be arranged.", "Planned maintenance suits premises with long AC hours."]}
     />
   );
 }

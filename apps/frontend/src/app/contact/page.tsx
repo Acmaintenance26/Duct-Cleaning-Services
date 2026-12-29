@@ -6,7 +6,7 @@ import { ButtonLink, Section } from "@/components/ui";
 
 export const metadata: Metadata = {
   title: "Contact Us",
-  description: `Call ${BUSINESS.phone} or message us. Open 24 hours, every day, in JLT, Dubai.`,
+  description: `Call ${BUSINESS.phone} or message us. JLT, Dubai. 8 AM to 8 PM, Sunday off. 24-hour emergency service available.`,
   alternates: { canonical: "/contact" },
 };
 

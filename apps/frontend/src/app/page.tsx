@@ -15,8 +15,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { faqPage } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "AC Duct Services Dubai | Cleaning, Repair, Installation",
-  description: "AC duct inspection, cleaning, repair, insulation and installation in Dubai. Open 24 hours. See each service in 3D and book on WhatsApp.",
+  title: { absolute: "AC Duct Services | AC Duct Cleaning Dubai & Repair" },
+  description: "AC Duct Services for AC duct cleaning Dubai wide, plus inspection, repair, insulation and installation. 24-hour emergency service available.",
   alternates: { canonical: "/" },
 };
 
@@ -36,7 +36,7 @@ export default function Home() {
       <section className="relative overflow-hidden bg-obsidian text-white">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-6 px-5 py-8 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:gap-x-8 lg:py-20">
           <div className="lg:col-start-1 lg:self-end">
-            <h1 className="text-4xl font-semibold leading-[1.08] min-[400px]:text-5xl sm:text-7xl">AC Duct Services <span className="text-gold">Dubai</span></h1>
+            <h1 className="text-4xl font-semibold leading-[1.08] min-[400px]:text-5xl sm:text-7xl">AC Duct Cleaning <span className="text-gold">Dubai</span></h1>
             <span aria-hidden className="mt-4 block h-px w-16 bg-gold/70 md:hidden" />
           </div>
           <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
@@ -44,7 +44,7 @@ export default function Home() {
           </div>
           <div className="lg:col-start-1 lg:self-start">
             <p className="max-w-xl text-lg leading-relaxed text-mist">
-              Inspection, cleaning, repair, insulation and installation of AC ducts, from a team with {BUSINESS.experienceYears} years of AC experience, based in JLT. See each service in 3D, then book on WhatsApp.
+              AC Duct Services offers <Link href="/services/duct-cleaning" className="font-semibold text-gold underline underline-offset-4">AC duct cleaning in Dubai</Link>, plus inspection, repair, insulation and installation, from a team with {BUSINESS.experienceYears} years of AC experience, based in JLT.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <span className="hidden lg:contents"><ButtonLink href={whatsappLink("Hello, I would like to book a duct service.")} variant="whatsapp">Book on WhatsApp</ButtonLink></span>
@@ -58,7 +58,7 @@ export default function Home() {
       <section className="border-y border-gold/20 bg-card">
         <ul className="mx-auto grid w-full max-w-7xl grid-cols-2 gap-x-4 gap-y-6 px-5 py-7 text-sm sm:px-8 lg:grid-cols-4">
           {([
-            [Clock, "Open 24 hours", "Every day of the week"],
+            [Clock, "8 AM to 8 PM", "Sunday off. 24-hour emergency service available"],
             [MapPin, "Based in JLT", "Serving homes and businesses across Dubai"],
             [Wrench, `${BUSINESS.experienceYears} years`, "AC work experience in our team"],
             [FileText, "Plain-language reports", "You hear what we found and what we recommend"],

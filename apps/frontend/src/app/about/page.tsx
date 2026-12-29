@@ -6,7 +6,7 @@ import { WHY } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `${BUSINESS.name}: AC duct services from JLT, open 24 hours.`,
+  description: `${BUSINESS.name}: AC duct services from JLT, 8:00 AM to 8:00 PM, Sunday off. 24-hour emergency service available.`,
   alternates: { canonical: "/about" },
 };
 

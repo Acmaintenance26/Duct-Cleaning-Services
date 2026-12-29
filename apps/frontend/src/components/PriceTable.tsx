@@ -9,7 +9,7 @@ export function PriceTable() {
           <li key={r.service + r.property} className="rounded-2xl border border-gold/20 bg-card p-4">
             <p className="font-semibold text-ivory">{r.service}</p>
             <p className="text-sm text-muted">{r.property}</p>
-            <p className="mt-1 text-lg font-semibold text-ivory">{r.price} <span className="text-xs font-normal text-muted">estimated</span></p>
+            <p className="mt-1 text-lg font-semibold text-ivory">{r.price} <span className="text-xs font-normal text-muted">Estimated price</span></p>
           </li>
         ))}
       </ul>

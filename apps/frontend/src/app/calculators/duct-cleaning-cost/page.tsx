@@ -18,8 +18,8 @@ export const metadata: Metadata = {
 };
 
 const FAQ = [
-  { q: "How much does AC duct cleaning cost in Dubai?", a: "As an estimate, a studio or 1 bedroom apartment is AED 300 to 600, a 2 to 3 bedroom apartment AED 500 to 900, a 3 to 4 bedroom villa AED 900 to 1,800 and a villa with 5 or more bedrooms AED 1,800 to 2,800. The final price is decided after a site visit." },
-  { q: "Is sanitisation included in the price?", a: "No. Sanitisation is an add-on, estimated at AED 200 to 500 on top of cleaning." },
+  { q: "How much does AC duct cleaning cost in Dubai?", a: "Estimated price: a studio or 1 bedroom apartment is AED 300 to 600, a 2 to 3 bedroom apartment AED 500 to 900, a 3 to 4 bedroom villa AED 900 to 1,800 and a villa with 5 or more bedrooms AED 1,800 to 2,800. The final price is decided after a site visit." },
+  { q: "Is sanitisation included in the price?", a: "No. Sanitisation is an add-on. Estimated price: AED 200 to 500 on top of cleaning." },
   { q: "Why is the price shown as a range?", a: "Two homes with the same number of bedrooms can have different duct lengths, outlet numbers, access and amounts of dust." },
   { q: "Do you give a price for offices and shops?", a: "Offices, shops and commercial buildings are quoted after we see the system, because layouts differ a lot." },
 ];

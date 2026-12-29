@@ -93,7 +93,7 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
       "## Duct issues to watch in JLT",
       "Office refits are the usual trigger. New partitions can leave a room with supply air but no return, or cut off a diffuser altogether. Dust from the fit-out may settle in ducts that stayed open. Staff complaints about stuffy meeting rooms or cold desks are worth logging by zone, since they often lead straight to a damper or a moved wall.",
       "## Access and planning",
-      "Work in offices is usually planned for evenings or weekends. Building management may require a permit, insurance papers and a worker list. Tell us your cluster, tower and floor, and any limits on noisy work.",
+      "Work in offices is usually planned for early evenings or Saturdays. Building management may require a permit, insurance papers and a worker list. Tell us your cluster, tower and floor, and any limits on noisy work.",
       "## Twenty six clusters around the lakes",
       "JLT is organised into clusters lettered A to Z, most with two or three towers, set around man made lakes. Some towers are residential, some are offices and some mix both, so two neighbours in one cluster may have completely different access rules. The first tower was completed in 2006, which means parts of the district are now approaching two decades of use. In a building of that age it is reasonable to ask when the fan coil units, valves and flexible connections were last replaced, and whether earlier tenants altered the ducts during a refit.",
       "## Free zone offices and frequent fit outs",
@@ -108,7 +108,7 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
     "faq": [
       {
         "q": "Can you work after office hours?",
-        "a": "We are open 24 hours, so evening and night slots can be requested. Building access rules still apply."
+        "a": "Normal hours are 8:00 AM to 8:00 PM, Sunday off. 24-hour emergency service available. Building access rules still apply."
       },
       {
         "q": "We are moving out. Is duct work part of reinstatement?",
@@ -116,7 +116,7 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
       },
       {
         "q": "Can the work be done on a weekend?",
-        "a": "Often it can, but the building decides. Many towers require a permit requested in advance for weekend or evening work, and some limit noise. Ask management first, then send us the permitted window so the visit fits inside it."
+        "a": "Saturday work can be requested; Sunday is our day off, apart from emergencies. Many towers require a permit requested in advance for weekend or evening work, and some limit noise. Ask management first, then send us the permitted window so the visit fits inside it."
       },
       {
         "q": "Who is responsible for ducts in a leased office?",
@@ -167,7 +167,7 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
       },
       {
         "q": "Can you work after office hours?",
-        "a": "We are open 24 hours. The limit is usually your tower, which may need a permit for night work and a staff member present. Arrange both, then send the floor, unit number and time window."
+        "a": "Normal hours are 8:00 AM to 8:00 PM, Sunday off. 24-hour emergency service available. Your tower may also need a permit and a staff member present. Arrange both, then send the floor, unit number and time window."
       },
       {
         "q": "Do you give photos for building management?",
@@ -375,7 +375,7 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
       "## Duct issues to watch in Deira",
       "Busy streets and open shop fronts carry dust indoors all day. Stock and packaging shed fibres that end up in return air. Changes to shop partitions can leave outlets feeding a storeroom while the sales floor struggles. In older buildings, inspect insulation and joints carefully before brushing.",
       "## Access and planning",
-      "Parking and unloading are the main constraints, so early morning or late night slots often work best. Trading hours matter to shop owners. Send us a location pin, the floor number and whether there is a lift.",
+      "Parking and unloading are the main constraints, so early morning or early evening slots often work best. Trading hours matter to shop owners. Send us a location pin, the floor number and whether there is a lift.",
       "## One of the oldest trading districts",
       "Deira grew up beside Dubai Creek around its souks, and the Gold, Spice and Perfume Souks still draw crowds. Naif is made up largely of older mid rise apartment, shop and hotel buildings on narrow, congested streets. In buildings like these, cooling has often been added or replaced piece by piece over many years. One floor may have window units, the next a ducted system fitted during a shop refit. Do not assume your premises match the one next door.",
       "## Shops, stores and open fronts",
@@ -516,7 +516,7 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
       "## Duct issues to watch in Al Nahda",
       "Full households mean more fabric fibre and dust in the return air. Check filters often. Where the return is the open ceiling void, gaps and bathroom moisture can be drawn into the unit. Water marks in the hallway often start with a drain line, so ask for that to be checked together with insulation.",
       "## Access and planning",
-      "Traffic and parking are busiest at school and office times, so mid-morning or late evening visits can be easier. Mention whether your building is on the Dubai side and whether management needs notice.",
+      "Traffic and parking are busiest at school and office times, so mid-morning or early evening visits can be easier. Mention whether your building is on the Dubai side and whether management needs notice.",
       "## High rise family living by the Sharjah border",
       "Al Nahda is split into Al Nahda 1 and 2 and sits next to Al Qusais and the Sharjah district of the same name, with mostly high rise apartments alongside shops and hotel apartments. Flats are often occupied all day, with the cooling rarely switched off during summer. Long running hours mean filters load quickly and drain lines work hard. A drain that was adequate in spring can block in August, which is when many ceiling stains are first noticed.",
       "## Sorting drip from leak",
@@ -739,7 +739,7 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
       },
       {
         "q": "Can a shop be serviced outside opening hours?",
-        "a": "We are open 24 hours. Agree the time with your landlord or security and make sure someone can give access and approve findings."
+        "a": "Normal hours are 8:00 AM to 8:00 PM, Sunday off. 24-hour emergency service available. Agree the time with your landlord or security and make sure someone can give access and approve findings."
       }
     ]
   },
@@ -1109,7 +1109,7 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
       },
       {
         "q": "Can you work around a gym's opening hours?",
-        "a": "We are open 24 hours, so a slot outside classes is possible if your building allows it. Arrange any permit first."
+        "a": "Normal hours are 8:00 AM to 8:00 PM, Sunday off. 24-hour emergency service available. A slot outside classes can be requested if your building allows it. Arrange any permit first."
       },
       {
         "q": "My flat gets dusty even with windows closed. What next?",
@@ -1148,7 +1148,7 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
       },
       {
         "q": "Can you come in the evening?",
-        "a": "Request it when booking. Building rules decide what is allowed."
+        "a": "Normal hours are 8:00 AM to 8:00 PM, Sunday off. 24-hour emergency service available. Request a time when booking; building rules decide what is allowed."
       },
       {
         "q": "Do you cover both Uptown and Green Community?",
@@ -1368,7 +1368,7 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
       "## Duct issues to watch in Barsha Heights",
       "Fast tenant turnover leaves ducts with an unknown history. Refits move walls and outlets. Road traffic dust can reach fresh air openings. Log complaints by zone and check dampers and returns before assuming the unit is too small.",
       "## Access and planning",
-      "Parking is scarce, so give loading and visitor parking details. Offices can request night work. Hotel apartment operators should group vacant units on the same day.",
+      "Parking is scarce, so give loading and visitor parking details. Offices can request early evening work. Hotel apartment operators should group vacant units on the same day.",
       "## More than ninety five towers in a compact strip",
       "Barsha Heights, still widely called Tecom, lies off Hessa Street next to Dubai Internet City and Media City. It is made of apartment, hotel apartment and office towers, with no villas, and Dubai Internet City metro station is the nearest. Density shapes every visit: loading space is limited, lifts are shared and management offices keep close control of contractors.",
       "## Hotel apartments",
@@ -1396,7 +1396,7 @@ export const AREA_CONTENT: Record<string, AreaContent> = {
       },
       {
         "q": "Do hotel apartments need out of hours work?",
-        "a": "Often guests make day work difficult. We are open 24 hours, subject to your permit and a staff member being present."
+        "a": "Guests can make day work difficult. Normal hours are 8:00 AM to 8:00 PM, Sunday off. 24-hour emergency service available. Visits need your permit and a staff member present."
       },
       {
         "q": "Can residents book directly, or must the building do it?",

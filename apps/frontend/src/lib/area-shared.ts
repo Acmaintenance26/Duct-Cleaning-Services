@@ -38,5 +38,5 @@ export const KIND_BLOCKS: Record<AreaKind, string[]> = {
 
 export const VISIT_BLOCKS: string[] = [
   "## Booking a visit in {area}",
-  "Send your location, property type, the problem and a few photos on WhatsApp. We are open 24 hours, every day. On site we confirm the system, run the unit, inspect what is accessible and explain the finding. Cleaning is advised for deposits, repair for leaks or damage and insulation for sweating surfaces. New openings, parts or building approvals are agreed with you before work starts. Afterwards the system is run again and panels are refitted.",
+  "Send your location, property type, the problem and a few photos on WhatsApp. Normal hours are 8:00 AM to 8:00 PM, Sunday off. 24-hour emergency service available. On site we confirm the system, run the unit, inspect what is accessible and explain the finding. Cleaning is advised for deposits, repair for leaks or damage and insulation for sweating surfaces. New openings, parts or building approvals are agreed with you before work starts. Afterwards the system is run again and panels are refitted.",
 ];

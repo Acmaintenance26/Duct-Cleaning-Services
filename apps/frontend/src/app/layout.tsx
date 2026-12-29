@@ -16,7 +16,7 @@ export const metadata: Metadata = {
     template: `%s | ${BUSINESS.shortName}`,
   },
   description:
-    "AC duct inspection, cleaning, repair, insulation and installation in Dubai, open 24 hours. Book on WhatsApp.",
+    "AC duct inspection, cleaning, repair, insulation and installation in Dubai. 24-hour emergency service available. Book on WhatsApp.",
   openGraph: { type: "website", locale: "en_AE", siteName: BUSINESS.name },
 };
 

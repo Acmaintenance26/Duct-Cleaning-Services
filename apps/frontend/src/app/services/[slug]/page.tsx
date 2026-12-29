@@ -79,7 +79,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               {PRICE_ROWS.filter((r) => r.service === "Duct cleaning").map((r) => (
                 <li key={r.property} className="flex items-center justify-between gap-4 p-4">
                   <span className="text-muted">{r.property}</span>
-                  <span className="shrink-0 font-semibold text-gold">{r.price}</span>
+                  <span className="shrink-0 text-right font-semibold text-gold"><span className="block text-[11px] font-normal text-muted">Estimated price</span>{r.price}</span>
                 </li>
               ))}
             </ul>

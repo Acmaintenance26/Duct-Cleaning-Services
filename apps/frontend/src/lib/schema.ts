@@ -21,9 +21,9 @@ export function localBusiness() {
     },
     openingHoursSpecification: {
       "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "00:00",
-      closes: "23:59",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+      opens: "08:00",
+      closes: "20:00",
     },
     areaServed: { "@type": "City", name: "Dubai" },
     ...(hasProfile ? { sameAs: [BUSINESS.googleProfileUrl] } : {}),

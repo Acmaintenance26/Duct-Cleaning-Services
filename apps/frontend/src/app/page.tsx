@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ServiceCards } from "@/components/ServiceCards";
 import { BUSINESS, LOCATIONS, publishedServices, whatsappLink, type SceneKey } from "@duct/shared-config";
 import { Scene3D } from "@/three/Scene3D";
-import { ChevronRight, Clock, FileText, MapPin, Wrench } from "lucide-react";
+import { Clock, FileText, MapPin, Wrench } from "lucide-react";
 import { MobileShowcase } from "@/components/MobileShowcase";
 import { HeroSlider } from "@/components/HeroSlider";
 import { ButtonLink, Card, Section, SectionHeading } from "@/components/ui";
@@ -73,29 +74,7 @@ export default function Home() {
       {/* 7 service explorer */}
       <Section>
         <SectionHeading eyebrow="Services" title="Our duct services" lead="Each service has its own page and 3D model." />
-        <ul className="divide-y divide-gold/15 overflow-hidden rounded-2xl border border-gold/25 bg-card sm:hidden">
-          {services.map((s, i) => (
-            <li key={s.slug}>
-              <Link href={`/services/${s.slug}`} className="flex min-h-16 items-center gap-4 px-4 py-4 active:bg-gold/10">
-                <span className="w-7 shrink-0 font-display text-lg text-gold" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
-                <span className="min-w-0 flex-1">
-                  <span className="block font-display text-lg leading-tight text-ivory">{s.name}</span>
-                  <span className="mt-1 block text-sm leading-snug text-muted">{s.short}</span>
-                </span>
-                <ChevronRight size={18} className="shrink-0 text-gold" aria-hidden />
-              </Link>
-            </li>
-          ))}
-        </ul>
-        <div className="hidden gap-5 sm:grid sm:grid-cols-2 lg:grid-cols-4">
-          {services.map((s) => (
-            <Card key={s.slug}>
-              <h3 className="text-2xl">{s.name}</h3>
-              <p className="mt-2 text-muted">{s.short}</p>
-              <Link href={`/services/${s.slug}`} className="mt-4 inline-flex min-h-11 items-center font-semibold text-muted underline underline-offset-4">Learn more</Link>
-            </Card>
-          ))}
-        </div>
+        <ServiceCards />
       </Section>
 
       {/* 8 dirty vs clean */}

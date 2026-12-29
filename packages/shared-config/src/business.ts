@@ -28,7 +28,7 @@ export const BUSINESS = {
     poBox: "39322",
   },
   hours: "8:00 AM to 8:00 PM, Sunday off. 24-hour emergency service available",
-  siteUrl: "https://duct-cleaning-frontend.vercel.app", // change (or set NEXT_PUBLIC_SITE_URL) once the duct domain is live
+  siteUrl: "https://acductservices.com",
   tradeLicence: "PLACEHOLDER",
   googleProfileUrl: "PLACEHOLDER",
 } as const;

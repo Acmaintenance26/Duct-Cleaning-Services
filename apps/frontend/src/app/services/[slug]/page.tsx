@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { LOCATIONS, publishedServices, whatsappLink } from "@duct/shared-config";
 import { Scene3D } from "@/three/Scene3D";
+import { Calculator } from "@/components/Calculator";
 import { BookingForm } from "@/components/BookingForm";
 import { CtaBand, Faq, PageHero } from "@/components/Common";
 import { ButtonLink, Section, SectionHeading } from "@/components/ui";
@@ -65,6 +66,10 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             </ol>
           </div>
         </div>
+      </Section>
+      <Section>
+        <SectionHeading eyebrow="Calculator" title="Estimate your price" />
+        <Calculator defaultService={s.slug} />
       </Section>
       <Section tone="mist" id="book">
         <SectionHeading eyebrow="Booking" title={`Book ${s.name.toLowerCase()}`} />

@@ -129,7 +129,7 @@ export default function Home() {
 
       {/* 14 estimator */}
       <Section>
-        <SectionHeading eyebrow="Quotation" title="Get a quotation" lead="Prices depend on your property and duct system." />
+        <SectionHeading eyebrow="Calculator" title="Estimate your price" lead="Choose your job to see an estimated range. The final price is decided after a site visit." />
         <Calculator />
       </Section>
 

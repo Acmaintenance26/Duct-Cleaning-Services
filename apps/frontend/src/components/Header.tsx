@@ -26,14 +26,14 @@ export function Header() {
     <header className="sticky top-0 z-50 border-b border-white/10 bg-obsidian/90 backdrop-blur-md text-white">
       <div className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-5 sm:px-8">
         <Logo dark />
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-7 text-sm">
+        <nav aria-label="Primary" className="hidden xl:flex items-center gap-6 whitespace-nowrap text-sm">
           {NAV.map((n) => (
             <Link key={n.href} href={n.href} className="text-mist hover:text-white transition-colors">
               {n.label}
             </Link>
           ))}
         </nav>
-        <div className="hidden lg:flex items-center gap-3">
+        <div className="hidden xl:flex items-center gap-3">
           <a href={BUSINESS.phoneHref} aria-label={`Call ${BUSINESS.phone}`} className="flex min-h-11 min-w-11 items-center justify-center gap-2 text-sm text-mist hover:text-white">
             <Phone size={16} /> <span className="hidden xl:inline">{BUSINESS.phone}</span>
           </a>
@@ -41,7 +41,7 @@ export function Header() {
             Book on WhatsApp
           </ButtonLink>
         </div>
-        <div className="flex items-center gap-1 lg:hidden">
+        <div className="flex items-center gap-1 xl:hidden">
         <a href={BUSINESS.phoneHref} aria-label={`Call ${BUSINESS.phone}`} className="grid h-11 w-11 place-items-center rounded-full border border-gold/50 text-gold">
           <Phone size={18} />
         </a>
@@ -57,7 +57,7 @@ export function Header() {
         </div>
       </div>
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="lg:hidden border-t border-white/10 bg-obsidian px-5 pb-6 pt-3">
+        <nav id="mobile-nav" aria-label="Mobile" className="xl:hidden border-t border-white/10 bg-obsidian px-5 pb-6 pt-3">
           <ul className="flex flex-col">
             {NAV.map((n) => (
               <li key={n.href}>

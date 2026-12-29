@@ -103,6 +103,7 @@ export function SceneShell({ title, description, children, controls, camera = [6
             frameloop={!inView ? "never" : reduced ? "demand" : "always"}
             camera={{ position: camera, fov: 45 }}
             gl={{ antialias: tier === "high", powerPreference: tier === "high" ? "high-performance" : "low-power" }}
+            role="group"
             aria-label={`${title}. ${description}`}
           >
             <color attach="background" args={["#070a12"]} />

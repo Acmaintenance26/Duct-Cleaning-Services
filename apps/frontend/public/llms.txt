@@ -3,9 +3,12 @@
 > AC duct inspection, cleaning, sanitisation, maintenance, repair, insulation, installation and modification in Dubai. Based in JLT. Normal hours are 8:00 AM to 8:00 PM, Sunday off. 24-hour emergency service available. Phone and WhatsApp +971 54 324 9000.
 
 ## Key pages
-- /services: the eight AC duct services
-- /3d-experience: interactive 3D explanation of duct systems and the cleaning process
-- /pricing: how pricing works. Estimates are not confirmed quotations
-- /service-areas: areas served in Dubai
-- /blog: guides on duct cleaning
-- /calculators: duct cleaning cost and duct size calculators
+
+- [AC duct services](https://acductservices.com/services): the eight AC duct services
+- [AC duct cleaning in Dubai](https://acductservices.com/services/duct-cleaning): process, price and FAQs
+- [3D experience](https://acductservices.com/3d-experience): interactive 3D explanation of duct systems and cleaning
+- [Pricing](https://acductservices.com/pricing): estimated prices, not confirmed quotations
+- [Service areas](https://acductservices.com/service-areas): areas served in Dubai
+- [Blog](https://acductservices.com/blog): guides on duct cleaning
+- [Calculators](https://acductservices.com/calculators): duct cleaning cost and duct size
+- [Contact](https://acductservices.com/contact): phone, WhatsApp and booking

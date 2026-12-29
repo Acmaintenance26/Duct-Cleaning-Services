@@ -37,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <>
       <JsonLd data={[service(s.name, s.short, `/services/${s.slug}`), breadcrumbs([{ name: "Services", path: "/services" }, { name: s.name, path: `/services/${s.slug}` }]), ...(s.faq.length ? [faqPage(s.faq)] : [])]} />
-      <PageHero image={`/services/${s.slug}-banner.jpg`} imagePosition="50% 22%" eyebrow="Duct service" title={`${s.name} in Dubai`} lead={s.short} trail={[{ name: "Services", href: "/services" }, { name: s.name }]} />
+      <PageHero image={`/services/${s.slug}-banner.jpg`} imagePosition="50% 18%" bright eyebrow="Duct service" title={`${s.name} in Dubai`} lead={s.short} trail={[{ name: "Services", href: "/services" }, { name: s.name }]} />
       <Section tone="dark" className="!pt-8 !pb-14">
         <div className="mb-6 flex flex-wrap gap-3">
           <ButtonLink href={whatsappLink(`Hello, I would like to book ${s.name}.`)} variant="whatsapp">Book on WhatsApp</ButtonLink>

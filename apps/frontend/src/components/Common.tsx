@@ -52,7 +52,7 @@ export function Breadcrumbs({ trail }: { trail: { name: string; href?: string }[
   );
 }
 
-export function PageHero({ title, lead, trail, eyebrow, image, imagePosition = "50% 68%" }: { title: string; lead?: string; trail?: { name: string; href?: string }[]; eyebrow?: string; image?: string; imagePosition?: string }) {
+export function PageHero({ title, lead, trail, eyebrow, image, imagePosition = "50% 68%", bright }: { title: string; lead?: string; trail?: { name: string; href?: string }[]; eyebrow?: string; image?: string; imagePosition?: string; bright?: boolean }) {
   return (
     <Section tone="dark" className={image ? "relative isolate !py-14 sm:!py-24" : "!py-14 sm:!py-20"}>
       {image && (
@@ -60,7 +60,7 @@ export function PageHero({ title, lead, trail, eyebrow, image, imagePosition = "
           {/* The crop keeps the skyline and leaves the picture's corner logo out of the banner. */}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={image} alt="" aria-hidden width={600} height={766} style={{ objectPosition: imagePosition }} className="absolute inset-0 -z-10 h-full w-full object-cover" />
-          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-obsidian via-obsidian/80 to-obsidian/45" />
+          <span aria-hidden className={`absolute inset-0 -z-10 bg-gradient-to-r from-obsidian/95 ${bright ? "via-obsidian/65 to-obsidian/10" : "via-obsidian/80 to-obsidian/45"}`} />
         </>
       )}
       {trail && <Breadcrumbs trail={trail} />}

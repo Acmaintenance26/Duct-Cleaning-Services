@@ -36,10 +36,6 @@ export default function Home() {
           <div className="lg:col-start-1 lg:self-end">
             <h1 className="text-4xl font-semibold leading-[1.08] min-[400px]:text-5xl sm:text-7xl">AC Duct Services <span className="text-gold">Dubai</span></h1>
             <span aria-hidden className="mt-4 block h-px w-16 bg-gold/70 md:hidden" />
-            {/* Phones: booking buttons sit above the 3D model. */}
-            <div className="mt-6 grid lg:hidden">
-              <ButtonLink href={whatsappLink("Hello, I would like to book a duct service.")} variant="whatsapp">Book on WhatsApp</ButtonLink>
-            </div>
           </div>
           <div className="min-w-0 lg:col-start-2 lg:row-span-2 lg:row-start-1">
             <HeroSlider />

@@ -73,7 +73,7 @@ export const SEED_POSTS: Post[] = [
   },
   {
     "slug": "ac-cleaning-vs-duct-cleaning",
-    "title": "AC Cleaning vs Duct Cleaning: What Is the Difference?",
+    "title": "AC Cleaning vs Duct Cleaning in Dubai: What Is the Difference?",
     "excerpt": "Two jobs with similar names and very different scopes. Learn which one solves which problem before you pay.",
     "answer": "AC cleaning (servicing) cleans and checks the machine that cools the air: filter, coil, blower, drain tray and drain pipe. Duct cleaning cleans the passages that carry that air to and from your rooms. A ducted home may need both, while a wall mounted split needs only AC cleaning.",
     "publishedAt": "2026-12-26",
@@ -202,7 +202,7 @@ export const SEED_POSTS: Post[] = [
   },
   {
     "slug": "how-professional-duct-cleaning-works",
-    "title": "How Professional AC Duct Cleaning Works, Step by Step",
+    "title": "How Professional AC Duct Cleaning Works in Dubai, Step by Step",
     "excerpt": "From first question to final photos: what a careful duct cleaning visit should look like and how to check each stage.",
     "answer": "A professional duct clean follows a clear order: inspect, protect the area, check the unit and filter, create negative pressure, agitate the dust, collect it, clean the grilles, reassemble, test and document. If a visit skips containment or gives you no photos, ask why.",
     "publishedAt": "2026-12-26",
@@ -345,7 +345,7 @@ export const SEED_POSTS: Post[] = [
   },
   {
     "slug": "signs-your-ac-ducts-need-attention",
-    "title": "10 Signs Your AC Ducts Need Attention",
+    "title": "10 Signs Your AC Ducts in Dubai Need Attention",
     "excerpt": "Dust, smells, noise and uneven cooling can all point to the duct system. Here is what each sign may mean.",
     "answer": "Look at your ducts when you notice returning dust at grilles, musty odours, water stains near duct runs, whistling or rattling, weak airflow to particular rooms or debris falling from diffusers. These signs justify an inspection, but each can also have a cause outside the ducts.",
     "publishedAt": "2026-12-26",
@@ -414,7 +414,7 @@ export const SEED_POSTS: Post[] = [
   },
   {
     "slug": "ac-duct-leaks-and-repair",
-    "title": "AC Duct Leaks: How to Spot Them and What Repair Involves",
+    "title": "AC Duct Leaks in Dubai: How to Spot Them and What Repair Involves",
     "excerpt": "Leaking ducts send cooled air into the ceiling instead of your rooms. Learn the signs, causes and repair options.",
     "answer": "A duct leak is any gap that lets conditioned air escape or lets ceiling air be drawn in. Typical signs are a weak room, whistling, dust around grilles and damp or stained gypsum. Repair means finding the gap, then sealing, refitting or replacing that section and testing it.",
     "publishedAt": "2026-12-26",
@@ -478,7 +478,7 @@ export const SEED_POSTS: Post[] = [
   },
   {
     "slug": "duct-insulation-and-condensation",
-    "title": "Duct Insulation and Condensation: Stopping Sweating AC Ducts",
+    "title": "AC Duct Insulation in Dubai: Stopping Condensation and Sweating",
     "excerpt": "Water stains from AC ducts usually mean cold surfaces are meeting humid air. Here is how insulation prevents it.",
     "answer": "Duct condensation happens when the outer surface of a cold duct falls below the dew point of the surrounding air. Continuous insulation with a sealed vapour barrier keeps warm humid air away from the metal. The repair is to find gaps, dry the area and restore the insulation.",
     "publishedAt": "2026-12-26",
@@ -619,7 +619,7 @@ export const SEED_POSTS: Post[] = [
   },
   {
     "slug": "duct-sanitisation-guide",
-    "title": "Duct Sanitisation: When It Helps and What to Ask First",
+    "title": "AC Duct Sanitisation in Dubai: When It Helps and What to Ask",
     "excerpt": "Sanitising is often sold with duct cleaning. Understand what it can and cannot do before you agree.",
     "answer": "Duct sanitisation is the application of a disinfecting product inside ducts that have already been cleaned. It may be considered after a confirmed contamination problem. It does not remove dust, fix moisture or guarantee healthier air, and it should only use a product approved for that purpose and applied as the label says.",
     "publishedAt": "2026-12-26",

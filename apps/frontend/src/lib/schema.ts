@@ -56,13 +56,13 @@ export const faqPage = (items: { q: string; a: string }[]) => ({
   mainEntity: items.map((i) => ({ "@type": "Question", name: i.q, acceptedAnswer: { "@type": "Answer", text: i.a } })),
 });
 
-export const article = (title: string, description: string, path: string, date?: string | null) => ({
+export const article = (title: string, description: string, path: string, date?: string | null, image = "/services/duct-cleaning.jpg") => ({
   "@context": "https://schema.org",
   "@type": "Article",
   headline: title,
   description,
   url: absoluteUrl(path),
-  image: absoluteUrl("/services/duct-cleaning.jpg"),
+  image: absoluteUrl(image),
   mainEntityOfPage: absoluteUrl(path),
   ...(date ? { datePublished: date, dateModified: date } : {}),
   author: { "@type": "Organization", name: BUSINESS.name },

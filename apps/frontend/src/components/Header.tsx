@@ -16,7 +16,7 @@ export function Logo({ dark }: { dark?: boolean }) {
         <span className={`block font-display text-lg font-bold leading-none ${dark ? "text-white" : "text-ivory"}`}>
           AC <span className="text-[#1fb3bd]">DUCT</span>
         </span>
-        <span className="mt-1 block text-[9px] uppercase tracking-[0.18em] text-mist">Services {BUSINESS.brandLine}</span>
+        <span className="mt-1 block text-[9px] uppercase tracking-[0.18em] text-mist">Services</span>
       </span>
     </Link>
   );

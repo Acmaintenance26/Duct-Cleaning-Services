@@ -9,7 +9,7 @@ export function Footer() {
         <div className="md:col-span-1">
           <Link href="/" className="block">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={BUSINESS.logoFull} alt={`${BUSINESS.name} ${BUSINESS.brandLine}`} width={240} height={81} loading="lazy" className="h-auto w-60 max-w-full" />
+            <img src={BUSINESS.logoFull} alt={BUSINESS.name} width={240} height={81} loading="lazy" className="h-auto w-60 max-w-full" />
           </Link>
           <p className="mt-4 text-sm leading-relaxed">{BUSINESS.hours}. AC duct services for homes and businesses across Dubai.</p>
           <p className="mt-3 text-sm"><a className="underline hover:text-white" href={BUSINESS.mainSiteUrl}>AC repair and other AC services</a></p>

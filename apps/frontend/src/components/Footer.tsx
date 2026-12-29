@@ -60,7 +60,7 @@ export function Footer() {
               </a>
             </p>
             <p>
-              <a href={`mailto:${BUSINESS.email}`} className="hover:text-white">
+              <a href={`mailto:${BUSINESS.email}`} className="break-all hover:text-white">
                 {BUSINESS.email}
               </a>
             </p>

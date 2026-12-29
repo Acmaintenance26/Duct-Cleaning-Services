@@ -64,3 +64,15 @@ export const article = (title: string, description: string, path: string, date?:
   author: { "@type": "Organization", name: BUSINESS.name },
   publisher: { "@type": "Organization", name: BUSINESS.name },
 });
+
+export const calculatorApp = (name: string, description: string, path: string) => ({
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  name,
+  description,
+  url: absoluteUrl(path),
+  applicationCategory: "UtilitiesApplication",
+  operatingSystem: "Any",
+  offers: { "@type": "Offer", price: "0", priceCurrency: "AED" },
+  provider: { "@id": absoluteUrl("/#business") },
+});

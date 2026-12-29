@@ -17,6 +17,7 @@ export default function Page() {
       <Section tone="mist">
         <SectionHeading eyebrow="Estimates" title="Estimated duct service prices in Dubai" />
         <PriceTable />
+        <p className="mt-6"><a className="inline-flex min-h-11 items-center underline" href="/calculators/duct-cleaning-cost">Use the AC duct cleaning cost calculator</a></p>
       </Section>
       <Section>
         <Calculator />

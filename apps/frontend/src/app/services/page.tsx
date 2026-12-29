@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Section } from "@/components/ui";
 import { ServiceCards } from "@/components/ServiceCards";
-import { CtaBand, PageHero } from "@/components/Common";
+import { CtaBand } from "@/components/Common";
+import { ServiceHeroSlider } from "@/components/ServiceHeroSlider";
 
 export const metadata: Metadata = {
   title: "AC Duct Services Dubai",
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <>
-      <PageHero image="/services/duct-installation-banner.jpg" imagePosition="50% 30%" bright title="AC Duct Services Dubai" lead="Eight duct services, each with its own 3D model." trail={[{ name: "Services" }]} />
+      <ServiceHeroSlider title="AC Duct Services Dubai" lead="Eight duct services, each with its own 3D model." />
       <Section>
         <ServiceCards heading="h2" link="View service" />
       </Section>

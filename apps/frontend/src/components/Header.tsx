@@ -9,12 +9,14 @@ import { ButtonLink } from "./ui";
 
 export function Logo({ dark }: { dark?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-3" aria-label={`${BUSINESS.name} home`}>
+    <Link href="/" className="flex items-center gap-2" aria-label={`${BUSINESS.name} home`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={BUSINESS.logo} alt="" width={40} height={40} className="h-10 w-10 rounded-xl" />
-      <span className={dark ? "text-white" : "text-ivory"}>
-        <span className="block font-display text-lg leading-none">{BUSINESS.shortName.replace(/ AC$/, "")}</span>
-        <span className="block text-[10px] uppercase tracking-[0.2em] opacity-70">{BUSINESS.brandLine}</span>
+      <img src={BUSINESS.logo} alt="" width={57} height={38} className="h-[38px] w-auto" />
+      <span className="whitespace-nowrap">
+        <span className={`block font-display text-lg font-bold leading-none ${dark ? "text-white" : "text-ivory"}`}>
+          AC <span className="text-[#1fb3bd]">DUCT</span>
+        </span>
+        <span className="mt-1 block text-[9px] uppercase tracking-[0.18em] text-mist">Services {BUSINESS.brandLine}</span>
       </span>
     </Link>
   );

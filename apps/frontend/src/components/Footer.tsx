@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { BUSINESS, publishedServices, LOCATIONS } from "@duct/shared-config";
-import { Logo } from "./Header";
 import { Container } from "./ui";
 
 export function Footer() {
@@ -8,7 +7,10 @@ export function Footer() {
     <footer className="bg-obsidian text-mist">
       <Container className="grid gap-10 py-16 md:grid-cols-4">
         <div className="md:col-span-1">
-          <Logo dark />
+          <Link href="/" className="block">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={BUSINESS.logoFull} alt={`${BUSINESS.name} ${BUSINESS.brandLine}`} width={240} height={81} loading="lazy" className="h-auto w-60 max-w-full" />
+          </Link>
           <p className="mt-4 text-sm leading-relaxed">{BUSINESS.hours}. AC duct services for homes and businesses across Dubai.</p>
           <p className="mt-3 text-sm"><a className="underline hover:text-white" href={BUSINESS.mainSiteUrl}>AC repair and other AC services</a></p>
           <ul className="mt-3 space-y-1 text-sm">

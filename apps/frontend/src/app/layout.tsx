@@ -12,7 +12,7 @@ import "@/styles/globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `AC Duct Services Dubai | ${BUSINESS.shortName}`,
+    default: "AC Duct Services Dubai | Cleaning, Repair & Installation",
     template: `%s | ${BUSINESS.shortName}`,
   },
   description:

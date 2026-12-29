@@ -6,11 +6,12 @@ const WHATSAPP_NUMBER = "971543249000";
  * Anything marked PLACEHOLDER must be replaced before launch.
  */
 export const BUSINESS = {
-  name: "Duct AC Services",
-  shortName: "Duct AC Services",
+  name: "AC Duct Services",
+  shortName: "AC Duct Services",
   tagline: "AC duct services across Dubai",
   brandLine: "Dubai",
-  logo: "/logo.svg",
+  logo: "/logo-mark.png",
+  logoFull: "/logo-full.png",
   /** Stated by the owner: the team has 16 years of AC work. */
   experienceYears: 16,
   /** The company's general AC website (repair, gas filling, unit installation). */

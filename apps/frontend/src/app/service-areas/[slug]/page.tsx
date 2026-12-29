@@ -24,6 +24,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: `AC Duct Cleaning & Repair in ${l.name}`,
     description: `AC duct inspection, cleaning, repair and installation in ${l.name}, Dubai. Local advice and WhatsApp booking.`,
     alternates: { canonical: `/service-areas/${l.slug}` },
+    openGraph: { images: [`/areas/${l.slug}.jpg`] },
   };
 }
 
@@ -36,7 +37,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   return (
     <>
       <JsonLd data={[service(`AC Duct Services ${l.name}`, l.intro, `/service-areas/${l.slug}`), breadcrumbs([{ name: "Service areas", path: "/service-areas" }, { name: l.name, path: `/service-areas/${l.slug}` }]), faqPage(c.faq)]} />
-      <PageHero eyebrow="Service area" title={`AC Duct Services in ${l.name}`} lead={l.intro} trail={[{ name: "Service areas", href: "/service-areas" }, { name: l.name }]} />
+      <PageHero eyebrow="Service area" image={`/areas/${l.slug}.jpg`} title={`AC Duct Services in ${l.name}`} lead={l.intro} trail={[{ name: "Service areas", href: "/service-areas" }, { name: l.name }]} />
       <Section>
         <article className="mx-auto max-w-3xl space-y-4 text-lg leading-relaxed">
           <p className="rounded-lg border-l-4 border-gold bg-card p-5 font-medium">

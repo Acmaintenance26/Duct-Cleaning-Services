@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { LOCATIONS } from "@duct/shared-config";
-import { Card, Section } from "@/components/ui";
+import { Section } from "@/components/ui";
+import { AreaCards } from "@/components/AreaCards";
 import { CtaBand, PageHero } from "@/components/Common";
 
 export const metadata: Metadata = {
@@ -15,15 +14,7 @@ export default function Page() {
     <>
       <PageHero title="Service Areas" lead="Based in JLT, we travel across Dubai." trail={[{ name: "Service areas" }]} />
       <Section>
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {LOCATIONS.map((l) => (
-            <Card key={l.slug}>
-              <h2 className="text-xl">{l.name}</h2>
-              <p className="mt-2 text-sm text-muted">{l.intro}</p>
-              <Link href={`/service-areas/${l.slug}`} className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">Duct services in {l.name}</Link>
-            </Card>
-          ))}
-        </div>
+        <AreaCards heading="h2" intro />
       </Section>
       <CtaBand />
     </>

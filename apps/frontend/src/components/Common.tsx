@@ -52,9 +52,17 @@ export function Breadcrumbs({ trail }: { trail: { name: string; href?: string }[
   );
 }
 
-export function PageHero({ title, lead, trail, eyebrow }: { title: string; lead?: string; trail?: { name: string; href?: string }[]; eyebrow?: string }) {
+export function PageHero({ title, lead, trail, eyebrow, image }: { title: string; lead?: string; trail?: { name: string; href?: string }[]; eyebrow?: string; image?: string }) {
   return (
-    <Section tone="dark" className="!py-14 sm:!py-20">
+    <Section tone="dark" className={image ? "relative isolate !py-14 sm:!py-24" : "!py-14 sm:!py-20"}>
+      {image && (
+        <>
+          {/* The crop keeps the skyline and leaves the picture's corner logo out of the banner. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={image} alt="" aria-hidden width={600} height={766} className="absolute inset-0 -z-10 h-full w-full object-cover object-[50%_68%]" />
+          <span aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-r from-obsidian via-obsidian/80 to-obsidian/45" />
+        </>
+      )}
       {trail && <Breadcrumbs trail={trail} />}
       {eyebrow && <p className="mt-6 text-xs font-semibold uppercase tracking-[0.22em] text-gold">{eyebrow}</p>}
       <h1 className="mt-3 max-w-4xl text-4xl font-semibold leading-tight sm:text-6xl">{title}</h1>

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AreaCards } from "@/components/AreaCards";
 import { ServiceCards } from "@/components/ServiceCards";
 import { BUSINESS, LOCATIONS, publishedServices, whatsappLink, type SceneKey } from "@duct/shared-config";
 import { Scene3D } from "@/three/Scene3D";
@@ -154,11 +155,7 @@ export default function Home() {
       <Section tone="mist">
         <SectionHeading eyebrow="Service areas" title="Duct services across Dubai" />
         <input type="checkbox" id="all-areas" className="peer sr-only" />
-        <div className="flex flex-wrap gap-3 max-sm:gap-2 max-sm:[&>a:nth-child(n+11)]:hidden max-sm:peer-checked:[&>a]:!inline-flex">
-          {LOCATIONS.map((l) => (
-            <Link key={l.slug} href={`/service-areas/${l.slug}`} className="rounded-full border border-gold/20 bg-card px-5 py-2 text-sm hover:bg-gold hover:text-obsidian min-h-11 inline-flex items-center">{l.name}</Link>
-          ))}
-        </div>
+        <AreaCards className="max-sm:[&>li:nth-child(n+11)]:hidden max-sm:peer-checked:[&>li]:!block" />
         <label htmlFor="all-areas" className="mt-4 inline-flex min-h-11 cursor-pointer items-center font-semibold text-gold peer-checked:hidden peer-focus-visible:underline sm:hidden">Show all {LOCATIONS.length} areas</label>
       </Section>
 
